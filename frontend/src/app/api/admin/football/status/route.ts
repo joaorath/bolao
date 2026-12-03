@@ -18,6 +18,26 @@ const AUTOMATIC_REQUEST_LIMIT = 85;
 const MANUAL_REQUEST_LIMIT = 15;
 const TOTAL_REQUEST_LIMIT = 100;
 
+function getFinalRound() {
+  const finalRound = Number(
+    process.env
+      .API_FUTEBOL_FINAL_ROUND ??
+      "38",
+  );
+
+  if (
+    !Number.isInteger(finalRound) ||
+    finalRound < 1 ||
+    finalRound > 100
+  ) {
+    throw new Error(
+      "Rodada final inválida.",
+    );
+  }
+
+  return finalRound;
+}
+
 export async function GET() {
   const supabase =
     await createClient();
@@ -111,8 +131,55 @@ export async function GET() {
       );
     }
 
+    const finalRound =
+      getFinalRound();
+
+    const {
+      data: finalRoundMatches,
+      error: finalRoundError,
+    } = await adminSupabase
+      .from("matches")
+      .select("status")
+      .eq(
+        "provider",
+        "api-futebol",
+      )
+      .eq(
+        "round",
+        finalRound,
+      );
+
+    if (finalRoundError) {
+      console.error(
+        "Erro ao verificar encerramento da temporada:",
+        finalRoundError,
+      );
+
+      return NextResponse.json(
+        {
+          error:
+            "Não foi possível verificar o encerramento da temporada.",
+        },
+        {
+          status: 500,
+        },
+      );
+    }
+
+    const seasonCompleted =
+      (finalRoundMatches ?? [])
+        .length > 0 &&
+      (finalRoundMatches ?? [])
+        .every(
+          (match) =>
+            match.status === "FINISHED" ||
+            match.status === "CANCELED",
+        );
+
     return NextResponse.json({
       state,
+      finalRound,
+      seasonCompleted,
       automaticRequestLimit:
         AUTOMATIC_REQUEST_LIMIT,
       manualRequestLimit:

@@ -40,6 +40,8 @@ type FootballSyncState = {
 
 type SyncStatusResponse = {
   state: FootballSyncState | null;
+  finalRound: number;
+  seasonCompleted: boolean;
   automaticRequestLimit: number;
   manualRequestLimit: number;
   totalRequestLimit: number;
@@ -132,6 +134,16 @@ export function MatchSyncControls() {
     setTotalRequestLimit,
   ] = useState(100);
 
+  const [
+    seasonCompleted,
+    setSeasonCompleted,
+  ] = useState(false);
+
+  const [
+    finalRound,
+    setFinalRound,
+  ] = useState(38);
+
   const [loading, setLoading] =
     useState(true);
 
@@ -223,6 +235,18 @@ export function MatchSyncControls() {
 
         setSyncState(
           responseBody.state,
+        );
+
+        setSeasonCompleted(
+          responseBody
+            .seasonCompleted ??
+            false,
+        );
+
+        setFinalRound(
+          responseBody
+            .finalRound ??
+            38,
         );
 
         setRequestLimit(
@@ -566,24 +590,28 @@ export function MatchSyncControls() {
     requestPercentage >= 80;
 
   const healthLabel =
-    syncState?.last_error
-      ? "Erro detectado"
-      : limitReached
-        ? "Limite atingido"
-        : nearLimit
-          ? "Próximo do limite"
-          : syncState?.last_success_at
-            ? "Funcionando"
-            : "Aguardando execução";
+    seasonCompleted
+      ? "Temporada encerrada"
+      : syncState?.last_error
+        ? "Erro detectado"
+        : limitReached
+          ? "Limite atingido"
+          : nearLimit
+            ? "Próximo do limite"
+            : syncState?.last_success_at
+              ? "Funcionando"
+              : "Aguardando execução";
 
   const healthStyle =
-    syncState?.last_error
-      ? "border-red-400/30 bg-red-400/10 text-red-300"
-      : limitReached
+    seasonCompleted
+      ? "border-sky-400/30 bg-sky-400/10 text-sky-300"
+      : syncState?.last_error
         ? "border-red-400/30 bg-red-400/10 text-red-300"
-        : nearLimit
-          ? "border-amber-400/30 bg-amber-400/10 text-amber-300"
-          : "border-emerald-400/30 bg-emerald-400/10 text-emerald-300";
+        : limitReached
+          ? "border-red-400/30 bg-red-400/10 text-red-300"
+          : nearLimit
+            ? "border-amber-400/30 bg-amber-400/10 text-amber-300"
+            : "border-emerald-400/30 bg-emerald-400/10 text-emerald-300";
 
   return (
     <section className="mb-8 rounded-2xl border border-slate-800 bg-[#0e2131] p-5 sm:p-6">
@@ -655,11 +683,13 @@ export function MatchSyncControls() {
         <MonitorCard
           label="Rodada monitorada"
           value={
-            syncState?.last_round
-              ? String(
-                  syncState.last_round,
-                )
-              : "—"
+            seasonCompleted
+              ? `${finalRound} · final`
+              : syncState?.last_round
+                ? String(
+                    syncState.last_round,
+                  )
+                : "—"
           }
         />
       </div>
@@ -739,7 +769,21 @@ export function MatchSyncControls() {
           </p>
         </div>
 
-        {syncState?.last_error && (
+        {seasonCompleted && (
+          <div className="mt-4 rounded-lg border border-sky-400/30 bg-sky-400/10 p-3 text-xs leading-5 text-sky-200">
+            <strong>
+              Temporada concluída.
+            </strong>{" "}
+            Todas as partidas da rodada final
+            foram encerradas. A sincronização
+            automática não fará novas consultas
+            à API até a configuração de uma nova
+            competição.
+          </div>
+        )}
+
+        {!seasonCompleted &&
+          syncState?.last_error && (
           <div className="mt-4 rounded-lg border border-red-400/30 bg-red-400/10 p-3 text-xs leading-5 text-red-300">
             <strong>
               Último erro:

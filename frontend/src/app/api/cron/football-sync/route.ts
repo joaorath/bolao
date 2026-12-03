@@ -164,8 +164,49 @@ function getInitialRound() {
   return round;
 }
 
+function getFinalRound() {
+  const round = Number(
+    process.env
+      .API_FUTEBOL_FINAL_ROUND ??
+      "38",
+  );
+
+  if (
+    !Number.isInteger(round) ||
+    round < 1 ||
+    round > 100
+  ) {
+    throw new Error(
+      "Rodada final inválida.",
+    );
+  }
+
+  return round;
+}
+
+function isSeasonCompleted(
+  matches: AutomaticMatch[],
+  finalRound: number,
+) {
+  const finalRoundMatches =
+    matches.filter(
+      (match) =>
+        match.round === finalRound,
+    );
+
+  return (
+    finalRoundMatches.length > 0 &&
+    finalRoundMatches.every(
+      (match) =>
+        match.status === "FINISHED" ||
+        match.status === "CANCELED",
+    )
+  );
+}
+
 function chooseRound(
   matches: AutomaticMatch[],
+  finalRound: number,
 ) {
   const liveMatch =
     matches.find(
@@ -175,7 +216,10 @@ function chooseRound(
     );
 
   if (liveMatch) {
-    return liveMatch.round;
+    return Math.min(
+      liveMatch.round,
+      finalRound,
+    );
   }
 
   const now = Date.now();
@@ -205,7 +249,10 @@ function chooseRound(
       );
 
   if (scheduledMatches[0]) {
-    return scheduledMatches[0].round;
+    return Math.min(
+      scheduledMatches[0].round,
+      finalRound,
+    );
   }
 
   const existingRounds =
@@ -216,11 +263,14 @@ function chooseRound(
   if (existingRounds.length > 0) {
     return Math.min(
       Math.max(...existingRounds) + 1,
-      100,
+      finalRound,
     );
   }
 
-  return getInitialRound();
+  return Math.min(
+    getInitialRound(),
+    finalRound,
+  );
 }
 
 function getIntervalMinutes(
@@ -322,8 +372,20 @@ export async function POST(
     (matchesData ??
       []) as AutomaticMatch[];
 
+  const finalRound =
+    getFinalRound();
+
   const targetRound =
-    chooseRound(matches);
+    chooseRound(
+      matches,
+      finalRound,
+    );
+
+  const seasonCompleted =
+    isSeasonCompleted(
+      matches,
+      finalRound,
+    );
 
   const intervalMinutes =
     getIntervalMinutes(
@@ -339,6 +401,7 @@ export async function POST(
     .select(`
       last_round,
       last_attempt_at,
+      last_error,
       automatic_request_date,
       automatic_request_count
     `)
@@ -367,6 +430,60 @@ export async function POST(
         status: 500,
       },
     );
+  }
+
+  if (seasonCompleted) {
+    if (
+      state?.last_round !==
+        finalRound ||
+      state?.last_error
+    ) {
+      const {
+        error: completionError,
+      } = await supabase
+        .from("football_sync_state")
+        .update({
+          last_round:
+            finalRound,
+          last_error:
+            null,
+        })
+        .eq(
+          "provider",
+          "api-futebol",
+        )
+        .eq(
+          "championship_id",
+          championshipId,
+        );
+
+      if (completionError) {
+        console.error(
+          "Erro ao encerrar temporada:",
+          completionError,
+        );
+
+        return NextResponse.json(
+          {
+            error:
+              "Não foi possível registrar o encerramento da temporada.",
+          },
+          {
+            status: 500,
+          },
+        );
+      }
+    }
+
+    return NextResponse.json({
+      synchronized: false,
+      seasonCompleted: true,
+      reason:
+        "A temporada foi concluída.",
+      championshipId,
+      round:
+        finalRound,
+    });
   }
 
   const currentRequestDate =
