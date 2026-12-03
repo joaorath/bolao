@@ -141,16 +141,16 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        url: "/icon.png",
+        url: "/icon.png?v=4",
         type: "image/png",
       },
     ],
 
     shortcut:
-      "/icon.png",
+      "/icon.png?v=4",
 
     apple:
-      "/icon.png",
+      "/icon.png?v=4",
   },
 
   formatDetection: {
