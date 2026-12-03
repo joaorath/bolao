@@ -429,7 +429,7 @@ export function Sidebar({
       <Link
         href="/palpites"
         aria-label="Ir para a página de palpites"
-        className="inline-flex"
+        className="inline-flex rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-4 focus-visible:ring-offset-[#091a28]"
       >
         <BrandLogo variant="sidebar" />
       </Link>

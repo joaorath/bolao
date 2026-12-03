@@ -44,7 +44,7 @@ export default function manifest():
     icons: [
       {
         src:
-          "/brand/charqueons-league-square.png",
+          "/brand/charqueons-league-square.png?v=3",
         sizes: "any",
         type: "image/png",
         purpose: "any",

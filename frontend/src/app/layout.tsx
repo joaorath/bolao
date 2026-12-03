@@ -107,7 +107,7 @@ export const metadata: Metadata = {
       SITE_DESCRIPTION,
     images: [
       {
-        url: "/brand/charqueons-league-square.png?v=2",
+        url: "/brand/charqueons-league-square.png?v=3",
         alt: "Logo da Charqueons League",
       },
     ],
@@ -121,7 +121,7 @@ export const metadata: Metadata = {
     description:
       SITE_DESCRIPTION,
     images: [
-      "/brand/charqueons-league-square.png?v=2",
+      "/brand/charqueons-league-square.png?v=3",
     ],
   },
 

@@ -41,7 +41,7 @@ export function BrandLogo({
       }
     >
       <span
-        className={`relative shrink-0 overflow-hidden border border-amber-500/25 bg-[#064228] shadow-lg ${imageSizeClasses[variant]}`}
+        className={`relative shrink-0 overflow-hidden bg-[#030609] shadow-lg shadow-black/40 ring-1 ring-rose-500/35 ${imageSizeClasses[variant]}`}
       >
         <Image
           src="/brand/charqueons-league-square.png"
