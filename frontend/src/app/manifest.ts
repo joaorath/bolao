@@ -5,6 +5,9 @@ import type {
 export default function manifest():
   MetadataRoute.Manifest {
   return {
+    id:
+      "/",
+
     name:
       "Charqueons League",
 
@@ -44,10 +47,23 @@ export default function manifest():
     icons: [
       {
         src:
+          "/brand/charqueons-league-192.png",
+        sizes:
+          "192x192",
+        type:
+          "image/png",
+        purpose:
+          "any",
+      },
+      {
+        src:
           "/brand/charqueons-league-square.png?v=4",
-        sizes: "512x512",
-        type: "image/png",
-        purpose: "any",
+        sizes:
+          "512x512",
+        type:
+          "image/png",
+        purpose:
+          "any",
       },
     ],
   };

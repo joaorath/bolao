@@ -7,6 +7,9 @@ import { BirthDateInput } from "@/components/birth-date-input";
 import { updateProfile } from "@/app/perfil/actions";
 import { createClient } from "@/lib/supabase/server";
 import { SocialNetworkPreferences } from "@/components/social-network-preferences";
+import {
+  InstallAppCard,
+} from "@/components/install-app-card";
 
 export const metadata: Metadata = {
   title: "Perfil",
@@ -268,6 +271,8 @@ export default async function ProfilePage({
           detail="30 minutos antes"
         />
       </section>
+
+      <InstallAppCard />
 
       <section
         id="editar-perfil"
