@@ -50,6 +50,7 @@ export type Database = {
           new_data: Json | null
           old_data: Json | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_user_id?: string | null
@@ -98,6 +99,7 @@ export type Database = {
           synchronized_pool_count: number
           updated_count: number
         }
+        ComputedFields: never
         Insert: {
           automatic_request_count?: number
           automatic_request_date?: string | null
@@ -162,6 +164,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           automatic_sync_enabled?: boolean
           away_team_abbreviation: string
@@ -235,6 +238,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           match_id: string
           official_away_score?: number | null
@@ -275,6 +279,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           joined_at?: string
           pool_id: string
@@ -317,6 +322,7 @@ export type Database = {
           updated_at: string
           visibility: string
         }
+        ComputedFields: never
         Insert: {
           competition: string
           created_at?: string
@@ -365,6 +371,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           attempt_count?: number
           claimed_at?: string
@@ -411,6 +418,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           away_score: number
           home_score: number
@@ -461,6 +469,7 @@ export type Database = {
           updated_at: string
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           birth_date?: string | null
           created_at?: string
@@ -499,6 +508,199 @@ export type Database = {
           },
         ]
       }
+      quiz_attempt_questions: {
+        Row: {
+          answered_at: string | null
+          attempt_id: string
+          created_at: string
+          id: string
+          is_correct: boolean | null
+          points_awarded: number
+          position: number
+          presented_at: string | null
+          question_id: string
+          selected_option_id: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          answered_at?: string | null
+          attempt_id: string
+          created_at?: string
+          id?: string
+          is_correct?: boolean | null
+          points_awarded?: number
+          position: number
+          presented_at?: string | null
+          question_id: string
+          selected_option_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          answered_at?: string | null
+          attempt_id?: string
+          created_at?: string
+          id?: string
+          is_correct?: boolean | null
+          points_awarded?: number
+          position?: number
+          presented_at?: string | null
+          question_id?: string
+          selected_option_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quiz_attempt_questions_attempt_id_fkey"
+            columns: ["attempt_id"]
+            isOneToOne: false
+            referencedRelation: "quiz_attempts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "quiz_attempt_questions_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "quiz_questions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "quiz_attempt_questions_selected_option_id_fkey"
+            columns: ["selected_option_id"]
+            isOneToOne: false
+            referencedRelation: "quiz_options"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      quiz_attempts: {
+        Row: {
+          answered_count: number
+          completed_at: string | null
+          correct_count: number
+          created_at: string
+          duration_ms: number | null
+          id: string
+          question_count: number
+          score: number
+          started_at: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          answered_count?: number
+          completed_at?: string | null
+          correct_count?: number
+          created_at?: string
+          duration_ms?: number | null
+          id?: string
+          question_count?: number
+          score?: number
+          started_at?: string
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          answered_count?: number
+          completed_at?: string | null
+          correct_count?: number
+          created_at?: string
+          duration_ms?: number | null
+          id?: string
+          question_count?: number
+          score?: number
+          started_at?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      quiz_options: {
+        Row: {
+          created_at: string
+          id: string
+          is_correct: boolean
+          option_text: string
+          position: number
+          question_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          is_correct?: boolean
+          option_text: string
+          position: number
+          question_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_correct?: boolean
+          option_text?: string
+          position?: number
+          question_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quiz_options_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "quiz_questions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      quiz_questions: {
+        Row: {
+          club_slug: string | null
+          created_at: string
+          difficulty: string
+          explanation: string
+          id: string
+          is_active: boolean
+          prompt: string
+          question_group: string
+          slug: string
+          source_label: string
+          source_url: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          club_slug?: string | null
+          created_at?: string
+          difficulty?: string
+          explanation: string
+          id?: string
+          is_active?: boolean
+          prompt: string
+          question_group: string
+          slug: string
+          source_label: string
+          source_url: string
+          updated_at?: string
+        }
+        Update: {
+          club_slug?: string | null
+          created_at?: string
+          difficulty?: string
+          explanation?: string
+          id?: string
+          is_active?: boolean
+          prompt?: string
+          question_group?: string
+          slug?: string
+          source_label?: string
+          source_url?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       teams: {
         Row: {
           abbreviation: string
@@ -510,6 +712,7 @@ export type Database = {
           name: string
           season: number
         }
+        ComputedFields: never
         Insert: {
           abbreviation: string
           active?: boolean
@@ -711,7 +914,10 @@ export type Database = {
           wrong_predictions: number
         }[]
       }
-      is_application_admin: { Args: never; Returns: boolean }
+      is_application_admin: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       is_global_pool: { Args: { target_pool_id: string }; Returns: boolean }
       is_pool_member: { Args: { target_pool_id: string }; Returns: boolean }
       is_pool_owner: { Args: { target_pool_id: string }; Returns: boolean }

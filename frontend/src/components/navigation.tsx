@@ -56,6 +56,11 @@ const navigationItems: NavigationItem[] = [
     icon: "🎯",
   },
   {
+    href: "/quiz",
+    label: "Quiz",
+    icon: "🧠",
+  },
+  {
     href: "/boloes",
     label: "Bolões",
     icon: "⚽",
@@ -683,8 +688,8 @@ export function MobileNavigation() {
       aria-label="Navegação principal para dispositivos móveis"
       className={`fixed inset-x-0 bottom-0 z-50 grid h-20 border-t border-slate-800 bg-[#091a28]/95 backdrop-blur lg:hidden ${
         isAdmin
-          ? "grid-cols-6"
-          : "grid-cols-5"
+          ? "grid-cols-7"
+          : "grid-cols-6"
       }`}
     >
       {visibleItems.map((item) => (
