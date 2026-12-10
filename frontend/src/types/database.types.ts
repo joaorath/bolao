@@ -81,6 +81,416 @@ export type Database = {
           },
         ]
       }
+      draft_bids: {
+        Row: {
+          amount: number
+          created_at: string
+          id: number
+          member_id: string
+          room_id: string
+          room_player_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          created_at?: string
+          id?: never
+          member_id: string
+          room_id: string
+          room_player_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          id?: never
+          member_id?: string
+          room_id?: string
+          room_player_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "draft_bids_member_id_fkey"
+            columns: ["member_id"]
+            isOneToOne: false
+            referencedRelation: "draft_room_members"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "draft_bids_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: false
+            referencedRelation: "draft_rooms"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "draft_bids_room_player_id_fkey"
+            columns: ["room_player_id"]
+            isOneToOne: false
+            referencedRelation: "draft_room_players"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      draft_lineups: {
+        Row: {
+          created_at: string
+          id: string
+          lineup_order: number
+          lineup_role: string
+          member_id: string
+          player_id: string
+          room_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          lineup_order: number
+          lineup_role?: string
+          member_id: string
+          player_id: string
+          room_id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          lineup_order?: number
+          lineup_role?: string
+          member_id?: string
+          player_id?: string
+          room_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "draft_lineups_member_id_fkey"
+            columns: ["member_id"]
+            isOneToOne: false
+            referencedRelation: "draft_room_members"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "draft_lineups_player_id_fkey"
+            columns: ["player_id"]
+            isOneToOne: false
+            referencedRelation: "draft_players"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "draft_lineups_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: false
+            referencedRelation: "draft_rooms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      draft_member_scores: {
+        Row: {
+          calculated_at: string | null
+          counts_for_ranking: boolean
+          created_at: string
+          id: string
+          is_winner: boolean
+          member_id: string
+          placement: number | null
+          room_id: string
+          total_points: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          calculated_at?: string | null
+          counts_for_ranking?: boolean
+          created_at?: string
+          id?: string
+          is_winner?: boolean
+          member_id: string
+          placement?: number | null
+          room_id: string
+          total_points?: number
+          updated_at?: string
+        }
+        Update: {
+          calculated_at?: string | null
+          counts_for_ranking?: boolean
+          created_at?: string
+          id?: string
+          is_winner?: boolean
+          member_id?: string
+          placement?: number | null
+          room_id?: string
+          total_points?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "draft_member_scores_member_id_fkey"
+            columns: ["member_id"]
+            isOneToOne: false
+            referencedRelation: "draft_room_members"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "draft_member_scores_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: false
+            referencedRelation: "draft_rooms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      draft_players: {
+        Row: {
+          active: boolean
+          birth_date: string | null
+          club_name: string
+          created_at: string
+          external_id: string | null
+          id: string
+          name: string
+          overall: number | null
+          photo_url: string | null
+          position: string
+          source: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          birth_date?: string | null
+          club_name: string
+          created_at?: string
+          external_id?: string | null
+          id?: string
+          name: string
+          overall?: number | null
+          photo_url?: string | null
+          position: string
+          source?: string
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          birth_date?: string | null
+          club_name?: string
+          created_at?: string
+          external_id?: string | null
+          id?: string
+          name?: string
+          overall?: number | null
+          photo_url?: string | null
+          position?: string
+          source?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      draft_room_members: {
+        Row: {
+          bot_name: string | null
+          id: string
+          is_bot: boolean
+          is_ready: boolean
+          joined_at: string
+          remaining_budget: number
+          room_id: string
+          seat_number: number
+          updated_at: string
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          bot_name?: string | null
+          id?: string
+          is_bot?: boolean
+          is_ready?: boolean
+          joined_at?: string
+          remaining_budget: number
+          room_id: string
+          seat_number: number
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          bot_name?: string | null
+          id?: string
+          is_bot?: boolean
+          is_ready?: boolean
+          joined_at?: string
+          remaining_budget?: number
+          room_id?: string
+          seat_number?: number
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "draft_room_members_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: false
+            referencedRelation: "draft_rooms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      draft_room_players: {
+        Row: {
+          auction_ends_at: string | null
+          auction_started_at: string | null
+          auction_status: string
+          created_at: string
+          current_bid: number | null
+          current_bidder_member_id: string | null
+          id: string
+          minimum_bid: number
+          nominated_by_member_id: string | null
+          player_id: string
+          room_id: string
+          selection_order: number
+          sold_at: string | null
+          updated_at: string
+          winner_member_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          auction_ends_at?: string | null
+          auction_started_at?: string | null
+          auction_status?: string
+          created_at?: string
+          current_bid?: number | null
+          current_bidder_member_id?: string | null
+          id?: string
+          minimum_bid?: number
+          nominated_by_member_id?: string | null
+          player_id: string
+          room_id: string
+          selection_order: number
+          sold_at?: string | null
+          updated_at?: string
+          winner_member_id?: string | null
+        }
+        Update: {
+          auction_ends_at?: string | null
+          auction_started_at?: string | null
+          auction_status?: string
+          created_at?: string
+          current_bid?: number | null
+          current_bidder_member_id?: string | null
+          id?: string
+          minimum_bid?: number
+          nominated_by_member_id?: string | null
+          player_id?: string
+          room_id?: string
+          selection_order?: number
+          sold_at?: string | null
+          updated_at?: string
+          winner_member_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "draft_room_players_current_bidder_member_id_fkey"
+            columns: ["current_bidder_member_id"]
+            isOneToOne: false
+            referencedRelation: "draft_room_members"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "draft_room_players_nominated_by_member_id_fkey"
+            columns: ["nominated_by_member_id"]
+            isOneToOne: false
+            referencedRelation: "draft_room_members"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "draft_room_players_player_id_fkey"
+            columns: ["player_id"]
+            isOneToOne: false
+            referencedRelation: "draft_players"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "draft_room_players_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: false
+            referencedRelation: "draft_rooms"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "draft_room_players_winner_member_id_fkey"
+            columns: ["winner_member_id"]
+            isOneToOne: false
+            referencedRelation: "draft_room_members"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      draft_rooms: {
+        Row: {
+          bid_timer_seconds: number
+          code: string
+          competition: string
+          created_at: string
+          created_by: string
+          finished_at: string | null
+          id: string
+          initial_budget: number
+          max_participants: number
+          mode: string
+          name: string
+          player_pool_size: number
+          players_per_team: number
+          round: number
+          season: number
+          started_at: string | null
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          bid_timer_seconds?: number
+          code?: string
+          competition?: string
+          created_at?: string
+          created_by: string
+          finished_at?: string | null
+          id?: string
+          initial_budget?: number
+          max_participants?: number
+          mode?: string
+          name: string
+          player_pool_size?: number
+          players_per_team?: number
+          round: number
+          season: number
+          started_at?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          bid_timer_seconds?: number
+          code?: string
+          competition?: string
+          created_at?: string
+          created_by?: string
+          finished_at?: string | null
+          id?: string
+          initial_budget?: number
+          max_participants?: number
+          mode?: string
+          name?: string
+          player_pool_size?: number
+          players_per_team?: number
+          round?: number
+          season?: number
+          started_at?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       football_sync_state: {
         Row: {
           automatic_request_count: number
@@ -918,6 +1328,15 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: boolean
       }
+      is_draft_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_draft_room_member: {
+        Args: { target_room_id: string }
+        Returns: boolean
+      }
+      is_draft_room_owner: {
+        Args: { target_room_id: string }
+        Returns: boolean
+      }
       is_global_pool: { Args: { target_pool_id: string }; Returns: boolean }
       is_pool_member: { Args: { target_pool_id: string }; Returns: boolean }
       is_pool_owner: { Args: { target_pool_id: string }; Returns: boolean }
@@ -926,6 +1345,10 @@ export type Database = {
         Returns: boolean
       }
       join_pool_by_code: { Args: { provided_code: string }; Returns: string }
+      owns_draft_member: {
+        Args: { target_member_id: string; target_room_id: string }
+        Returns: boolean
+      }
       save_official_match_result: {
         Args: {
           away_score_value: number
