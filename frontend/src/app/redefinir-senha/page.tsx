@@ -85,7 +85,7 @@ export default async function ResetPasswordPage({
 
   return (
     <div className="mx-auto flex min-h-[70vh] max-w-md items-center">
-      <section className="w-full rounded-3xl border border-slate-800 bg-[#0e2131] p-7 shadow-2xl">
+      <section className="w-full rounded-3xl border border-slate-800 bg-[#08263d] p-7 shadow-2xl">
         <div className="text-center">
           <BrandLogo />
 
@@ -121,7 +121,7 @@ export default async function ResetPasswordPage({
               required
               minLength={8}
               placeholder="Mínimo de 8 caracteres"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none transition focus:border-lime-400"
+              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none transition focus:border-brand-primary"
             />
           </label>
 
@@ -142,13 +142,13 @@ export default async function ResetPasswordPage({
               required
               minLength={8}
               placeholder="Digite novamente"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none transition focus:border-lime-400"
+              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none transition focus:border-brand-primary"
             />
           </label>
 
           <button
             type="submit"
-            className="w-full rounded-xl bg-lime-400 px-5 py-3 font-extrabold text-slate-950 transition hover:bg-lime-300"
+            className="w-full rounded-xl bg-brand-primary px-5 py-3 font-extrabold text-slate-950 transition hover:bg-brand-primary-hover"
           >
             Salvar nova senha
           </button>

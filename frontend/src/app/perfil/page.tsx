@@ -179,13 +179,13 @@ export default async function ProfilePage({
         </div>
       )}
 
-      <section className="flex flex-col gap-5 rounded-2xl border border-slate-800 bg-[#0e2131] p-6 sm:flex-row sm:items-center">
+      <section className="flex flex-col gap-5 rounded-2xl border border-slate-800 bg-[#08263d] p-6 sm:flex-row sm:items-center">
         <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-sky-900 text-xl font-extrabold">
           {initials || "CL"}
         </span>
 
         <div>
-          <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-lime-400">
+          <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-brand-primary">
             {favoriteTeam?.name ??
               "Torcedor do Parazão"}
           </span>
@@ -206,7 +206,7 @@ export default async function ProfilePage({
         <div className="flex w-full flex-col gap-3 sm:ml-auto sm:w-auto sm:flex-row">
           <Link
             href="#editar-perfil"
-            className="rounded-xl border border-slate-700 px-5 py-3 text-center text-sm font-bold transition hover:border-lime-400 hover:text-lime-400"
+            className="rounded-xl border border-slate-700 px-5 py-3 text-center text-sm font-bold transition hover:border-brand-primary hover:text-brand-primary"
           >
             Editar perfil
           </Link>
@@ -276,10 +276,10 @@ export default async function ProfilePage({
 
       <section
         id="editar-perfil"
-        className="mt-6 scroll-mt-6 rounded-2xl border border-slate-800 bg-[#0e2131] p-6"
+        className="mt-6 scroll-mt-6 rounded-2xl border border-slate-800 bg-[#08263d] p-6"
       >
         <div>
-          <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-lime-400">
+          <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-brand-primary">
             CONFIGURAÇÕES
           </span>
 
@@ -319,7 +319,7 @@ export default async function ProfilePage({
               defaultValue={
                 profile.full_name
               }
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none transition focus:border-lime-400"
+              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none transition focus:border-brand-primary"
             />
           </label>
 
@@ -328,7 +328,7 @@ export default async function ProfilePage({
               Nome de usuário
             </span>
 
-            <div className="flex rounded-xl border border-slate-700 bg-slate-950 transition focus-within:border-lime-400">
+            <div className="flex rounded-xl border border-slate-700 bg-slate-950 transition focus-within:border-brand-primary">
               <span className="flex items-center pl-4 text-slate-500">
                 @
               </span>
@@ -378,7 +378,7 @@ export default async function ProfilePage({
                   teamsResult.error,
                 ) || teams.length === 0
               }
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none transition focus:border-lime-400 disabled:opacity-50"
+              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none transition focus:border-brand-primary disabled:opacity-50"
             >
               <option value="" disabled>
                 Selecione seu time
@@ -407,7 +407,7 @@ export default async function ProfilePage({
             />
           </div>
 
-          <label className="flex cursor-pointer items-start gap-4 rounded-2xl border border-slate-700 bg-slate-950/40 p-5 transition hover:border-lime-400/50 sm:col-span-2">
+          <label className="flex cursor-pointer items-start gap-4 rounded-2xl border border-slate-700 bg-slate-950/40 p-5 transition hover:border-brand-primary/50 sm:col-span-2">
             <input
               name="emailPredictionRemindersEnabled"
               type="checkbox"
@@ -416,7 +416,7 @@ export default async function ProfilePage({
                 profile
                   .email_prediction_reminders_enabled
               }
-              className="mt-1 h-5 w-5 shrink-0 accent-lime-400"
+              className="mt-1 h-5 w-5 shrink-0 accent-brand-primary"
             />
 
             <span className="min-w-0">
@@ -465,7 +465,7 @@ export default async function ProfilePage({
                   teamsResult.error,
                 ) || teams.length === 0
               }
-              className="w-full rounded-xl bg-lime-400 px-5 py-3 font-extrabold text-slate-950 transition hover:bg-lime-300 disabled:cursor-not-allowed disabled:bg-slate-700 disabled:text-slate-400 sm:w-auto"
+              className="w-full rounded-xl bg-brand-primary px-5 py-3 font-extrabold text-slate-950 transition hover:bg-brand-primary-hover disabled:cursor-not-allowed disabled:bg-slate-700 disabled:text-slate-400 sm:w-auto"
             >
               Salvar alterações
             </button>
@@ -486,7 +486,7 @@ function InformationCard({
   detail: string;
 }) {
   return (
-    <article className="rounded-2xl border border-slate-800 bg-[#0e2131] p-5">
+    <article className="rounded-2xl border border-slate-800 bg-[#08263d] p-5">
       <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
         {label}
       </span>

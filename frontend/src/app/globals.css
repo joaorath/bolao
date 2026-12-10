@@ -1,8 +1,64 @@
 @import "tailwindcss";
 
 :root {
-  --background: #071421;
-  --foreground: #f5f8fa;
+  --brand-background: #03182b;
+  --brand-sidebar: #041d31;
+  --brand-surface: #08263d;
+  --brand-surface-soft: #0b2d46;
+  --brand-border: #1d425d;
+
+  --brand-primary: #ed233c;
+  --brand-primary-hover: #ff4057;
+
+  --brand-secondary: #159fe8;
+  --brand-secondary-hover: #38bdf8;
+
+  --brand-foreground: #f8fafc;
+  --brand-muted: #94afc7;
+
+  --success: #34d399;
+  --warning: #fbbf24;
+
+  --background:
+    var(--brand-background);
+
+  --foreground:
+    var(--brand-foreground);
+}
+
+@theme inline {
+  --color-brand-background:
+    var(--brand-background);
+
+  --color-brand-sidebar:
+    var(--brand-sidebar);
+
+  --color-brand-surface:
+    var(--brand-surface);
+
+  --color-brand-surface-soft:
+    var(--brand-surface-soft);
+
+  --color-brand-border:
+    var(--brand-border);
+
+  --color-brand-primary:
+    var(--brand-primary);
+
+  --color-brand-primary-hover:
+    var(--brand-primary-hover);
+
+  --color-brand-secondary:
+    var(--brand-secondary);
+
+  --color-brand-secondary-hover:
+    var(--brand-secondary-hover);
+
+  --color-brand-foreground:
+    var(--brand-foreground);
+
+  --color-brand-muted:
+    var(--brand-muted);
 }
 
 * {
@@ -10,23 +66,52 @@
 }
 
 html {
-  background: var(--background);
+  background:
+    var(--brand-background);
 }
 
 body {
   margin: 0;
+
   background:
     radial-gradient(
-      circle at 70% 0%,
-      #102b3f 0,
-      transparent 28%
+      circle at 85% -10%,
+      rgb(21 159 232 / 14%) 0,
+      transparent 32%
     ),
-    var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    radial-gradient(
+      circle at 5% 100%,
+      rgb(237 35 60 / 8%) 0,
+      transparent 27%
+    ),
+    var(--brand-background);
+
+  color:
+    var(--brand-foreground);
+
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+}
+
+::selection {
+  background:
+    rgb(237 35 60 / 35%);
+
+  color:
+    #ffffff;
 }
 
 button,
-input {
+input,
+select,
+textarea {
   font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color:
+    transparent;
 }

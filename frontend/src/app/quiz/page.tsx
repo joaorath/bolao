@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import {
   useCallback,
   useEffect,
@@ -511,8 +513,27 @@ export default function QuizPage() {
 
   return (
     <main className="mx-auto max-w-6xl">
-      <header>
-        <span className="text-xs font-extrabold tracking-[0.2em] text-lime-400">
+      {phase !== "playing" && (
+        <Link
+          href="/arena"
+          className="inline-flex items-center gap-2 text-sm font-bold text-brand-secondary transition hover:text-brand-secondary-hover"
+        >
+          <span aria-hidden="true">
+            ←
+          </span>
+
+          Voltar para a Arena
+        </Link>
+      )}
+
+      <header
+        className={
+          phase !== "playing"
+            ? "mt-6"
+            : ""
+        }
+      >
+        <span className="text-xs font-extrabold tracking-[0.2em] text-brand-primary">
           FUTEBOL PARAENSE
         </span>
 
@@ -535,10 +556,10 @@ export default function QuizPage() {
       )}
 
       {phase === "idle" && (
-        <section className="mt-8 overflow-hidden rounded-3xl border border-slate-800 bg-[#0e2131]">
+        <section className="mt-8 overflow-hidden rounded-3xl border border-slate-800 bg-[#08263d]">
           <div className="grid lg:grid-cols-[1.3fr_0.7fr]">
             <div className="p-6 sm:p-9">
-              <span className="inline-flex rounded-full border border-lime-400/30 bg-lime-400/10 px-3 py-1 text-xs font-extrabold text-lime-400">
+              <span className="inline-flex rounded-full border border-brand-primary/30 bg-brand-primary/10 px-3 py-1 text-xs font-extrabold text-brand-primary">
                 10 PERGUNTAS
               </span>
 
@@ -578,7 +599,7 @@ export default function QuizPage() {
                 onClick={() => {
                   void startQuiz();
                 }}
-                className="mt-8 w-full rounded-xl bg-lime-400 px-6 py-3.5 font-extrabold text-slate-950 transition hover:bg-lime-300 disabled:cursor-wait disabled:opacity-60 sm:w-auto"
+                className="mt-8 w-full rounded-xl bg-brand-primary px-6 py-3.5 font-extrabold text-white transition hover:bg-brand-primary-hover disabled:cursor-wait disabled:opacity-60 sm:w-auto"
               >
                 {starting
                   ? "Preparando perguntas..."
@@ -607,7 +628,7 @@ export default function QuizPage() {
 
       {phase === "playing" &&
         question && (
-          <section className="mt-8 rounded-3xl border border-slate-800 bg-[#0e2131] p-5 sm:p-8">
+          <section className="mt-8 rounded-3xl border border-slate-800 bg-[#08263d] p-5 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
@@ -636,7 +657,7 @@ export default function QuizPage() {
                   Pontuação
                 </span>
 
-                <strong className="mt-1 block text-2xl text-lime-400">
+                <strong className="mt-1 block text-2xl text-brand-primary">
                   {score}
                 </strong>
               </div>
@@ -644,7 +665,7 @@ export default function QuizPage() {
 
             <div className="mt-5 h-2 overflow-hidden rounded-full bg-slate-800">
               <div
-                className="h-full rounded-full bg-lime-400 transition-all duration-500"
+                className="h-full rounded-full bg-brand-primary transition-all duration-500"
                 style={{
                   width: `${progressPercentage}%`,
                 }}
@@ -671,7 +692,7 @@ export default function QuizPage() {
                     option.id;
 
                   let optionStyle =
-                    "border-slate-700 bg-slate-950/30 text-slate-200 hover:border-lime-400/60 hover:bg-lime-400/5";
+                    "border-slate-700 bg-slate-950/30 text-slate-200 hover:border-brand-primary/60 hover:bg-brand-primary/5";
 
                   if (
                     feedback &&
@@ -759,7 +780,7 @@ export default function QuizPage() {
                   onClick={
                     continueQuiz
                   }
-                  className="mt-5 w-full rounded-xl bg-lime-400 px-5 py-3 font-extrabold text-slate-950 transition hover:bg-lime-300 sm:w-auto"
+                  className="mt-5 w-full rounded-xl bg-brand-primary px-5 py-3 font-extrabold text-slate-950 transition hover:bg-brand-primary-hover sm:w-auto"
                 >
                   {feedback.completed
                     ? "Ver resultado"
@@ -771,12 +792,12 @@ export default function QuizPage() {
         )}
 
       {phase === "finished" && (
-        <section className="mt-8 rounded-3xl border border-lime-400/30 bg-[#0e2131] p-6 text-center sm:p-10">
+        <section className="mt-8 rounded-3xl border border-brand-primary/30 bg-[#08263d] p-6 text-center sm:p-10">
           <span className="text-6xl">
             🏆
           </span>
 
-          <span className="mt-5 block text-xs font-extrabold uppercase tracking-[0.2em] text-lime-400">
+          <span className="mt-5 block text-xs font-extrabold uppercase tracking-[0.2em] text-brand-primary">
             Quiz concluído
           </span>
 
@@ -822,7 +843,7 @@ export default function QuizPage() {
             onClick={() => {
               void startQuiz();
             }}
-            className="mt-8 rounded-xl bg-lime-400 px-6 py-3.5 font-extrabold text-slate-950 transition hover:bg-lime-300 disabled:opacity-60"
+            className="mt-8 rounded-xl bg-brand-primary px-6 py-3.5 font-extrabold text-slate-950 transition hover:bg-brand-primary-hover disabled:opacity-60"
           >
             {starting
               ? "Preparando..."
@@ -835,7 +856,7 @@ export default function QuizPage() {
         <section className="mt-10">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <span className="text-xs font-extrabold tracking-[0.2em] text-lime-400">
+              <span className="text-xs font-extrabold tracking-[0.2em] text-brand-primary">
                 CLASSIFICAÇÃO
               </span>
 
@@ -847,7 +868,7 @@ export default function QuizPage() {
             {currentUserRanking && (
               <span className="text-sm text-slate-400">
                 Sua posição:{" "}
-                <strong className="text-lime-400">
+                <strong className="text-brand-primary">
                   #
                   {
                     currentUserRanking.position
@@ -857,7 +878,7 @@ export default function QuizPage() {
             )}
           </div>
 
-          <div className="mt-5 overflow-hidden rounded-2xl border border-slate-800 bg-[#0e2131]">
+          <div className="mt-5 overflow-hidden rounded-2xl border border-slate-800 bg-[#08263d]">
             {rankingLoading ? (
               <p className="p-6 text-sm text-slate-400">
                 Carregando ranking...
@@ -922,11 +943,11 @@ export default function QuizPage() {
                             entry.userId ===
                             currentUserRanking
                               ?.userId
-                              ? "bg-lime-400/5"
+                              ? "bg-brand-primary/5"
                               : ""
                           }`}
                         >
-                          <td className="px-5 py-4 font-extrabold text-lime-400">
+                          <td className="px-5 py-4 font-extrabold text-brand-primary">
                             #
                             {
                               entry.position
@@ -985,7 +1006,7 @@ function QuizRule({
 }) {
   return (
     <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-4">
-      <strong className="block text-2xl text-lime-400">
+      <strong className="block text-2xl text-brand-primary">
         {value}
       </strong>
 

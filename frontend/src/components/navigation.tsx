@@ -29,6 +29,7 @@ type NavigationItem = {
   mobileLabel?: string;
   icon: string;
   adminOnly?: boolean;
+  activePaths?: string[];
 };
 
 type SeasonState =
@@ -56,14 +57,14 @@ const navigationItems: NavigationItem[] = [
     icon: "🎯",
   },
   {
-    href: "/quiz",
-    label: "Quiz",
-    icon: "🧠",
-  },
-  {
     href: "/boloes",
     label: "Bolões",
     icon: "⚽",
+  },
+  {
+    href: "/ranking",
+    label: "Ranking",
+    icon: "🏆",
   },
   {
     href: "/ao-vivo",
@@ -71,9 +72,13 @@ const navigationItems: NavigationItem[] = [
     icon: "●",
   },
   {
-    href: "/ranking",
-    label: "Ranking",
-    icon: "🏆",
+    href: "/arena",
+    label: "Arena",
+    icon: "🎮",
+    activePaths: [
+      "/quiz",
+      "/draft",
+    ],
   },
   {
     href: "/admin/partidas",
@@ -89,14 +94,31 @@ const navigationItems: NavigationItem[] = [
   },
 ];
 
-function useActiveRoute(href: string) {
+function useActiveRoute(
+  href: string,
+  activePaths: string[] = [],
+) {
   const pathname = usePathname();
 
-  if (href === "/") {
-    return pathname === "/";
-  }
+  const possiblePaths = [
+    href,
+    ...activePaths,
+  ];
 
-  return pathname.startsWith(href);
+  return possiblePaths.some(
+    (possiblePath) => {
+      if (possiblePath === "/") {
+        return pathname === "/";
+      }
+
+      return (
+        pathname === possiblePath ||
+        pathname.startsWith(
+          `${possiblePath}/`,
+        )
+      );
+    },
+  );
 }
 
 function useIsAdmin() {
@@ -430,11 +452,11 @@ export function Sidebar({
     getVisibleNavigationItems(isAdmin);
 
   return (
-    <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-slate-800 bg-[#091a28] px-5 py-7 lg:flex">
+    <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-brand-border bg-brand-sidebar px-5 py-7 lg:flex">
       <Link
         href="/palpites"
         aria-label="Ir para a página de palpites"
-        className="inline-flex rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-4 focus-visible:ring-offset-[#091a28]"
+        className="inline-flex rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-4 focus-visible:ring-offset-[#041d31]"
       >
         <BrandLogo variant="sidebar" />
       </Link>
@@ -499,7 +521,7 @@ function SeasonCard({
     return (
       <section
         aria-label="Situação da temporada"
-        className="mt-auto rounded-2xl border border-slate-800 bg-[#102738] p-4"
+        className="mt-auto rounded-2xl border border-slate-800 bg-[#0b2d46] p-4"
       >
         <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
           Temporada
@@ -564,9 +586,9 @@ function SeasonCard({
     return (
       <section
         aria-label="Situação da temporada"
-        className="mt-auto rounded-2xl border border-lime-400/20 bg-lime-400/5 p-4"
+        className="mt-auto rounded-2xl border border-brand-primary/20 bg-brand-primary/5 p-4"
       >
-        <span className="text-[10px] font-extrabold uppercase tracking-wider text-lime-400">
+        <span className="text-[10px] font-extrabold uppercase tracking-wider text-brand-primary">
           Próxima rodada
         </span>
 
@@ -589,7 +611,7 @@ function SeasonCard({
   return (
     <section
       aria-label="Situação da temporada"
-      className="mt-auto rounded-2xl border border-slate-800 bg-[#102738] p-4"
+      className="mt-auto rounded-2xl border border-slate-800 bg-[#0b2d46] p-4"
     >
       <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
         Próxima temporada
@@ -615,10 +637,14 @@ function SidebarLink({
   href,
   label,
   icon,
+  activePaths,
   liveMatchesCount,
 }: NavigationLinkProps) {
   const active =
-    useActiveRoute(href);
+    useActiveRoute(
+      href,
+      activePaths,
+    );
 
   const isLiveItem =
     href === "/ao-vivo";
@@ -633,7 +659,7 @@ function SidebarLink({
       }
       className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-bold transition ${
         active
-          ? "bg-slate-800 text-white shadow-[inset_3px_0_0_#a3e635]"
+          ? "bg-slate-800 text-white shadow-[inset_3px_0_0_#ed233c]"
           : "text-slate-400 hover:bg-slate-800 hover:text-white"
       }`}
     >
@@ -686,7 +712,7 @@ export function MobileNavigation() {
   return (
     <nav
       aria-label="Navegação principal para dispositivos móveis"
-      className={`fixed inset-x-0 bottom-0 z-50 grid h-20 border-t border-slate-800 bg-[#091a28]/95 backdrop-blur lg:hidden ${
+      className={`fixed inset-x-0 bottom-0 z-50 grid h-20 border-t border-brand-border bg-brand-sidebar/95 backdrop-blur lg:hidden ${
         isAdmin
           ? "grid-cols-7"
           : "grid-cols-6"
@@ -710,10 +736,14 @@ function MobileLink({
   label,
   mobileLabel,
   icon,
+  activePaths,
   liveMatchesCount,
 }: NavigationLinkProps) {
   const active =
-    useActiveRoute(href);
+    useActiveRoute(
+      href,
+      activePaths,
+    );
 
   const isLiveItem =
     href === "/ao-vivo";
@@ -728,7 +758,7 @@ function MobileLink({
       }
       className={`relative flex min-w-0 flex-col items-center justify-center gap-1 px-1 text-[10px] font-bold transition sm:text-xs ${
         active
-          ? "text-lime-400"
+          ? "text-brand-primary"
           : "text-slate-400 hover:text-white"
       }`}
     >

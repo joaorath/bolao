@@ -16,7 +16,7 @@ export function BirthDateInput({
   );
 
   return (
-    <div className="w-full min-w-0 max-w-full overflow-hidden rounded-xl border border-slate-700 bg-slate-950 transition focus-within:border-lime-400">
+    <div className="w-full min-w-0 max-w-full overflow-hidden rounded-xl border border-slate-700 bg-slate-950 transition focus-within:border-brand-primary">
       <input
         name="birthDate"
         type="text"

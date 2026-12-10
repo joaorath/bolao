@@ -27,10 +27,10 @@ export default function manifest():
       "standalone",
 
     background_color:
-      "#071421",
+      "#03182b",
 
     theme_color:
-      "#a3e635",
+      "#ed233c",
 
     orientation:
       "portrait-primary",

@@ -528,7 +528,7 @@ export function MatchSyncControls() {
 
   if (loading) {
     return (
-      <section className="mb-8 rounded-2xl border border-slate-800 bg-[#0e2131] p-6 text-slate-400">
+      <section className="mb-8 rounded-2xl border border-slate-800 bg-[#08263d] p-6 text-slate-400">
         Carregando controles de sincronização...
       </section>
     );
@@ -614,10 +614,10 @@ export function MatchSyncControls() {
             : "border-emerald-400/30 bg-emerald-400/10 text-emerald-300";
 
   return (
-    <section className="mb-8 rounded-2xl border border-slate-800 bg-[#0e2131] p-5 sm:p-6">
+    <section className="mb-8 rounded-2xl border border-slate-800 bg-[#08263d] p-5 sm:p-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <span className="text-xs font-extrabold tracking-[0.2em] text-lime-400">
+          <span className="text-xs font-extrabold tracking-[0.2em] text-brand-primary">
             CONTROLE DA API
           </span>
 
@@ -638,7 +638,7 @@ export function MatchSyncControls() {
           onClick={() => {
             void loadData(false);
           }}
-          className="shrink-0 rounded-xl border border-lime-400/30 px-4 py-2.5 text-sm font-bold text-lime-400 transition hover:bg-lime-400/10 disabled:cursor-wait disabled:opacity-50"
+          className="shrink-0 rounded-xl border border-brand-primary/30 px-4 py-2.5 text-sm font-bold text-brand-primary transition hover:bg-brand-primary/10 disabled:cursor-wait disabled:opacity-50"
         >
           {refreshing
             ? "Atualizando..."

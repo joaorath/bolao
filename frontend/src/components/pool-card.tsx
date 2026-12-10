@@ -24,8 +24,8 @@ export function PoolCard({
     <article
       className={`rounded-2xl border p-5 transition hover:-translate-y-1 ${
         isGlobal
-          ? "border-lime-400/40 bg-gradient-to-br from-lime-400/10 to-[#0e2131] hover:border-lime-400"
-          : "border-slate-800 bg-[#0e2131] hover:border-slate-600"
+          ? "border-brand-primary/40 bg-gradient-to-br from-brand-primary/10 to-[#08263d] hover:border-brand-primary"
+          : "border-slate-800 bg-[#08263d] hover:border-slate-600"
       }`}
     >
       <div className="flex items-center justify-between gap-3">
@@ -40,7 +40,7 @@ export function PoolCard({
         <span
           className={`rounded-full px-3 py-1 text-xs font-bold ${
             isGlobal
-              ? "border border-lime-400/30 bg-lime-400/10 text-lime-400"
+              ? "border border-brand-primary/30 bg-brand-primary/10 text-brand-primary"
               : "bg-emerald-400/10 text-emerald-400"
           }`}
         >
@@ -95,7 +95,7 @@ export function PoolCard({
                   CÓDIGO DE CONVITE
                 </span>
 
-                <strong className="mt-1 block tracking-[0.15em] text-lime-400">
+                <strong className="mt-1 block tracking-[0.15em] text-brand-primary">
                   {pool.inviteCode}
                 </strong>
               </div>
@@ -127,7 +127,7 @@ export function PoolCard({
       <div className="mt-6 flex gap-3">
         <Link
           href={`/boloes/${pool.id}`}
-          className="flex-1 rounded-xl bg-lime-400 px-4 py-3 text-center text-sm font-extrabold text-slate-950 transition hover:bg-lime-300"
+          className="flex-1 rounded-xl bg-brand-primary px-4 py-3 text-center text-sm font-extrabold text-slate-950 transition hover:bg-brand-primary-hover"
         >
           {isGlobal
             ? "Abrir Bolão Geral"

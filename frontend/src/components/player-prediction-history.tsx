@@ -327,12 +327,12 @@ if (matchIds.length > 0) {
         onMouseDown={(event) => {
           event.stopPropagation();
         }}
-        className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-3xl border border-slate-700 bg-[#0e2131] shadow-2xl sm:rounded-3xl"
+        className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-3xl border border-slate-700 bg-[#08263d] shadow-2xl sm:rounded-3xl"
       >
-        <header className="sticky top-0 z-10 border-b border-slate-800 bg-[#0e2131]/95 p-5 backdrop-blur sm:p-6">
+        <header className="sticky top-0 z-10 border-b border-slate-800 bg-[#08263d]/95 p-5 backdrop-blur sm:p-6">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-lime-400">
+              <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-brand-primary">
                 PALPITES LIBERADOS
               </span>
 
@@ -773,7 +773,7 @@ function SummaryCard({
     slate:
       "border-slate-500/30 bg-slate-500/10 text-slate-300",
     lime:
-      "border-lime-400/30 bg-lime-400/10 text-lime-300",
+      "border-emerald-400/30 bg-emerald-400/10 text-emerald-300",
   };
 
   return (

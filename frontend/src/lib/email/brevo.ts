@@ -149,11 +149,11 @@ export async function sendPredictionReminder({
   const htmlContent = `
     <!doctype html>
     <html lang="pt-BR">
-      <body style="margin:0;background:#071421;color:#ffffff;font-family:Arial,sans-serif;">
+      <body style="margin:0;background:#03182b;color:#ffffff;font-family:Arial,sans-serif;">
         <div style="padding:32px 16px;">
-          <div style="max-width:600px;margin:0 auto;background:#0e2131;border:1px solid #263b4d;border-radius:20px;overflow:hidden;">
+          <div style="max-width:600px;margin:0 auto;background:#08263d;border:1px solid #263b4d;border-radius:20px;overflow:hidden;">
             <div style="padding:28px;background:#102b3e;border-bottom:1px solid #263b4d;">
-              <div style="color:#a3e635;font-size:13px;font-weight:800;letter-spacing:2px;">
+              <div style="color:#ed233c;font-size:13px;font-weight:800;letter-spacing:2px;">
                 CHARQUEONS LEAGUE
               </div>
 
@@ -168,14 +168,14 @@ export async function sendPredictionReminder({
                 A partida está prestes a começar e você ainda não registrou seu palpite ${safePredictionLocation}.
               </p>
 
-              <div style="padding:22px;background:#071421;border:1px solid #334155;border-radius:16px;text-align:center;">
+              <div style="padding:22px;background:#03182b;border:1px solid #334155;border-radius:16px;text-align:center;">
                 <div style="font-size:20px;font-weight:800;">
                   ${safeHomeTeam}
                   <span style="color:#64748b;"> × </span>
                   ${safeAwayTeam}
                 </div>
 
-                <div style="margin-top:12px;color:#a3e635;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:1px;">
+                <div style="margin-top:12px;color:#ed233c;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:1px;">
                     ${safePoolName}
                 </div>
 
@@ -183,7 +183,7 @@ export async function sendPredictionReminder({
                   ${safeCompetition} · Rodada ${round}
                 </div>
 
-                <div style="margin-top:6px;color:#a3e635;font-size:14px;font-weight:700;">
+                <div style="margin-top:6px;color:#ed233c;font-size:14px;font-weight:700;">
                   ${escapeHtml(matchDate)}
                 </div>
               </div>
@@ -191,7 +191,7 @@ export async function sendPredictionReminder({
               <div style="margin-top:24px;text-align:center;">
                 <a
                   href="${predictionUrl}"
-                  style="display:inline-block;padding:14px 24px;background:#a3e635;color:#071421;text-decoration:none;border-radius:12px;font-weight:800;"
+                  style="display:inline-block;padding:14px 24px;background:#ed233c;color:#03182b;text-decoration:none;border-radius:12px;font-weight:800;"
                 >
                   Fazer meu palpite
                 </a>

@@ -117,14 +117,14 @@ export function AdminAuditHistory() {
 
   if (loading) {
     return (
-      <div className="rounded-2xl border border-slate-800 bg-[#0e2131] p-8 text-slate-400">
+      <div className="rounded-2xl border border-slate-800 bg-[#08263d] p-8 text-slate-400">
         Carregando histórico administrativo...
       </div>
     );
   }
 
   return (
-    <section className="overflow-hidden rounded-2xl border border-slate-800 bg-[#0e2131]">
+    <section className="overflow-hidden rounded-2xl border border-slate-800 bg-[#08263d]">
       <div className="flex flex-col gap-4 border-b border-slate-800 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
         <div>
           <span className="text-xs font-extrabold tracking-[0.2em] text-sky-400">
@@ -304,7 +304,7 @@ function ActionBadge({
     MATCH_STATUS_UPDATED:
       "bg-amber-400/10 text-amber-400",
     MATCH_SCORE_UPDATED:
-      "bg-lime-400/10 text-lime-400",
+      "bg-emerald-400/10 text-emerald-400",
     MATCH_DETAILS_UPDATED:
       "bg-sky-400/10 text-sky-400",
   };

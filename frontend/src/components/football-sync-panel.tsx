@@ -281,7 +281,7 @@ export function FootballSyncPanel({
               (match) => (
                 <article
                   key={match.id}
-                  className="rounded-xl border border-slate-800 bg-[#0e2131] p-4"
+                  className="rounded-xl border border-slate-800 bg-[#08263d] p-4"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <span className="text-xs font-bold text-slate-500">
@@ -373,7 +373,7 @@ export function FootballSyncPanel({
                 synchronizing ||
                 preview.matchCount === 0
               }
-              className="mt-4 w-full rounded-xl bg-lime-400 px-5 py-3 font-extrabold text-slate-950 transition hover:bg-lime-300 disabled:cursor-not-allowed disabled:bg-slate-700 disabled:text-slate-400 sm:w-auto"
+              className="mt-4 w-full rounded-xl bg-brand-primary px-5 py-3 font-extrabold text-slate-950 transition hover:bg-brand-primary-hover disabled:cursor-not-allowed disabled:bg-slate-700 disabled:text-slate-400 sm:w-auto"
             >
               {synchronizing
                 ? "Sincronizando..."

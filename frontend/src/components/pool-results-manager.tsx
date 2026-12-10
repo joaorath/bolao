@@ -92,7 +92,7 @@ export function PoolResultsManager({
       </p>
 
       {matches.length === 0 ? (
-        <div className="mt-6 rounded-xl border border-slate-800 bg-[#0e2131] p-5 text-slate-400">
+        <div className="mt-6 rounded-xl border border-slate-800 bg-[#08263d] p-5 text-slate-400">
           Nenhuma partida disponível.
         </div>
       ) : (
@@ -325,7 +325,7 @@ function ResultEditor({
   const saving = savingStatus !== null;
 
   return (
-    <div className="rounded-xl border border-slate-800 bg-[#0e2131] p-4">
+    <div className="rounded-xl border border-slate-800 bg-[#08263d] p-4">
       <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
           <div className="min-w-0">
@@ -519,7 +519,7 @@ function StatusButton({
     rose:
       "border-rose-400/40 text-rose-400 hover:bg-rose-400/10",
     lime:
-      "border-lime-400 bg-lime-400 text-slate-950 hover:bg-lime-300",
+      "border-brand-primary bg-brand-primary text-slate-950 hover:bg-brand-primary-hover",
   };
 
   return (

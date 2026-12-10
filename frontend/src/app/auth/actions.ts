@@ -13,6 +13,7 @@ export type AuthActionResult = {
   message: string;
   invalidFields: string[];
   success?: boolean;
+  redirectTo?: string;
 };
 
 function getText(
@@ -120,8 +121,14 @@ export async function login(
       );
     }
 
-  revalidatePath("/", "layout");
-  redirect(redirectPath);
+    revalidatePath("/", "layout");
+
+    return {
+      message: "",
+      invalidFields: [],
+      success: true,
+      redirectTo: redirectPath,
+    };
 }
 
 export async function signup(

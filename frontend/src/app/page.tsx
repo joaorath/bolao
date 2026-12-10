@@ -45,8 +45,8 @@ export default async function LandingPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#071421] text-white">
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-800 bg-[#071421]/95 shadow-lg shadow-slate-950/20 backdrop-blur-xl">
+    <div className="min-h-screen bg-[#03182b] text-white">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-800 bg-[#03182b]/95 shadow-lg shadow-slate-950/20 backdrop-blur-xl">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-3 px-4 sm:px-5">
           <Link
             href="/"
@@ -55,6 +55,15 @@ export default async function LandingPage() {
           >
             <BrandLogo variant="header" />
           </Link>
+
+          <div className="text-right">
+            <Link
+              href="/recuperar-senha"
+              className="text-sm font-bold text-brand-primary transition hover:text-brand-primary-hover"
+            >
+              Esqueci minha senha
+            </Link>
+          </div>
 
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
             <Link
@@ -66,7 +75,7 @@ export default async function LandingPage() {
 
             <Link
               href="/cadastro"
-              className="rounded-xl bg-lime-400 px-3 py-2.5 text-xs font-extrabold text-slate-950 shadow-lg shadow-lime-400/10 transition hover:bg-lime-300 sm:px-5 sm:text-sm"
+              className="rounded-xl bg-brand-primary px-3 py-2.5 text-xs font-extrabold text-slate-950 shadow-lg shadow-brand-primary/10 transition hover:bg-brand-primary-hover sm:px-5 sm:text-sm"
             >
               Criar conta
             </Link>
@@ -76,17 +85,17 @@ export default async function LandingPage() {
 
       <main className="pt-20">
         <section className="relative overflow-hidden">
-          <div className="absolute left-1/2 top-16 h-72 w-72 -translate-x-1/2 rounded-full bg-lime-400/10 blur-3xl sm:h-96 sm:w-96" />
+          <div className="absolute left-1/2 top-16 h-72 w-72 -translate-x-1/2 rounded-full bg-brand-primary/10 blur-3xl sm:h-96 sm:w-96" />
 
           <div className="relative mx-auto grid max-w-7xl gap-12 px-5 py-14 sm:py-20 lg:grid-cols-2 lg:items-center lg:gap-16 lg:py-28">
             <div className="text-center lg:text-left">
-              <span className="inline-flex rounded-full border border-lime-400/30 bg-lime-400/10 px-4 py-2 text-[10px] font-extrabold tracking-wider text-lime-400 sm:text-xs">
+              <span className="inline-flex rounded-full border border-brand-primary/30 bg-brand-primary/10 px-4 py-2 text-[10px] font-extrabold tracking-wider text-brand-primary sm:text-xs">
                 O BOLÃO DO FUTEBOL PARAENSE
               </span>
 
               <h1 className="mt-7 text-4xl font-black leading-[1.08] sm:text-5xl lg:text-6xl">
                 Palpite, dispute e{" "}
-                <span className="text-lime-400">
+                <span className="text-brand-primary">
                   viva cada jogo.
                 </span>
               </h1>
@@ -101,24 +110,24 @@ export default async function LandingPage() {
               <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
                 <Link
                   href="/cadastro"
-                  className="rounded-xl bg-lime-400 px-7 py-4 text-center font-extrabold text-slate-950 transition hover:bg-lime-300"
+                  className="rounded-xl bg-brand-primary px-7 py-4 text-center font-extrabold text-slate-950 transition hover:bg-brand-primary-hover"
                 >
                   Criar meu bolão
                 </Link>
 
                 <Link
                   href="/login"
-                  className="rounded-xl border border-slate-700 px-7 py-4 text-center font-bold transition hover:border-lime-400 hover:bg-slate-900/50"
+                  className="rounded-xl border border-slate-700 px-7 py-4 text-center font-bold transition hover:border-brand-primary hover:bg-slate-900/50"
                 >
                   Já tenho uma conta
                 </Link>
               </div>
             </div>
 
-            <div className="mx-auto w-full max-w-xl rounded-3xl border border-slate-700 bg-[#0e2131] p-4 shadow-2xl shadow-lime-400/5 sm:p-6 lg:max-w-none">
+            <div className="mx-auto w-full max-w-xl rounded-3xl border border-slate-700 bg-[#08263d] p-4 shadow-2xl shadow-brand-primary/5 sm:p-6 lg:max-w-none">
               <div className="flex flex-col gap-3 min-[390px]:flex-row min-[390px]:items-center min-[390px]:justify-between">
                 <div>
-                  <span className="text-[10px] font-bold tracking-wider text-lime-400 sm:text-xs">
+                  <span className="text-[10px] font-bold tracking-wider text-brand-primary sm:text-xs">
                     CHARQUEONS DA RESENHA
                   </span>
 
@@ -187,10 +196,10 @@ export default async function LandingPage() {
           </div>
         </section>
 
-        <section className="border-y border-slate-800 bg-[#091a28]">
+        <section className="border-y border-slate-800 bg-[#041d31]">
           <div className="mx-auto max-w-7xl px-5 py-16 sm:py-20">
             <div className="mx-auto max-w-2xl text-center">
-              <span className="text-xs font-extrabold tracking-[0.2em] text-lime-400">
+              <span className="text-xs font-extrabold tracking-[0.2em] text-brand-primary">
                 FUNCIONALIDADES
               </span>
 
@@ -204,7 +213,7 @@ export default async function LandingPage() {
               {features.map((feature) => (
                 <article
                   key={feature.title}
-                  className="rounded-2xl border border-slate-800 bg-[#0e2131] p-6 transition hover:-translate-y-1 hover:border-lime-400/40"
+                  className="rounded-2xl border border-slate-800 bg-[#08263d] p-6 transition hover:-translate-y-1 hover:border-brand-primary/40"
                 >
                   <span className="text-3xl">
                     {feature.icon}
@@ -226,7 +235,7 @@ export default async function LandingPage() {
         <section className="mx-auto max-w-7xl px-5 py-16 sm:py-20">
           <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
             <div className="text-center lg:text-left">
-              <span className="text-xs font-extrabold tracking-[0.2em] text-lime-400">
+              <span className="text-xs font-extrabold tracking-[0.2em] text-brand-primary">
                 COMO FUNCIONA
               </span>
 
@@ -270,7 +279,7 @@ export default async function LandingPage() {
           </div>
         </section>
 
-        <section className="border-t border-slate-800 bg-[#091a28]">
+        <section className="border-t border-slate-800 bg-[#041d31]">
           <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-5 py-8 text-center text-sm text-slate-500 sm:flex-row sm:text-left">
             <span>
               Charqueons League · MVP 2026
@@ -304,11 +313,11 @@ function RankingPreview({
     <div
       className={`grid grid-cols-[34px_40px_minmax(0,1fr)_auto] items-center gap-2 rounded-xl p-3 sm:grid-cols-[40px_44px_minmax(0,1fr)_auto] sm:gap-3 ${
         highlighted
-          ? "border border-lime-400/20 bg-lime-400/10"
+          ? "border border-brand-primary/20 bg-brand-primary/10"
           : "border border-transparent bg-slate-950/30"
       }`}
     >
-      <strong className="text-sm text-lime-400 sm:text-base">
+      <strong className="text-sm text-brand-primary sm:text-base">
         {position}
       </strong>
 
@@ -357,8 +366,8 @@ function Step({
   description: string;
 }) {
   return (
-    <div className="rounded-2xl border border-slate-800 bg-[#0e2131] p-5">
-      <span className="text-sm font-black text-lime-400">
+    <div className="rounded-2xl border border-slate-800 bg-[#08263d] p-5">
+      <span className="text-sm font-black text-brand-primary">
         {number}
       </span>
 

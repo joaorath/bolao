@@ -107,7 +107,7 @@ export default function CreatePoolPage() {
               CÓDIGO DE CONVITE
             </span>
 
-            <strong className="mt-2 block text-3xl tracking-[0.2em] text-lime-400">
+            <strong className="mt-2 block text-3xl tracking-[0.2em] text-brand-primary">
               {
                 state.pool
                   .inviteCode
@@ -128,14 +128,14 @@ export default function CreatePoolPage() {
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <Link
               href="/boloes"
-              className="rounded-xl bg-lime-400 px-5 py-3 text-center font-extrabold text-slate-950"
+              className="rounded-xl bg-brand-primary px-5 py-3 text-center font-extrabold text-slate-950"
             >
               Ver meus bolões
             </Link>
 
             <Link
               href={`/boloes/${state.pool.id}`}
-              className="rounded-xl border border-lime-400 px-5 py-3 text-center font-bold text-lime-400"
+              className="rounded-xl border border-brand-primary px-5 py-3 text-center font-bold text-brand-primary"
             >
               Abrir bolão
             </Link>
@@ -149,13 +149,13 @@ export default function CreatePoolPage() {
     <div className="mx-auto max-w-2xl">
       <Link
         href="/boloes"
-        className="text-sm font-bold text-lime-400"
+        className="text-sm font-bold text-brand-primary"
       >
         ← Voltar para bolões
       </Link>
 
       <header className="mt-6">
-        <span className="text-xs font-extrabold tracking-[0.2em] text-lime-400">
+        <span className="text-xs font-extrabold tracking-[0.2em] text-brand-primary">
           NOVO BOLÃO
         </span>
 
@@ -178,7 +178,7 @@ export default function CreatePoolPage() {
 
       <form
         action={formAction}
-        className="mt-8 space-y-6 rounded-2xl border border-slate-800 bg-[#0e2131] p-6"
+        className="mt-8 space-y-6 rounded-2xl border border-slate-800 bg-[#08263d] p-6"
       >
         <label className="block">
           <span className="text-sm font-bold">
@@ -191,7 +191,7 @@ export default function CreatePoolPage() {
             minLength={3}
             maxLength={80}
             placeholder="Ex.: Bolão da Série B"
-            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950/50 px-4 py-3 outline-none transition focus:border-lime-400"
+            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950/50 px-4 py-3 outline-none transition focus:border-brand-primary"
           />
         </label>
 
@@ -213,7 +213,7 @@ export default function CreatePoolPage() {
             }
             placeholder="Explique quem participará deste bolão."
             rows={4}
-            className="mt-2 w-full resize-none rounded-xl border border-slate-700 bg-slate-950/50 px-4 py-3 outline-none transition focus:border-lime-400"
+            className="mt-2 w-full resize-none rounded-xl border border-slate-700 bg-slate-950/50 px-4 py-3 outline-none transition focus:border-brand-primary"
           />
 
           <span className="mt-1 block text-right text-xs text-slate-500">
@@ -233,7 +233,7 @@ export default function CreatePoolPage() {
             defaultValue={
               "Campeonato Brasileiro Série B"
             }
-            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none focus:border-lime-400"
+            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none focus:border-brand-primary"
           >
             {supportedCompetitions.map(
               (competition) => (
@@ -271,7 +271,7 @@ export default function CreatePoolPage() {
               className={`cursor-pointer rounded-xl border p-4 ${
                 visibility ===
                 "PRIVATE"
-                  ? "border-lime-400 bg-lime-400/10"
+                  ? "border-brand-primary bg-brand-primary/10"
                   : "border-slate-700"
               }`}
             >
@@ -305,7 +305,7 @@ export default function CreatePoolPage() {
               className={`cursor-pointer rounded-xl border p-4 ${
                 visibility ===
                 "PUBLIC"
-                  ? "border-lime-400 bg-lime-400/10"
+                  ? "border-brand-primary bg-brand-primary/10"
                   : "border-slate-700"
               }`}
             >
@@ -340,7 +340,7 @@ export default function CreatePoolPage() {
         <button
           type="submit"
           disabled={pending}
-          className="w-full rounded-xl bg-lime-400 px-5 py-3 font-extrabold text-slate-950 transition hover:bg-lime-300 disabled:cursor-not-allowed disabled:bg-slate-700 disabled:text-slate-400"
+          className="w-full rounded-xl bg-brand-primary px-5 py-3 font-extrabold text-slate-950 transition hover:bg-brand-primary-hover disabled:cursor-not-allowed disabled:bg-slate-700 disabled:text-slate-400"
         >
           {pending
             ? "Criando bolão..."

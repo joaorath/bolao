@@ -26,13 +26,13 @@ export default function JoinPoolPage() {
     <div className="mx-auto max-w-2xl">
       <Link
         href="/boloes"
-        className="text-sm font-bold text-lime-400"
+        className="text-sm font-bold text-brand-primary"
       >
         ← Voltar para bolões
       </Link>
 
       <header className="mt-6">
-        <span className="text-xs font-extrabold tracking-[0.2em] text-lime-400">
+        <span className="text-xs font-extrabold tracking-[0.2em] text-brand-primary">
           CONVITE
         </span>
 
@@ -54,7 +54,7 @@ export default function JoinPoolPage() {
 
       <form
         action={formAction}
-        className="mt-8 rounded-2xl border border-slate-800 bg-[#0e2131] p-6"
+        className="mt-8 rounded-2xl border border-slate-800 bg-[#08263d] p-6"
       >
         <label className="block">
           <span className="text-sm font-bold">
@@ -73,7 +73,7 @@ export default function JoinPoolPage() {
             placeholder="Ex.: A1B2C3D4"
             autoComplete="off"
             maxLength={8}
-            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950/50 px-4 py-3 uppercase tracking-widest outline-none focus:border-lime-400"
+            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950/50 px-4 py-3 uppercase tracking-widest outline-none focus:border-brand-primary"
           />
         </label>
 
@@ -88,7 +88,7 @@ export default function JoinPoolPage() {
         <button
           type="submit"
           disabled={pending}
-          className="mt-6 w-full rounded-xl bg-lime-400 px-5 py-3 font-extrabold text-slate-950 transition hover:bg-lime-300 disabled:cursor-not-allowed disabled:bg-slate-700 disabled:text-slate-400"
+          className="mt-6 w-full rounded-xl bg-brand-primary px-5 py-3 font-extrabold text-slate-950 transition hover:bg-brand-primary-hover disabled:cursor-not-allowed disabled:bg-slate-700 disabled:text-slate-400"
         >
           {pending
             ? "Entrando no bolão..."

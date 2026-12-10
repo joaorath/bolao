@@ -19,7 +19,7 @@ export default async function LoginPage({
 
   return (
     <div className="mx-auto flex min-h-[70vh] max-w-md items-center">
-      <section className="w-full rounded-3xl border border-slate-800 bg-[#0e2131] p-7 shadow-2xl">
+      <section className="w-full rounded-3xl border border-slate-800 bg-[#08263d] p-7 shadow-2xl">
         <div className="text-center">
           <BrandLogo />
 
@@ -68,7 +68,7 @@ export default async function LoginPage({
               autoComplete="email"
               required
               placeholder="voce@email.com"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none transition focus:border-lime-400"
+              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none transition focus:border-brand-primary"
             />
           </label>
 
@@ -84,14 +84,14 @@ export default async function LoginPage({
               required
               minLength={8}
               placeholder="Sua senha"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none transition focus:border-lime-400"
+              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none transition focus:border-brand-primary"
             />
           </label>
 
           <div className="flex justify-end">
             <Link
               href="/recuperar-senha"
-              className="text-sm font-bold text-lime-400 transition hover:text-lime-300"
+              className="text-sm font-bold text-brand-primary transition hover:text-brand-primary-hover"
             >
               Esqueci minha senha
             </Link>
@@ -99,7 +99,7 @@ export default async function LoginPage({
 
           <button
             type="submit"
-            className="w-full rounded-xl bg-lime-400 px-5 py-3 font-extrabold text-slate-950 transition hover:bg-lime-300"
+            className="w-full rounded-xl bg-brand-primary px-5 py-3 font-extrabold text-slate-950 transition hover:bg-brand-primary-hover"
           >
             Entrar
           </button>
@@ -109,7 +109,7 @@ export default async function LoginPage({
           Ainda não tem uma conta?{" "}
           <Link
             href="/cadastro"
-            className="font-bold text-lime-400"
+            className="font-bold text-brand-primary"
           >
             Criar conta
           </Link>

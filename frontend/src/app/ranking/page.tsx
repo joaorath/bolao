@@ -122,7 +122,7 @@ export default function RankingPage() {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-6xl rounded-2xl border border-slate-800 bg-[#0e2131] p-8 text-slate-400">
+      <div className="mx-auto max-w-6xl rounded-2xl border border-slate-800 bg-[#08263d] p-8 text-slate-400">
         Carregando o ranking geral...
       </div>
     );
@@ -132,7 +132,7 @@ export default function RankingPage() {
     <div className="mx-auto max-w-6xl">
       <header className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <span className="text-xs font-extrabold tracking-[0.2em] text-lime-400">
+          <span className="text-xs font-extrabold tracking-[0.2em] text-brand-primary">
             CLASSIFICAÇÃO
           </span>
 
@@ -160,7 +160,7 @@ export default function RankingPage() {
                   event.target.value,
                 )
               }
-              className="w-full rounded-xl border border-slate-700 bg-[#0e2131] px-4 py-3 font-bold outline-none transition focus:border-lime-400 lg:min-w-72"
+              className="w-full rounded-xl border border-slate-700 bg-[#08263d] px-4 py-3 font-bold outline-none transition focus:border-brand-primary lg:min-w-72"
             >
               {globalPool && (
                 <option value={globalPool.id}>
@@ -208,7 +208,7 @@ export default function RankingPage() {
 
           <Link
             href="/boloes"
-            className="mt-6 inline-block rounded-xl bg-lime-400 px-5 py-3 font-extrabold text-slate-950"
+            className="mt-6 inline-block rounded-xl bg-brand-primary px-5 py-3 font-extrabold text-slate-950"
           >
             Ver bolões
           </Link>
@@ -229,7 +229,7 @@ export default function RankingPage() {
             </div>
 
             {selectedPool.is_global && (
-              <span className="w-fit rounded-full border border-lime-400/30 bg-lime-400/10 px-3 py-1.5 text-xs font-extrabold text-lime-400">
+              <span className="w-fit rounded-full border border-brand-primary/30 bg-brand-primary/10 px-3 py-1.5 text-xs font-extrabold text-brand-primary">
                 TODOS OS PARTICIPANTES
               </span>
             )}

@@ -206,7 +206,7 @@ export function PasswordRecoveryFlow({
                 );
               }}
               placeholder="voce@email.com"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none transition focus:border-lime-400"
+              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none transition focus:border-brand-primary"
             />
           </label>
 
@@ -225,14 +225,14 @@ export function PasswordRecoveryFlow({
               maxLength={8}
               pattern="[0-9]{8}"
               placeholder="00000000"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-center text-2xl font-extrabold tracking-[0.2em] sm:tracking-[0.35em] outline-none transition focus:border-lime-400"
+              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-center text-2xl font-extrabold tracking-[0.2em] sm:tracking-[0.35em] outline-none transition focus:border-brand-primary"
             />
           </label>
 
           <button
             type="submit"
             disabled={pending}
-            className="w-full rounded-xl bg-lime-400 px-5 py-3 font-extrabold text-slate-950 transition hover:bg-lime-300 disabled:cursor-wait disabled:opacity-60"
+            className="w-full rounded-xl bg-brand-primary px-5 py-3 font-extrabold text-slate-950 transition hover:bg-brand-primary-hover disabled:cursor-wait disabled:opacity-60"
           >
             {pending
               ? "Verificando..."
@@ -246,7 +246,7 @@ export function PasswordRecoveryFlow({
             returnToEmailStep
           }
           disabled={pending}
-          className="mt-5 w-full text-center text-sm font-bold text-lime-400 transition hover:text-lime-300 disabled:opacity-50"
+          className="mt-5 w-full text-center text-sm font-bold text-brand-primary transition hover:text-brand-primary-hover disabled:opacity-50"
         >
           Enviar um novo código
         </button>
@@ -305,14 +305,14 @@ export function PasswordRecoveryFlow({
               );
             }}
             placeholder="voce@email.com"
-            className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none transition focus:border-lime-400"
+            className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none transition focus:border-brand-primary"
           />
         </label>
 
         <button
           type="submit"
           disabled={pending}
-          className="w-full rounded-xl bg-lime-400 px-5 py-3 font-extrabold text-slate-950 transition hover:bg-lime-300 disabled:cursor-wait disabled:opacity-60"
+          className="w-full rounded-xl bg-brand-primary px-5 py-3 font-extrabold text-slate-950 transition hover:bg-brand-primary-hover disabled:cursor-wait disabled:opacity-60"
         >
           {pending
             ? "Enviando..."

@@ -137,7 +137,7 @@ export default function PredictionsPage() {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-5xl rounded-2xl border border-slate-800 bg-[#0e2131] p-8 text-slate-400">
+      <div className="mx-auto max-w-5xl rounded-2xl border border-slate-800 bg-[#08263d] p-8 text-slate-400">
         Carregando seus palpites...
       </div>
     );
@@ -147,7 +147,7 @@ export default function PredictionsPage() {
     <div className="mx-auto max-w-5xl">
       <header className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <span className="text-xs font-extrabold tracking-[0.2em] text-lime-400">
+          <span className="text-xs font-extrabold tracking-[0.2em] text-brand-primary">
             SEUS JOGOS
           </span>
 
@@ -174,7 +174,7 @@ export default function PredictionsPage() {
                   event.target.value,
                 )
               }
-              className="w-full rounded-xl border border-slate-700 bg-[#0e2131] px-4 py-3 font-bold outline-none transition focus:border-lime-400 lg:min-w-72"
+              className="w-full rounded-xl border border-slate-700 bg-[#08263d] px-4 py-3 font-bold outline-none transition focus:border-brand-primary lg:min-w-72"
             >
               {globalPool && (
                 <option value={globalPool.id}>
@@ -206,7 +206,7 @@ export default function PredictionsPage() {
       )}
 
       {!loadError && pools.length === 0 && (
-        <div className="mt-8 rounded-2xl border border-slate-800 bg-[#0e2131] p-8 text-center">
+        <div className="mt-8 rounded-2xl border border-slate-800 bg-[#08263d] p-8 text-center">
           <span className="text-4xl">
             ⚽
           </span>
@@ -222,7 +222,7 @@ export default function PredictionsPage() {
 
           <Link
             href="/boloes"
-            className="mt-5 inline-block rounded-xl bg-lime-400 px-5 py-3 font-extrabold text-slate-950"
+            className="mt-5 inline-block rounded-xl bg-brand-primary px-5 py-3 font-extrabold text-slate-950"
           >
             Ver bolões
           </Link>
@@ -231,7 +231,7 @@ export default function PredictionsPage() {
 
       {selectedPool && (
         <section className="mt-8">
-          <div className="mb-5 flex flex-col gap-3 rounded-2xl border border-slate-800 bg-[#0e2131] p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mb-5 flex flex-col gap-3 rounded-2xl border border-slate-800 bg-[#08263d] p-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
                 {selectedPool.competition}
@@ -243,7 +243,7 @@ export default function PredictionsPage() {
             </div>
 
             {selectedPool.is_global && (
-              <span className="w-fit rounded-full border border-lime-400/30 bg-lime-400/10 px-3 py-1.5 text-xs font-extrabold text-lime-400">
+              <span className="w-fit rounded-full border border-brand-primary/30 bg-brand-primary/10 px-3 py-1.5 text-xs font-extrabold text-brand-primary">
                 DISPUTA GERAL
               </span>
             )}

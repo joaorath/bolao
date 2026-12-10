@@ -216,7 +216,7 @@ export function AdminMatchForm({
   }
 
   return (
-    <section className="mb-8 overflow-hidden rounded-2xl border border-slate-800 bg-[#0e2131]">
+    <section className="mb-8 overflow-hidden rounded-2xl border border-slate-800 bg-[#08263d]">
       <button
         type="button"
         onClick={() =>
@@ -225,7 +225,7 @@ export function AdminMatchForm({
         className="flex w-full items-center justify-between gap-4 p-5 text-left sm:p-6"
       >
         <div>
-          <span className="text-xs font-extrabold tracking-[0.2em] text-lime-400">
+          <span className="text-xs font-extrabold tracking-[0.2em] text-brand-primary">
             NOVA PARTIDA
           </span>
 
@@ -239,7 +239,7 @@ export function AdminMatchForm({
           </p>
         </div>
 
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-lime-400 text-2xl font-bold text-slate-950">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-primary text-2xl font-bold text-slate-950">
           {open ? "−" : "+"}
         </span>
       </button>
@@ -287,7 +287,7 @@ export function AdminMatchForm({
                     event.target.value,
                   )
                 }
-                className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none focus:border-lime-400"
+                className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none focus:border-brand-primary"
               />
             </label>
           </div>
@@ -357,7 +357,7 @@ export function AdminMatchForm({
             <button
               type="submit"
               disabled={saving}
-              className="rounded-xl bg-lime-400 px-6 py-3 text-sm font-extrabold text-slate-950 transition hover:bg-lime-300 disabled:cursor-not-allowed disabled:bg-slate-700"
+              className="rounded-xl bg-brand-primary px-6 py-3 text-sm font-extrabold text-slate-950 transition hover:bg-brand-primary-hover disabled:cursor-not-allowed disabled:bg-slate-700"
             >
               {saving
                 ? "Cadastrando..."
@@ -393,7 +393,7 @@ function TeamFields({
 }) {
   return (
     <fieldset className="rounded-2xl border border-slate-800 bg-slate-950/30 p-4">
-      <legend className="px-2 text-sm font-extrabold text-lime-400">
+      <legend className="px-2 text-sm font-extrabold text-brand-primary">
         {title}
       </legend>
 
@@ -474,7 +474,7 @@ function TextField({
         onChange={(event) =>
           onChange(event.target.value)
         }
-        className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none focus:border-lime-400"
+        className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none focus:border-brand-primary"
       />
     </label>
   );
@@ -509,7 +509,7 @@ function NumberField({
         onChange={(event) =>
           onChange(event.target.value)
         }
-        className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none focus:border-lime-400"
+        className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none focus:border-brand-primary"
       />
     </label>
   );

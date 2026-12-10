@@ -88,7 +88,7 @@ export function LiveMatchCard({
             : "AO VIVO"}
         </span>
 
-        <strong className="text-lime-400">
+        <strong className="text-brand-primary">
           {halftime
             ? "INT"
             : "EM ANDAMENTO"}

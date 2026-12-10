@@ -407,7 +407,7 @@ export default function PoolDetailsPage() {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-6xl rounded-2xl border border-slate-800 bg-[#0e2131] p-8 text-slate-400">
+      <div className="mx-auto max-w-6xl rounded-2xl border border-slate-800 bg-[#08263d] p-8 text-slate-400">
         Carregando bolão...
       </div>
     );
@@ -415,7 +415,7 @@ export default function PoolDetailsPage() {
 
   if (!pool) {
     return (
-      <div className="mx-auto max-w-3xl rounded-2xl border border-slate-800 bg-[#0e2131] p-8 text-center">
+      <div className="mx-auto max-w-3xl rounded-2xl border border-slate-800 bg-[#08263d] p-8 text-center">
         <span className="text-4xl">
           ⚽
         </span>
@@ -431,7 +431,7 @@ export default function PoolDetailsPage() {
 
         <Link
           href="/boloes"
-          className="mt-6 inline-block rounded-xl bg-lime-400 px-5 py-3 font-extrabold text-slate-950"
+          className="mt-6 inline-block rounded-xl bg-brand-primary px-5 py-3 font-extrabold text-slate-950"
         >
           Voltar para bolões
         </Link>
@@ -443,7 +443,7 @@ export default function PoolDetailsPage() {
     <div className="mx-auto max-w-6xl">
       <Link
         href="/boloes"
-        className="text-sm font-bold text-lime-400"
+        className="text-sm font-bold text-brand-primary"
       >
         ← Voltar para bolões
       </Link>
@@ -451,19 +451,19 @@ export default function PoolDetailsPage() {
       <header
         className={`mt-6 rounded-3xl border p-6 md:p-8 ${
           pool.isGlobal
-            ? "border-lime-400/30 bg-gradient-to-br from-lime-400/10 to-[#0e2131]"
-            : "border-slate-800 bg-[#0e2131]"
+            ? "border-brand-primary/30 bg-gradient-to-br from-brand-primary/10 to-[#08263d]"
+            : "border-slate-800 bg-[#08263d]"
         }`}
       >
         <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-3">
-              <span className="text-xs font-extrabold tracking-[0.2em] text-lime-400">
+              <span className="text-xs font-extrabold tracking-[0.2em] text-brand-primary">
                 {pool.competition.toUpperCase()}
               </span>
 
               {pool.isGlobal && (
-                <span className="rounded-full border border-lime-400/30 bg-lime-400/10 px-3 py-1 text-[10px] font-extrabold text-lime-400">
+                <span className="rounded-full border border-brand-primary/30 bg-brand-primary/10 px-3 py-1 text-[10px] font-extrabold text-brand-primary">
                   BOLÃO OFICIAL
                 </span>
               )}
@@ -487,7 +487,7 @@ export default function PoolDetailsPage() {
           </div>
 
           {pool.isGlobal ? (
-            <span className="w-fit rounded-xl border border-lime-400/30 px-4 py-3 text-sm font-bold text-lime-400">
+            <span className="w-fit rounded-xl border border-brand-primary/30 px-4 py-3 text-sm font-bold text-brand-primary">
               Participação automática
             </span>
           ) : (
@@ -542,7 +542,7 @@ export default function PoolDetailsPage() {
               }
               className={`whitespace-nowrap rounded-xl px-4 py-2.5 text-sm font-bold transition ${
                 activeTab === tab.id
-                  ? "bg-lime-400 text-slate-950"
+                  ? "bg-brand-primary text-slate-950"
                   : "text-slate-400 hover:bg-slate-800 hover:text-white"
               }`}
             >
@@ -617,10 +617,10 @@ function OverviewTab({
 
   return (
     <div className="grid gap-5 lg:grid-cols-3">
-      <section className="rounded-2xl border border-slate-800 bg-[#0e2131] p-5 sm:p-6 lg:col-span-2">
+      <section className="rounded-2xl border border-slate-800 bg-[#08263d] p-5 sm:p-6 lg:col-span-2">
         {featuredMatch ? (
           <>
-            <span className="text-xs font-extrabold tracking-[0.2em] text-lime-400">
+            <span className="text-xs font-extrabold tracking-[0.2em] text-brand-primary">
               {featuredMatch.status === "LIVE"
                 ? "AO VIVO"
                 : featuredMatch.status ===
@@ -689,7 +689,7 @@ function OverviewTab({
       </section>
 
       <div className="space-y-5">
-        <section className="rounded-2xl border border-slate-800 bg-[#0e2131] p-6">
+        <section className="rounded-2xl border border-slate-800 bg-[#08263d] p-6">
           <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
             Jogos do bolão
           </span>
@@ -705,8 +705,8 @@ function OverviewTab({
         </section>
 
         {pool.isGlobal ? (
-          <section className="rounded-2xl border border-lime-400/20 bg-lime-400/5 p-6">
-            <span className="text-xs font-bold uppercase tracking-wider text-lime-400">
+          <section className="rounded-2xl border border-brand-primary/20 bg-brand-primary/5 p-6">
+            <span className="text-xs font-bold uppercase tracking-wider text-brand-primary">
               Disputa oficial
             </span>
 
@@ -721,19 +721,19 @@ function OverviewTab({
           </section>
         ) : (
           pool.inviteCode && (
-            <section className="rounded-2xl border border-slate-800 bg-[#0e2131] p-6">
+            <section className="rounded-2xl border border-slate-800 bg-[#08263d] p-6">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
                 Código de convite
               </span>
 
-              <strong className="mt-2 block text-2xl tracking-widest text-lime-400">
+              <strong className="mt-2 block text-2xl tracking-widest text-brand-primary">
                 {pool.inviteCode}
               </strong>
 
               <button
                 type="button"
                 onClick={onCopyInvite}
-                className="mt-4 rounded-xl border border-slate-700 px-4 py-2 text-sm font-bold transition hover:border-lime-400"
+                className="mt-4 rounded-xl border border-slate-700 px-4 py-2 text-sm font-bold transition hover:border-brand-primary"
               >
                 Copiar código
               </button>
@@ -769,7 +769,7 @@ function RoundsTab({
 
   if (rounds.length === 0) {
     return (
-      <div className="rounded-2xl border border-slate-800 bg-[#0e2131] p-6 text-slate-400">
+      <div className="rounded-2xl border border-slate-800 bg-[#08263d] p-6 text-slate-400">
         Nenhum jogo disponível.
       </div>
     );
@@ -792,7 +792,7 @@ function RoundsTab({
               .map((match) => (
                 <div
                   key={match.id}
-                  className="rounded-2xl border border-slate-800 bg-[#0e2131] p-4 sm:p-5"
+                  className="rounded-2xl border border-slate-800 bg-[#08263d] p-4 sm:p-5"
                 >
                   <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:gap-4">
                     <TeamIdentity
@@ -818,7 +818,7 @@ function RoundsTab({
                           ? `Placar ${match.homeScore} a ${match.awayScore}`
                           : "Placar ainda não disponível"
                       }
-                      className="rounded-xl bg-slate-950 px-3 py-2 text-center text-sm text-lime-400 sm:text-base"
+                      className="rounded-xl bg-slate-950 px-3 py-2 text-center text-sm text-brand-primary sm:text-base"
                     >
                       {match.homeScore !==
                         undefined &&

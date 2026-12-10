@@ -63,7 +63,7 @@ export function BrandLogo({
             Charqueons
           </strong>
 
-          <span className="hidden text-[10px] font-bold tracking-[0.25em] text-lime-400 min-[370px]:block">
+          <span className="hidden text-[10px] font-bold tracking-[0.25em] text-brand-primary min-[370px]:block">
             LEAGUE
           </span>
         </span>

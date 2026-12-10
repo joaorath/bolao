@@ -8,7 +8,7 @@ export function RankingCard({
   entries,
 }: RankingCardProps) {
   return (
-    <section className="rounded-2xl border border-slate-800 bg-[#0e2131] p-5">
+    <section className="rounded-2xl border border-slate-800 bg-[#08263d] p-5">
       <div className="mb-4">
         <h2 className="text-lg font-extrabold">
           Ranking geral
@@ -25,7 +25,7 @@ export function RankingCard({
             key={entry.id}
             className={`grid grid-cols-[36px_1fr_auto] items-center gap-3 border-t border-slate-800 px-2 py-3 ${
               entry.isCurrentUser
-                ? "rounded-xl bg-lime-400/10"
+                ? "rounded-xl bg-brand-primary/10"
                 : ""
             }`}
           >

@@ -27,7 +27,7 @@ export default async function RecoverPasswordPage({
 
   return (
     <div className="mx-auto flex min-h-[70vh] max-w-md items-center">
-      <section className="w-full rounded-3xl border border-slate-800 bg-[#0e2131] p-7 shadow-2xl">
+      <section className="w-full rounded-3xl border border-slate-800 bg-[#08263d] p-7 shadow-2xl">
         <BrandLogo />
 
         <PasswordRecoveryFlow
@@ -40,7 +40,7 @@ export default async function RecoverPasswordPage({
           Lembrou sua senha?{" "}
           <Link
             href="/login"
-            className="font-bold text-lime-400 hover:text-lime-300"
+            className="font-bold text-brand-primary hover:text-brand-primary-hover"
           >
             Voltar para o login
           </Link>

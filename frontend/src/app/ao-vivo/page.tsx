@@ -339,7 +339,7 @@ export default function LivePage() {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-5xl rounded-2xl border border-slate-800 bg-[#0e2131] p-8 text-slate-400">
+      <div className="mx-auto max-w-5xl rounded-2xl border border-slate-800 bg-[#08263d] p-8 text-slate-400">
         Procurando partidas ao vivo...
       </div>
     );
@@ -371,7 +371,7 @@ export default function LivePage() {
           onClick={() =>
             loadLiveMatches()
           }
-          className="rounded-xl border border-slate-700 px-4 py-2.5 text-sm font-bold transition hover:border-lime-400 disabled:cursor-wait disabled:opacity-60"
+          className="rounded-xl border border-slate-700 px-4 py-2.5 text-sm font-bold transition hover:border-brand-primary disabled:cursor-wait disabled:opacity-60"
         >
           {refreshing
             ? "Atualizando..."
@@ -418,7 +418,7 @@ export default function LivePage() {
 
             <Link
               href="/palpites"
-              className="mt-6 inline-block rounded-xl bg-lime-400 px-5 py-3 font-extrabold text-slate-950"
+              className="mt-6 inline-block rounded-xl bg-brand-primary px-5 py-3 font-extrabold text-slate-950"
             >
               Ver próximos palpites
             </Link>

@@ -624,7 +624,7 @@ export function PoolRanking({
 
   if (status === "loading") {
     return (
-      <div className="rounded-2xl border border-slate-800 bg-[#0e2131] p-8 text-slate-400">
+      <div className="rounded-2xl border border-slate-800 bg-[#08263d] p-8 text-slate-400">
         Calculando ranking no servidor...
       </div>
     );
@@ -691,7 +691,7 @@ export function PoolRanking({
 
   return (
     <>
-      <section className="overflow-hidden rounded-2xl border border-slate-800 bg-[#0e2131]">
+      <section className="overflow-hidden rounded-2xl border border-slate-800 bg-[#08263d]">
         <div className="border-b border-slate-800 p-4 sm:p-5">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
@@ -710,7 +710,7 @@ export function PoolRanking({
                   className={`flex-1 rounded-lg px-4 py-2 text-sm font-bold transition sm:flex-none ${
                     rankingMode ===
                     "general"
-                      ? "bg-lime-400 text-slate-950"
+                      ? "bg-brand-primary text-slate-950"
                       : "text-slate-400 hover:bg-slate-800 hover:text-white"
                   }`}
                 >
@@ -731,7 +731,7 @@ export function PoolRanking({
                   className={`flex-1 rounded-lg px-4 py-2 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-40 sm:flex-none ${
                     rankingMode ===
                     "round"
-                      ? "bg-lime-400 text-slate-950"
+                      ? "bg-brand-primary text-slate-950"
                       : "text-slate-400 hover:bg-slate-800 hover:text-white"
                   }`}
                 >
@@ -764,7 +764,7 @@ export function PoolRanking({
                         ),
                       );
                     }}
-                    className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 font-bold text-white outline-none transition focus:border-lime-400 lg:min-w-48"
+                    className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 font-bold text-white outline-none transition focus:border-brand-primary lg:min-w-48"
                   >
                     {availableRounds.map(
                       (round) => (
@@ -825,7 +825,7 @@ export function PoolRanking({
               "round" &&
               selectedRound !==
                 null && (
-                <p className="mt-2 text-xs font-bold text-lime-400">
+                <p className="mt-2 text-xs font-bold text-brand-primary">
                   Mostrando apenas os pontos da
                   rodada {selectedRound}.
                 </p>
@@ -845,7 +845,7 @@ export function PoolRanking({
             onClick={() => {
               void loadRanking(true);
             }}
-            className="w-full rounded-xl border border-lime-400/30 px-4 py-2 text-sm font-bold text-lime-400 transition hover:bg-lime-400/10 sm:w-auto"
+            className="w-full rounded-xl border border-brand-primary/30 px-4 py-2 text-sm font-bold text-brand-primary transition hover:bg-brand-primary/10 sm:w-auto"
           >
             {isProvisional
               ? "Atualizar agora"
@@ -896,11 +896,11 @@ export function PoolRanking({
 
         {currentUserOutsideTop && (
           <div className="border-t border-slate-700 bg-slate-950/30 p-4 sm:p-5">
-            <span className="mb-3 block text-xs font-extrabold uppercase tracking-[0.15em] text-lime-400">
+            <span className="mb-3 block text-xs font-extrabold uppercase tracking-[0.15em] text-brand-primary">
               Sua posição
             </span>
 
-            <div className="overflow-hidden rounded-xl border border-lime-400/40">
+            <div className="overflow-hidden rounded-xl border border-brand-primary/40">
               <RankingRow
                 entry={
                   currentUserOutsideTop
@@ -962,16 +962,16 @@ function RankingRow({
       onClick={onSelect}
       title={`Ver palpites liberados de ${entry.userName}`}
       aria-label={`Ver palpites liberados de ${entry.userName}`}
-      className={`group grid w-full cursor-pointer grid-cols-[44px_minmax(0,1fr)_auto] items-center gap-3 p-4 text-left transition duration-200 hover:bg-slate-800/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-lime-400 sm:grid-cols-[60px_minmax(0,1fr)_auto] sm:gap-4 sm:p-5 ${
+      className={`group grid w-full cursor-pointer grid-cols-[44px_minmax(0,1fr)_auto] items-center gap-3 p-4 text-left transition duration-200 hover:bg-slate-800/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-primary sm:grid-cols-[60px_minmax(0,1fr)_auto] sm:gap-4 sm:p-5 ${
         entry.isCurrentUser
-          ? "bg-lime-400/10 shadow-[inset_4px_0_0_#a3e635]"
+          ? "bg-brand-primary/10 shadow-[inset_4px_0_0_#ed233c]"
           : ""
       }`}
     >
       <strong
         className={`transition ${
           entry.position <= 3
-            ? "text-lime-400"
+            ? "text-brand-primary"
             : "text-slate-400 group-hover:text-white"
         }`}
       >
@@ -981,18 +981,18 @@ function RankingRow({
       <div className="min-w-0">
         <div className="flex min-w-0 flex-wrap items-center gap-2">
           <div className="flex min-w-0 max-w-full items-center gap-1.5">
-            <strong className="min-w-0 truncate transition group-hover:text-lime-300">
+            <strong className="min-w-0 truncate transition group-hover:text-brand-primary-hover">
               {entry.userName}
             </strong>
 
             {entry.isCurrentUser && (
-              <span className="shrink-0 rounded-full bg-lime-400/15 px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-lime-400 sm:text-[10px]">
+              <span className="shrink-0 rounded-full bg-brand-primary/15 px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-brand-primary sm:text-[10px]">
                 Você
               </span>
             )}
           </div>
 
-          <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-slate-700 bg-slate-950/50 px-2 py-1 text-[9px] font-extrabold uppercase tracking-wider text-slate-400 transition group-hover:border-lime-400/50 group-hover:bg-lime-400/10 group-hover:text-lime-300 sm:text-[10px]">
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-slate-700 bg-slate-950/50 px-2 py-1 text-[9px] font-extrabold uppercase tracking-wider text-slate-400 transition group-hover:border-brand-primary/50 group-hover:bg-brand-primary/10 group-hover:text-brand-primary-hover sm:text-[10px]">
             <svg
               aria-hidden="true"
               viewBox="0 0 24 24"
@@ -1097,7 +1097,7 @@ function RankingRow({
             </span>
           )}
 
-        <span className="mt-2 block text-xs font-bold text-slate-600 transition group-hover:translate-x-0.5 group-hover:text-lime-400">
+        <span className="mt-2 block text-xs font-bold text-slate-600 transition group-hover:translate-x-0.5 group-hover:text-brand-primary">
           Abrir →
         </span>
       </div>

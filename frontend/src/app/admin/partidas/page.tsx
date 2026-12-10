@@ -270,7 +270,7 @@ export default function AdminMatchesPage() {
 
     if (loading) {
         return (
-            <div className="mx-auto max-w-6xl rounded-2xl border border-slate-800 bg-[#0e2131] p-8 text-slate-400">
+            <div className="mx-auto max-w-6xl rounded-2xl border border-slate-800 bg-[#08263d] p-8 text-slate-400">
                 Carregando painel administrativo...
             </div>
         );
@@ -289,7 +289,7 @@ export default function AdminMatchesPage() {
 
                 <Link
                     href="/palpites"
-                    className="mt-6 inline-block rounded-xl bg-lime-400 px-5 py-3 font-extrabold text-slate-950"
+                    className="mt-6 inline-block rounded-xl bg-brand-primary px-5 py-3 font-extrabold text-slate-950"
                 >
                     Voltar para palpites
                 </Link>
@@ -315,7 +315,7 @@ export default function AdminMatchesPage() {
 
                 <Link
                     href="/palpites"
-                    className="mt-6 inline-block rounded-xl bg-lime-400 px-5 py-3 font-extrabold text-slate-950"
+                    className="mt-6 inline-block rounded-xl bg-brand-primary px-5 py-3 font-extrabold text-slate-950"
                 >
                     Voltar para palpites
                 </Link>
@@ -349,7 +349,7 @@ export default function AdminMatchesPage() {
                         setActiveTab("matches")
                     }
                     className={`rounded-xl px-4 py-2.5 text-sm font-bold transition ${activeTab === "matches"
-                        ? "bg-lime-400 text-slate-950"
+                        ? "bg-brand-primary text-slate-950"
                         : "text-slate-400 hover:bg-slate-800 hover:text-white"
                         }`}
                 >
@@ -362,7 +362,7 @@ export default function AdminMatchesPage() {
                         setActiveTab("history")
                     }
                     className={`rounded-xl px-4 py-2.5 text-sm font-bold transition ${activeTab === "history"
-                        ? "bg-lime-400 text-slate-950"
+                        ? "bg-brand-primary text-slate-950"
                         : "text-slate-400 hover:bg-slate-800 hover:text-white"
                         }`}
                 >
@@ -445,7 +445,7 @@ function SummaryCard({
     value: string;
 }) {
     return (
-        <div className="rounded-2xl border border-slate-800 bg-[#0e2131] p-5">
+        <div className="rounded-2xl border border-slate-800 bg-[#08263d] p-5">
             <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
                 {label}
             </span>

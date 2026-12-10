@@ -280,7 +280,7 @@ export function AdminMatchEditor({
   }
 
   return (
-    <section className="mb-8 rounded-2xl border border-slate-800 bg-[#0e2131] p-5 sm:p-6">
+    <section className="mb-8 rounded-2xl border border-slate-800 bg-[#08263d] p-5 sm:p-6">
       <span className="text-xs font-extrabold tracking-[0.2em] text-sky-400">
         CORREÇÕES
       </span>

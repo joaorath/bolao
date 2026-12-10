@@ -79,11 +79,11 @@ export function ApiStatus() {
   }
 
   return (
-    <div className="rounded-xl border border-lime-400/30 bg-lime-400/10 p-5">
+    <div className="rounded-xl border border-emerald-400/30 bg-emerald-400/10 p-5">
       <div className="flex items-center gap-2">
-        <span className="h-2.5 w-2.5 rounded-full bg-lime-400" />
+        <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
 
-        <p className="font-semibold text-lime-400">
+        <p className="font-semibold text-emerald-400">
           Frontend conectado ao backend
         </p>
       </div>

@@ -71,8 +71,6 @@ export function PersistentAuthForm({
           new FormData(form),
         );
 
-      setResult(actionResult);
-
       sensitiveFields.forEach(
         (fieldName) => {
           const field =
@@ -88,6 +86,19 @@ export function PersistentAuthForm({
           }
         },
       );
+
+      if (
+        actionResult.success &&
+        actionResult.redirectTo
+      ) {
+        window.location.assign(
+          actionResult.redirectTo,
+        );
+
+        return;
+      }
+
+      setResult(actionResult);
 
       const firstInvalidField =
         actionResult

@@ -39,7 +39,7 @@ export function AppShell({
     isPublicLandingPage
   ) {
     return (
-      <div className="min-h-screen bg-[#071421] text-white">
+      <div className="min-h-screen bg-[#03182b] text-white">
         <main className="min-h-screen">
           {children}
         </main>
@@ -48,17 +48,17 @@ export function AppShell({
   }
 
   return (
-    <div className="min-h-screen bg-[#071421] text-white">
+    <div className="min-h-screen bg-[#03182b] text-white">
       <Sidebar user={user} />
 
       <div className="lg:pl-64">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-800 bg-[#071421]/95 px-4 backdrop-blur sm:px-5 lg:hidden">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-800 bg-[#03182b]/95 px-4 backdrop-blur sm:px-5 lg:hidden">
           <Link
             href="/palpites"
             aria-label="Ir para os palpites"
             className="flex min-w-0 items-center gap-3"
           >
-            <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-amber-500/25 bg-[#064228] shadow-lg">
+            <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-brand-primary/30 bg-[#030609] shadow-lg shadow-black/30">
               <Image
                 src="/brand/charqueons-league-square.png"
                 alt="Logo da Charqueons League"
@@ -79,7 +79,7 @@ export function AppShell({
             href="/perfil"
             aria-label="Abrir meu perfil"
             title="Abrir meu perfil"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sky-900 text-xs font-bold transition hover:bg-sky-800 focus:outline-none focus:ring-2 focus:ring-lime-400"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-secondary text-xs font-bold transition hover:bg-brand-secondary-hover focus:outline-none focus:ring-2 focus:ring-brand-primary"
           >
             {user?.initials ?? "CL"}
           </Link>

@@ -193,7 +193,7 @@ export function InstallAppCard() {
     deviceType === "loading"
   ) {
     return (
-      <section className="mt-6 rounded-2xl border border-slate-800 bg-[#0e2131] p-6 text-sm text-slate-400">
+      <section className="mt-6 rounded-2xl border border-slate-800 bg-[#08263d] p-6 text-sm text-slate-400">
         Verificando opções de
         instalação...
       </section>
@@ -233,7 +233,7 @@ export function InstallAppCard() {
   }
 
   return (
-    <section className="mt-6 overflow-hidden rounded-2xl border border-slate-800 bg-[#0e2131]">
+    <section className="mt-6 overflow-hidden rounded-2xl border border-slate-800 bg-[#08263d]">
       <div className="grid lg:grid-cols-[0.75fr_1.25fr]">
         <div className="flex items-center border-b border-slate-800 bg-slate-950/30 p-6 lg:border-b-0 lg:border-r">
           <div>
@@ -241,7 +241,7 @@ export function InstallAppCard() {
               📱
             </span>
 
-            <span className="mt-5 block text-xs font-extrabold uppercase tracking-[0.2em] text-lime-400">
+            <span className="mt-5 block text-xs font-extrabold uppercase tracking-[0.2em] text-brand-primary">
               CHARQUEONS NO CELULAR
             </span>
 
@@ -266,7 +266,7 @@ export function InstallAppCard() {
                 onClick={() => {
                   void installApp();
                 }}
-                className="mt-5 w-full rounded-xl bg-lime-400 px-5 py-3 font-extrabold text-slate-950 transition hover:bg-lime-300 disabled:cursor-wait disabled:opacity-60"
+                className="mt-5 w-full rounded-xl bg-brand-primary px-5 py-3 font-extrabold text-slate-950 transition hover:bg-brand-primary-hover disabled:cursor-wait disabled:opacity-60"
               >
                 {installing
                   ? "Abrindo instalação..."
@@ -451,7 +451,7 @@ function DesktopInstructions({
           Site oficial
         </strong>
 
-        <span className="mt-1 block break-all text-sm text-lime-400">
+        <span className="mt-1 block break-all text-sm text-brand-primary">
           charqueons-league.netlify.app
         </span>
       </div>
@@ -468,7 +468,7 @@ function InstructionStep({
 }) {
   return (
     <div className="flex items-start gap-3 rounded-xl border border-slate-800 bg-slate-950/30 p-4">
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-lime-400 font-extrabold text-slate-950">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-primary font-extrabold text-slate-950">
         {number}
       </span>
 

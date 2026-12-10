@@ -41,7 +41,7 @@ export default async function SignupPage({
 
   return (
     <div className="mx-auto flex min-h-[70vh] max-w-3xl items-center py-8">
-      <section className="w-full rounded-3xl border border-slate-800 bg-[#0e2131] p-6 shadow-2xl sm:p-8">
+      <section className="w-full rounded-3xl border border-slate-800 bg-[#08263d] p-6 shadow-2xl sm:p-8">
         <div className="text-center">
           <BrandLogo />
 
@@ -108,7 +108,7 @@ export default async function SignupPage({
                   minLength={3}
                   maxLength={120}
                   placeholder="Seu nome e sobrenome"
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none transition focus:border-lime-400"
+                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none transition focus:border-brand-primary"
                 />
               </label>
 
@@ -117,7 +117,7 @@ export default async function SignupPage({
                   Nome de usuário
                 </span>
 
-                <div className="flex rounded-xl border border-slate-700 bg-slate-950 transition focus-within:border-lime-400">
+                <div className="flex rounded-xl border border-slate-700 bg-slate-950 transition focus-within:border-brand-primary">
                   <span className="flex items-center pl-4 text-slate-500">
                     @
                   </span>
@@ -163,7 +163,7 @@ export default async function SignupPage({
                     Boolean(teamsError) ||
                     !teams?.length
                   }
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none transition focus:border-lime-400 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none transition focus:border-brand-primary disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <option value="" disabled>
                     Selecione seu time
@@ -200,13 +200,13 @@ export default async function SignupPage({
               Ajude a evitar partidas sem palpite.
             </p>
 
-            <label className="mt-5 flex cursor-pointer items-start gap-4 rounded-2xl border border-slate-700 bg-slate-950/40 p-5 transition hover:border-lime-400/50">
+            <label className="mt-5 flex cursor-pointer items-start gap-4 rounded-2xl border border-slate-700 bg-slate-950/40 p-5 transition hover:border-brand-primary/50">
               <input
                 name="emailPredictionRemindersEnabled"
                 type="checkbox"
                 value="true"
                 defaultChecked
-                className="mt-1 h-5 w-5 shrink-0 accent-lime-400"
+                className="mt-1 h-5 w-5 shrink-0 accent-brand-primary"
               />
 
               <span className="min-w-0">
@@ -250,7 +250,7 @@ export default async function SignupPage({
                   autoComplete="email"
                   required
                   placeholder="voce@email.com"
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none transition focus:border-lime-400"
+                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none transition focus:border-brand-primary"
                 />
               </label>
 
@@ -265,7 +265,7 @@ export default async function SignupPage({
                   autoComplete="email"
                   required
                   placeholder="Digite novamente"
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none transition focus:border-lime-400"
+                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none transition focus:border-brand-primary"
                 />
               </label>
 
@@ -281,7 +281,7 @@ export default async function SignupPage({
                   required
                   minLength={8}
                   placeholder="Mínimo de 8 caracteres"
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none transition focus:border-lime-400"
+                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none transition focus:border-brand-primary"
                 />
               </label>
 
@@ -297,7 +297,7 @@ export default async function SignupPage({
                   required
                   minLength={8}
                   placeholder="Digite novamente"
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none transition focus:border-lime-400"
+                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none transition focus:border-brand-primary"
                 />
               </label>
             </div>
@@ -316,7 +316,7 @@ export default async function SignupPage({
               Boolean(teamsError) ||
               !teams?.length
             }
-            className="w-full rounded-xl bg-lime-400 px-5 py-3 font-extrabold text-slate-950 transition hover:bg-lime-300 disabled:cursor-not-allowed disabled:bg-slate-700 disabled:text-slate-400"
+            className="w-full rounded-xl bg-brand-primary px-5 py-3 font-extrabold text-slate-950 transition hover:bg-brand-primary-hover disabled:cursor-not-allowed disabled:bg-slate-700 disabled:text-slate-400"
           >
             Criar minha conta
           </button>
@@ -326,7 +326,7 @@ export default async function SignupPage({
           Já possui uma conta?{" "}
           <Link
             href="/login"
-            className="font-bold text-lime-400 hover:text-lime-300"
+            className="font-bold text-brand-primary hover:text-brand-primary-hover"
           >
             Entrar
           </Link>

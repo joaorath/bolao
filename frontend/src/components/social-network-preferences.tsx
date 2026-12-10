@@ -133,7 +133,7 @@ export function SocialNetworkPreferences({
               key={network.value}
               className={`rounded-xl border p-4 transition ${
                 checked
-                  ? "border-lime-400 bg-lime-400/5"
+                  ? "border-brand-primary bg-brand-primary/5"
                   : "border-slate-700 bg-slate-950/50 hover:border-slate-500"
               }`}
             >
@@ -148,7 +148,7 @@ export function SocialNetworkPreferences({
                       network.value,
                     )
                   }
-                  className="mt-1 h-4 w-4 accent-lime-400"
+                  className="mt-1 h-4 w-4 accent-brand-primary"
                 />
 
                 <span className="min-w-0">
@@ -166,7 +166,7 @@ export function SocialNetworkPreferences({
                 href={network.href}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-3 inline-block text-xs font-bold text-lime-400 transition hover:text-lime-300"
+                className="mt-3 inline-block text-xs font-bold text-brand-primary transition hover:text-brand-primary-hover"
               >
                 Abrir perfil oficial
               </a>
@@ -184,7 +184,7 @@ export function SocialNetworkPreferences({
               event.target.checked,
             )
           }
-          className="mt-1 h-4 w-4 accent-lime-400"
+          className="mt-1 h-4 w-4 accent-brand-primary"
         />
 
         <span>

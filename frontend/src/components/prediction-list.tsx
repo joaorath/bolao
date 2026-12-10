@@ -696,7 +696,7 @@ export function PredictionList({
 
   if (loading) {
     return (
-      <div className="rounded-2xl border border-slate-800 bg-[#0e2131] p-6 text-slate-400">
+      <div className="rounded-2xl border border-slate-800 bg-[#08263d] p-6 text-slate-400">
         Carregando jogos e palpites...
       </div>
     );
@@ -712,7 +712,7 @@ export function PredictionList({
 
   return (
     <section>
-      <div className="flex flex-col gap-4 rounded-2xl border border-slate-800 bg-[#0e2131] p-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 rounded-2xl border border-slate-800 bg-[#08263d] p-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="font-extrabold">
             Palpites da rodada
@@ -747,7 +747,7 @@ export function PredictionList({
                 event.target.checked,
               )
             }
-            className="h-4 w-4 accent-lime-400"
+            className="h-4 w-4 accent-brand-primary"
           />
 
           Aplicar este palpite em todos
@@ -848,7 +848,7 @@ export function PredictionList({
       )}
 
       {matches.length === 0 ? (
-        <div className="mt-5 rounded-2xl border border-slate-800 bg-[#0e2131] p-6 text-slate-400">
+        <div className="mt-5 rounded-2xl border border-slate-800 bg-[#08263d] p-6 text-slate-400">
           Nenhum jogo disponível neste
           bolão.
         </div>
@@ -1118,7 +1118,7 @@ function PredictionEditor({
     <form
       id={`prediction-${match.id}`}
       onSubmit={handleSubmit}
-      className={`rounded-2xl border bg-[#0e2131] p-4 sm:p-5 ${getPredictionCardStyle(
+      className={`rounded-2xl border bg-[#08263d] p-4 sm:p-5 ${getPredictionCardStyle(
         predictionEvaluation,
         match.status,
       )}`}
@@ -1126,7 +1126,7 @@ function PredictionEditor({
       <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-lime-400">
+            <span className="text-xs font-bold uppercase tracking-wider text-brand-primary">
               Rodada {match.round}
             </span>
 
@@ -1324,7 +1324,7 @@ function PredictionEditor({
             disabled={
               locked || saving
             }
-            className="w-full rounded-xl bg-lime-400 px-5 py-2.5 text-sm font-extrabold text-slate-950 transition hover:bg-lime-300 disabled:cursor-not-allowed disabled:bg-slate-700 disabled:text-slate-400 sm:w-auto"
+            className="w-full rounded-xl bg-brand-primary px-5 py-2.5 text-sm font-extrabold text-slate-950 transition hover:bg-brand-primary-hover disabled:cursor-not-allowed disabled:bg-slate-700 disabled:text-slate-400 sm:w-auto"
           >
             {locked
               ? missedPrediction
@@ -1566,7 +1566,7 @@ function ScoreInput({
           event.target.value,
         )
       }
-      className="h-12 w-14 rounded-xl border border-slate-600 bg-[#071421] text-center text-lg font-extrabold text-white outline-none transition focus:border-lime-400 focus:ring-2 focus:ring-lime-400/20 disabled:cursor-not-allowed disabled:border-slate-600 disabled:bg-slate-900 disabled:text-slate-200 disabled:opacity-100"
+      className="h-12 w-14 rounded-xl border border-slate-600 bg-[#03182b] text-center text-lg font-extrabold text-white outline-none transition focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 disabled:cursor-not-allowed disabled:border-slate-600 disabled:bg-slate-900 disabled:text-slate-200 disabled:opacity-100"
     />
   );
 }
