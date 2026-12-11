@@ -81,7 +81,7 @@ const navigationItems: NavigationItem[] = [
     ],
   },
   {
-    href: "/admin/partidas",
+    href: "/admin",
     label: "Administração",
     mobileLabel: "Admin",
     icon: "⚙️",

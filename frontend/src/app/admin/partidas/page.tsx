@@ -325,6 +325,16 @@ export default function AdminMatchesPage() {
 
     return (
         <div className="mx-auto max-w-6xl">
+            <Link
+                href="/admin"
+                className="mb-6 flex w-fit items-center gap-2 text-sm font-bold text-brand-secondary transition hover:text-brand-secondary-hover"
+                >
+                <span aria-hidden="true">
+                    ←
+                </span>
+
+                Voltar para a Administração
+            </Link>
             <header className="mb-8">
                 <span className="text-xs font-extrabold tracking-[0.2em] text-amber-400">
                     ADMINISTRAÇÃO
