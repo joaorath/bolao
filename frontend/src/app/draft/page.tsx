@@ -1,120 +1,974 @@
-import type {
-  Metadata,
-} from "next";
+"use client";
 
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Draft Charqueons",
+import {
+  type FormEvent,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
+
+import { createClient } from "@/lib/supabase/client";
+
+import type {
+  Database,
+} from "@/types/database.types";
+
+type DraftRoom =
+  Database["public"]["Tables"]["draft_rooms"]["Row"];
+
+type DraftMember =
+  Database["public"]["Tables"]["draft_room_members"]["Row"];
+
+type UserRoom = {
+  room: DraftRoom;
+  membership: DraftMember;
 };
 
-const draftFeatures = [
-  {
-    title: "Até quatro participantes",
-    description:
-      "Entre em uma sala PvP e dispute jogadores com outros técnicos.",
-  },
-  {
-    title: "20 jogadores por partida",
-    description:
-      "O servidor sorteará 20 atletas do banco disponível para formar o leilão.",
-  },
-  {
-    title: "Cinco jogadores por equipe",
-    description:
-      "Administre suas moedas e monte a melhor escalação possível.",
-  },
-  {
-    title: "PvP vale ranking",
-    description:
-      "Somente partidas contra participantes reais contarão na classificação.",
-  },
-];
+type DraftMode =
+  | "PVP"
+  | "BOT";
+
+const statusLabels: Record<
+  string,
+  string
+> = {
+  WAITING: "Aguardando participantes",
+  DRAWING: "Sorteando jogadores",
+  AUCTION: "Leilão em andamento",
+  LINEUP: "Montando equipes",
+  SCORING: "Calculando pontuação",
+  FINISHED: "Finalizada",
+  CANCELLED: "Cancelada",
+};
+
+const statusStyles: Record<
+  string,
+  string
+> = {
+  WAITING:
+    "border-amber-400/30 bg-amber-400/10 text-amber-300",
+
+  DRAWING:
+    "border-brand-secondary/30 bg-brand-secondary/10 text-brand-secondary",
+
+  AUCTION:
+    "border-brand-primary/30 bg-brand-primary/10 text-brand-primary",
+
+  LINEUP:
+    "border-violet-400/30 bg-violet-400/10 text-violet-300",
+
+  SCORING:
+    "border-sky-400/30 bg-sky-400/10 text-sky-300",
+
+  FINISHED:
+    "border-emerald-400/30 bg-emerald-400/10 text-emerald-300",
+
+  CANCELLED:
+    "border-slate-400/30 bg-slate-400/10 text-slate-400",
+};
 
 export default function DraftPage() {
+  const supabase = useMemo(
+    () => createClient(),
+    [],
+  );
+
+  const [
+    rooms,
+    setRooms,
+  ] = useState<UserRoom[]>([]);
+
+  const [
+    loading,
+    setLoading,
+  ] = useState(true);
+
+  const [
+    refreshing,
+    setRefreshing,
+  ] = useState(false);
+
+  const [
+    creating,
+    setCreating,
+  ] = useState(false);
+
+  const [
+    joining,
+    setJoining,
+  ] = useState(false);
+
+  const [
+    errorMessage,
+    setErrorMessage,
+  ] = useState("");
+
+  const [
+    successMessage,
+    setSuccessMessage,
+  ] = useState("");
+
+  const [
+    roomName,
+    setRoomName,
+  ] = useState(
+    "Draft Charqueons",
+  );
+
+  const [
+    season,
+    setSeason,
+  ] = useState("2027");
+
+  const [
+    round,
+    setRound,
+  ] = useState("1");
+
+  const [
+    mode,
+    setMode,
+  ] =
+    useState<DraftMode>("PVP");
+
+  const [
+    maxParticipants,
+    setMaxParticipants,
+  ] = useState("4");
+
+  const [
+    initialBudget,
+    setInitialBudget,
+  ] = useState("1000");
+
+  const [
+    bidTimer,
+    setBidTimer,
+  ] = useState("20");
+
+  const [
+    inviteCode,
+    setInviteCode,
+  ] = useState("");
+
+  const loadRooms = useCallback(
+    async (
+      showInitialLoading = false,
+    ) => {
+      if (showInitialLoading) {
+        setLoading(true);
+      } else {
+        setRefreshing(true);
+      }
+
+      setErrorMessage("");
+
+      try {
+        const {
+          data: { user },
+        } =
+          await supabase.auth.getUser();
+
+        if (!user) {
+          throw new Error(
+            "Sua sessão expirou. Entre novamente.",
+          );
+        }
+
+        const {
+          data: memberships,
+          error: membershipError,
+        } = await supabase
+          .from(
+            "draft_room_members",
+          )
+          .select("*")
+          .eq("user_id", user.id)
+          .order("joined_at", {
+            ascending: false,
+          });
+
+        if (membershipError) {
+          console.error(
+            "Erro ao carregar participações:",
+            membershipError,
+          );
+
+          throw new Error(
+            "Não foi possível carregar suas salas.",
+          );
+        }
+
+        if (
+          !memberships ||
+          memberships.length === 0
+        ) {
+          setRooms([]);
+          return;
+        }
+
+        const roomIds =
+          memberships.map(
+            (membership) =>
+              membership.room_id,
+          );
+
+        const {
+          data: roomData,
+          error: roomError,
+        } = await supabase
+          .from("draft_rooms")
+          .select("*")
+          .in("id", roomIds)
+          .order("created_at", {
+            ascending: false,
+          });
+
+        if (roomError) {
+          console.error(
+            "Erro ao carregar salas:",
+            roomError,
+          );
+
+          throw new Error(
+            "Não foi possível carregar os dados das salas.",
+          );
+        }
+
+        const membershipByRoom =
+          new Map(
+            memberships.map(
+              (membership) => [
+                membership.room_id,
+                membership,
+              ],
+            ),
+          );
+
+        const combinedRooms =
+          (roomData ?? [])
+            .map((roomDataItem) => {
+              const membership =
+                membershipByRoom.get(
+                  roomDataItem.id,
+                );
+
+              if (!membership) {
+                return null;
+              }
+
+              return {
+                room: roomDataItem,
+                membership,
+              };
+            })
+            .filter(
+              (
+                item,
+              ): item is UserRoom =>
+                item !== null,
+            );
+
+        setRooms(combinedRooms);
+      } catch (error) {
+        setErrorMessage(
+          error instanceof Error
+            ? error.message
+            : "Não foi possível carregar o Draft.",
+        );
+      } finally {
+        setLoading(false);
+        setRefreshing(false);
+      }
+    },
+    [supabase],
+  );
+
+  useEffect(() => {
+    void loadRooms(true);
+  }, [loadRooms]);
+
+  async function handleCreateRoom(
+    event: FormEvent<HTMLFormElement>,
+  ) {
+    event.preventDefault();
+
+    setErrorMessage("");
+    setSuccessMessage("");
+
+    const normalizedName =
+      roomName.trim();
+
+    const parsedSeason =
+      Number(season);
+
+    const parsedRound =
+      Number(round);
+
+    const parsedParticipants =
+      Number(maxParticipants);
+
+    const parsedBudget =
+      Number(initialBudget);
+
+    const parsedTimer =
+      Number(bidTimer);
+
+    if (
+      normalizedName.length < 3
+    ) {
+      setErrorMessage(
+        "Informe um nome com pelo menos três caracteres.",
+      );
+
+      return;
+    }
+
+    setCreating(true);
+
+    const {
+      data,
+      error,
+    } = await supabase.rpc(
+      "create_draft_room",
+      {
+        p_name: normalizedName,
+        p_season: parsedSeason,
+        p_round: parsedRound,
+        p_mode: mode,
+        p_max_participants:
+          parsedParticipants,
+        p_initial_budget:
+          parsedBudget,
+        p_bid_timer_seconds:
+          parsedTimer,
+      },
+    );
+
+    if (error) {
+      console.error(
+        "Erro ao criar sala:",
+        error,
+      );
+
+      setErrorMessage(
+        error.message ||
+          "Não foi possível criar a sala.",
+      );
+
+      setCreating(false);
+      return;
+    }
+
+    const createdRoom =
+      data?.[0];
+
+    setSuccessMessage(
+      createdRoom
+        ? `Sala criada! Código: ${createdRoom.room_code}`
+        : "Sala criada com sucesso.",
+    );
+
+    setCreating(false);
+
+    await loadRooms(false);
+  }
+
+  async function handleJoinRoom(
+    event: FormEvent<HTMLFormElement>,
+  ) {
+    event.preventDefault();
+
+    setErrorMessage("");
+    setSuccessMessage("");
+
+    const normalizedCode =
+      inviteCode
+        .trim()
+        .toUpperCase();
+
+    if (
+      normalizedCode.length !== 6
+    ) {
+      setErrorMessage(
+        "O código precisa ter seis caracteres.",
+      );
+
+      return;
+    }
+
+    setJoining(true);
+
+    const {
+      data,
+      error,
+    } = await supabase.rpc(
+      "join_draft_room",
+      {
+        p_code: normalizedCode,
+      },
+    );
+
+    if (error) {
+      console.error(
+        "Erro ao entrar na sala:",
+        error,
+      );
+
+      setErrorMessage(
+        error.message ||
+          "Não foi possível entrar na sala.",
+      );
+
+      setJoining(false);
+      return;
+    }
+
+    const joinedRoom =
+      data?.[0];
+
+    setInviteCode("");
+
+    setSuccessMessage(
+      joinedRoom
+        ? `Você entrou na sala ${joinedRoom.room_code}.`
+        : "Você entrou na sala.",
+    );
+
+    setJoining(false);
+
+    await loadRooms(false);
+  }
+
+  async function copyRoomCode(
+    code: string,
+  ) {
+    try {
+      await navigator.clipboard.writeText(
+        code,
+      );
+
+      setSuccessMessage(
+        `Código ${code} copiado.`,
+      );
+    } catch {
+      setErrorMessage(
+        "Não foi possível copiar o código.",
+      );
+    }
+  }
+
+  if (loading) {
+    return (
+      <div className="mx-auto max-w-7xl rounded-2xl border border-brand-border bg-brand-surface p-8 text-brand-muted">
+        Carregando suas salas do Draft...
+      </div>
+    );
+  }
+
   return (
-    <div className="mx-auto max-w-6xl">
+    <div className="mx-auto max-w-7xl">
       <Link
-            href="/arena"
-            className="inline-flex items-center gap-2 text-sm font-bold text-brand-secondary transition hover:text-brand-secondary-hover"
-            >
-            <span aria-hidden="true">
-                ←
-            </span>
+        href="/arena"
+        className="text-sm font-bold text-brand-secondary transition hover:text-brand-secondary-hover"
+      >
+        ← Voltar para a Arena
+      </Link>
 
-            Voltar para a Arena
-        </Link>
-
-      <header className="mt-6 rounded-3xl border border-brand-primary/20 bg-brand-surface p-7 sm:p-9">
-        <span className="text-xs font-extrabold tracking-[0.22em] text-red-400">
-          NOVO JOGO
+      <section className="mt-6 rounded-3xl border border-brand-border bg-brand-surface p-6 sm:p-8">
+        <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-brand-primary">
+          DRAFT CHARQUEONS
         </span>
 
         <h1 className="mt-3 text-3xl font-extrabold sm:text-4xl">
-          Draft Charqueons
+          Monte sua equipe
         </h1>
 
-        <p className="mt-4 max-w-3xl text-base leading-7 text-slate-300">
-          Dispute um leilão com outros
-          participantes, administre seu orçamento
-          e monte uma equipe de cinco jogadores
-          do futebol paraense.
+        <p className="mt-3 max-w-3xl leading-7 text-brand-muted">
+          Crie uma sala, convide seus amigos e
+          dispute os jogadores do futebol
+          paraense em um leilão.
         </p>
 
-        <div className="mt-6 inline-flex rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-amber-300">
-          Em desenvolvimento
-        </div>
-      </header>
+        <div className="mt-6 flex flex-wrap gap-3 text-xs">
+          <FeatureBadge>
+            2 a 4 participantes
+          </FeatureBadge>
 
-      <section className="mt-6 grid gap-4 sm:grid-cols-2">
-        {draftFeatures.map((feature) => (
-          <article
-            key={feature.title}
-            className="rounded-2xl border border-brand-border bg-brand-surface p-6"
+          <FeatureBadge>
+            20 jogadores sorteados
+          </FeatureBadge>
+
+          <FeatureBadge>
+            5 titulares por equipe
+          </FeatureBadge>
+
+          <FeatureBadge>
+            PvP vale ranking
+          </FeatureBadge>
+        </div>
+      </section>
+
+      {errorMessage && (
+        <div
+          role="alert"
+          className="mt-5 rounded-xl border border-red-400/30 bg-red-400/10 p-4 text-sm text-red-300"
+        >
+          {errorMessage}
+        </div>
+      )}
+
+      {successMessage && (
+        <div
+          role="status"
+          className="mt-5 rounded-xl border border-emerald-400/30 bg-emerald-400/10 p-4 text-sm text-emerald-300"
+        >
+          {successMessage}
+        </div>
+      )}
+
+      <section className="mt-6 grid gap-5 lg:grid-cols-2">
+        <form
+          onSubmit={handleCreateRoom}
+          className="rounded-2xl border border-brand-border bg-brand-surface p-6"
+        >
+          <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-brand-primary">
+            NOVA SALA
+          </span>
+
+          <h2 className="mt-2 text-2xl font-extrabold">
+            Criar uma disputa
+          </h2>
+
+          <p className="mt-2 text-sm leading-6 text-brand-muted">
+            Configure a sala e compartilhe o
+            código com os outros participantes.
+          </p>
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            <label className="block sm:col-span-2">
+              <span className="mb-2 block text-sm font-bold text-slate-300">
+                Nome da sala
+              </span>
+
+              <input
+                value={roomName}
+                onChange={(event) => {
+                  setRoomName(
+                    event.target.value,
+                  );
+                }}
+                required
+                minLength={3}
+                maxLength={80}
+                className="w-full rounded-xl border border-brand-border bg-brand-background px-4 py-3 outline-none transition focus:border-brand-primary"
+              />
+            </label>
+
+            <label className="block">
+              <span className="mb-2 block text-sm font-bold text-slate-300">
+                Temporada
+              </span>
+
+              <input
+                value={season}
+                onChange={(event) => {
+                  setSeason(
+                    event.target.value,
+                  );
+                }}
+                type="number"
+                min={2020}
+                max={2100}
+                required
+                className="w-full rounded-xl border border-brand-border bg-brand-background px-4 py-3 outline-none transition focus:border-brand-primary"
+              />
+            </label>
+
+            <label className="block">
+              <span className="mb-2 block text-sm font-bold text-slate-300">
+                Rodada
+              </span>
+
+              <input
+                value={round}
+                onChange={(event) => {
+                  setRound(
+                    event.target.value,
+                  );
+                }}
+                type="number"
+                min={1}
+                required
+                className="w-full rounded-xl border border-brand-border bg-brand-background px-4 py-3 outline-none transition focus:border-brand-primary"
+              />
+            </label>
+
+            <label className="block">
+              <span className="mb-2 block text-sm font-bold text-slate-300">
+                Modo
+              </span>
+
+              <select
+                value={mode}
+                onChange={(event) => {
+                  setMode(
+                    event.target
+                      .value as DraftMode,
+                  );
+                }}
+                className="w-full rounded-xl border border-brand-border bg-brand-background px-4 py-3 outline-none transition focus:border-brand-primary"
+              >
+                <option value="PVP">
+                  Contra participantes
+                </option>
+
+                <option value="BOT">
+                  Contra bots
+                </option>
+              </select>
+            </label>
+
+            <label className="block">
+              <span className="mb-2 block text-sm font-bold text-slate-300">
+                Participantes
+              </span>
+
+              <select
+                value={maxParticipants}
+                onChange={(event) => {
+                  setMaxParticipants(
+                    event.target.value,
+                  );
+                }}
+                className="w-full rounded-xl border border-brand-border bg-brand-background px-4 py-3 outline-none transition focus:border-brand-primary"
+              >
+                <option value="2">
+                  2 participantes
+                </option>
+
+                <option value="3">
+                  3 participantes
+                </option>
+
+                <option value="4">
+                  4 participantes
+                </option>
+              </select>
+            </label>
+
+            <label className="block">
+              <span className="mb-2 block text-sm font-bold text-slate-300">
+                Orçamento inicial
+              </span>
+
+              <input
+                value={initialBudget}
+                onChange={(event) => {
+                  setInitialBudget(
+                    event.target.value,
+                  );
+                }}
+                type="number"
+                min={1}
+                required
+                className="w-full rounded-xl border border-brand-border bg-brand-background px-4 py-3 outline-none transition focus:border-brand-primary"
+              />
+            </label>
+
+            <label className="block">
+              <span className="mb-2 block text-sm font-bold text-slate-300">
+                Tempo por lance
+              </span>
+
+              <select
+                value={bidTimer}
+                onChange={(event) => {
+                  setBidTimer(
+                    event.target.value,
+                  );
+                }}
+                className="w-full rounded-xl border border-brand-border bg-brand-background px-4 py-3 outline-none transition focus:border-brand-primary"
+              >
+                <option value="10">
+                  10 segundos
+                </option>
+
+                <option value="15">
+                  15 segundos
+                </option>
+
+                <option value="20">
+                  20 segundos
+                </option>
+
+                <option value="30">
+                  30 segundos
+                </option>
+              </select>
+            </label>
+          </div>
+
+          {mode === "BOT" && (
+            <p className="mt-4 rounded-xl border border-brand-secondary/30 bg-brand-secondary/10 p-3 text-xs leading-5 text-brand-secondary">
+              Os bots serão adicionados
+              automaticamente em uma próxima
+              etapa. Partidas contra bots não
+              contarão no ranking.
+            </p>
+          )}
+
+          <button
+            type="submit"
+            disabled={creating}
+            className="mt-6 w-full rounded-xl bg-brand-primary px-5 py-3 font-extrabold text-white transition hover:bg-brand-primary-hover disabled:cursor-wait disabled:opacity-60"
           >
-            <h2 className="font-extrabold">
-              {feature.title}
+            {creating
+              ? "Criando sala..."
+              : "Criar sala"}
+          </button>
+        </form>
+
+        <form
+          onSubmit={handleJoinRoom}
+          className="rounded-2xl border border-brand-secondary/30 bg-brand-surface p-6"
+        >
+          <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-brand-secondary">
+            CONVITE
+          </span>
+
+          <h2 className="mt-2 text-2xl font-extrabold">
+            Entrar com código
+          </h2>
+
+          <p className="mt-2 text-sm leading-6 text-brand-muted">
+            Digite o código de seis caracteres
+            compartilhado pelo criador.
+          </p>
+
+          <label className="mt-6 block">
+            <span className="mb-2 block text-sm font-bold text-slate-300">
+              Código da sala
+            </span>
+
+            <input
+              value={inviteCode}
+              onChange={(event) => {
+                setInviteCode(
+                  event.target.value
+                    .toUpperCase()
+                    .replace(
+                      /[^A-Z0-9]/g,
+                      "",
+                    )
+                    .slice(0, 6),
+                );
+              }}
+              required
+              minLength={6}
+              maxLength={6}
+              placeholder="ABC123"
+              className="w-full rounded-xl border border-brand-border bg-brand-background px-4 py-4 text-center text-2xl font-extrabold uppercase tracking-[0.35em] outline-none transition focus:border-brand-secondary"
+            />
+          </label>
+
+          <button
+            type="submit"
+            disabled={joining}
+            className="mt-5 w-full rounded-xl bg-brand-secondary px-5 py-3 font-extrabold text-white transition hover:bg-brand-secondary-hover disabled:cursor-wait disabled:opacity-60"
+          >
+            {joining
+              ? "Entrando..."
+              : "Entrar na sala"}
+          </button>
+
+          <div className="mt-6 rounded-xl border border-brand-border bg-brand-background/50 p-4">
+            <strong className="block text-sm">
+              Como funcionará?
+            </strong>
+
+            <ol className="mt-3 space-y-2 text-xs leading-5 text-brand-muted">
+              <li>
+                1. Os participantes entram na
+                sala.
+              </li>
+
+              <li>
+                2. O servidor sorteia 20
+                jogadores.
+              </li>
+
+              <li>
+                3. Todos disputam os atletas no
+                leilão.
+              </li>
+
+              <li>
+                4. Cada equipe monta cinco
+                titulares.
+              </li>
+            </ol>
+          </div>
+        </form>
+      </section>
+
+      <section className="mt-6 rounded-2xl border border-brand-border bg-brand-surface">
+        <div className="flex flex-col gap-3 border-b border-brand-border p-6 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="text-xl font-extrabold">
+              Minhas salas
             </h2>
 
-            <p className="mt-2 text-sm leading-6 text-slate-400">
-              {feature.description}
+            <p className="mt-1 text-sm text-brand-muted">
+              {rooms.length}{" "}
+              {rooms.length === 1
+                ? "sala encontrada"
+                : "salas encontradas"}
             </p>
-          </article>
-        ))}
-      </section>
+          </div>
 
-      <section className="mt-6 rounded-2xl border border-sky-400/20 bg-sky-400/5 p-6">
-        <h2 className="text-xl font-extrabold">
-          Como funcionará
-        </h2>
+          <button
+            type="button"
+            disabled={refreshing}
+            onClick={() => {
+              void loadRooms(false);
+            }}
+            className="rounded-xl border border-brand-secondary/40 px-4 py-2.5 text-sm font-bold text-brand-secondary transition hover:bg-brand-secondary/10 disabled:cursor-wait disabled:opacity-50"
+          >
+            {refreshing
+              ? "Atualizando..."
+              : "Atualizar"}
+          </button>
+        </div>
 
-        <ol className="mt-4 space-y-3 text-sm leading-6 text-slate-300">
-          <li>
-            1. Entre em uma sala ou dispute contra
-            bots para treinar.
-          </li>
+        {rooms.length === 0 ? (
+          <div className="p-8 text-center text-brand-muted">
+            Você ainda não criou ou entrou em
+            nenhuma sala.
+          </div>
+        ) : (
+          <div className="grid gap-4 p-5 lg:grid-cols-2">
+            {rooms.map(
+              ({
+                room,
+                membership,
+              }) => (
+                <article
+                  key={room.id}
+                  className="rounded-xl border border-brand-border bg-brand-background/50 p-5"
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-brand-muted">
+                        {room.mode ===
+                        "PVP"
+                          ? "Sala PvP"
+                          : "Contra bots"}
+                      </span>
 
-          <li>
-            2. Receba um orçamento para participar
-            do leilão.
-          </li>
+                      <h3 className="mt-1 text-lg font-extrabold">
+                        {room.name}
+                      </h3>
 
-          <li>
-            3. Dispute os 20 jogadores sorteados
-            para aquela partida.
-          </li>
+                      <p className="mt-1 text-xs text-brand-muted">
+                        Temporada{" "}
+                        {room.season}
+                        {" · "}
+                        Rodada{" "}
+                        {room.round}
+                        {" · "}
+                        Assento{" "}
+                        {
+                          membership.seat_number
+                        }
+                      </p>
+                    </div>
 
-          <li>
-            4. Complete sua equipe com cinco
-            atletas.
-          </li>
+                    <span
+                      className={`rounded-full border px-2.5 py-1 text-[10px] font-extrabold uppercase ${
+                        statusStyles[
+                          room.status
+                        ] ??
+                        statusStyles.WAITING
+                      }`}
+                    >
+                      {statusLabels[
+                        room.status
+                      ] ??
+                        room.status}
+                    </span>
+                  </div>
 
-          <li>
-            5. Enfrente os outros participantes e
-            some pontos no ranking PvP.
-          </li>
-        </ol>
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-brand-border pt-4">
+                    <div>
+                      <span className="block text-[9px] font-bold uppercase tracking-wider text-brand-muted">
+                        Código
+                      </span>
+
+                      <strong className="mt-1 block text-xl tracking-[0.2em] text-brand-secondary">
+                        {room.code}
+                      </strong>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        void copyRoomCode(
+                          room.code,
+                        );
+                      }}
+                      className="rounded-xl border border-brand-secondary/40 px-4 py-2 text-sm font-bold text-brand-secondary transition hover:bg-brand-secondary/10"
+                    >
+                      Copiar código
+                    </button>
+                  </div>
+
+                  <div className="mt-4 grid grid-cols-2 gap-3 text-xs">
+                    <div className="rounded-lg bg-brand-surface p-3">
+                      <span className="text-brand-muted">
+                        Orçamento
+                      </span>
+
+                      <strong className="mt-1 block">
+                        {
+                          membership.remaining_budget
+                        } moedas
+                      </strong>
+                    </div>
+
+                    <div className="rounded-lg bg-brand-surface p-3">
+                      <span className="text-brand-muted">
+                        Máximo
+                      </span>
+
+                      <strong className="mt-1 block">
+                        {
+                          room.max_participants
+                        } participantes
+                      </strong>
+                    </div>
+                  </div>
+                </article>
+              ),
+            )}
+          </div>
+        )}
       </section>
     </div>
+  );
+}
+
+function FeatureBadge({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <span className="rounded-full border border-brand-border bg-brand-background/60 px-3 py-1.5 font-bold text-brand-muted">
+      {children}
+    </span>
   );
 }

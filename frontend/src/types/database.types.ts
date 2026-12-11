@@ -1196,6 +1196,21 @@ export type Database = {
           request_limit: number
         }[]
       }
+      create_draft_room: {
+        Args: {
+          p_bid_timer_seconds?: number
+          p_initial_budget?: number
+          p_max_participants?: number
+          p_mode?: string
+          p_name: string
+          p_round: number
+          p_season: number
+        }
+        Returns: {
+          room_code: string
+          room_id: string
+        }[]
+      }
       create_official_match: {
         Args: {
           away_team_abbreviation_value: string
@@ -1343,6 +1358,15 @@ export type Database = {
       is_username_available: {
         Args: { username_value: string }
         Returns: boolean
+      }
+      join_draft_room: {
+        Args: { p_code: string }
+        Returns: {
+          member_id: string
+          room_code: string
+          room_id: string
+          seat_number: number
+        }[]
       }
       join_pool_by_code: { Args: { provided_code: string }; Returns: string }
       owns_draft_member: {
