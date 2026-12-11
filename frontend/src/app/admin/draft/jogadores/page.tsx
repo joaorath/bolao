@@ -620,6 +620,13 @@ export default function DraftPlayersAdminPage() {
         >
           Ver página do Draft
         </Link>
+
+        <Link
+            href="/admin/draft/importar"
+            className="text-sm font-bold text-brand-primary transition hover:text-brand-primary-hover"
+            >
+            Importar jogadores
+        </Link>
       </div>
 
       <section className="mt-5 rounded-3xl border border-brand-border bg-brand-surface p-6 sm:p-8">
