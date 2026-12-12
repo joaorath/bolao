@@ -1084,6 +1084,15 @@ const [
                       </strong>
                     </div>
                   </div>
+                  <Link
+                    href={`/draft/salas/${room.id}`}
+                    className="mt-4 flex w-full items-center justify-center rounded-xl bg-brand-primary px-4 py-3 text-sm font-extrabold text-white transition hover:bg-brand-primary-hover"
+                  >
+                    Abrir sala
+                    <span className="ml-2">
+                      →
+                    </span>
+                  </Link>
                 </article>
               ),
             )}
