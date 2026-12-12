@@ -295,9 +295,17 @@ export type Database = {
           is_bot: boolean
           is_ready: boolean
           joined_at: string
+          mentality: string
+          play_style: string | null
+          preferred_formation: string
           remaining_budget: number
           room_id: string
           seat_number: number
+          selected_team_abbreviation: string | null
+          selected_team_crest_url: string | null
+          selected_team_key: string | null
+          selected_team_name: string | null
+          tactical_compatibility: number | null
           updated_at: string
           user_id: string | null
         }
@@ -308,9 +316,17 @@ export type Database = {
           is_bot?: boolean
           is_ready?: boolean
           joined_at?: string
+          mentality?: string
+          play_style?: string | null
+          preferred_formation?: string
           remaining_budget: number
           room_id: string
           seat_number: number
+          selected_team_abbreviation?: string | null
+          selected_team_crest_url?: string | null
+          selected_team_key?: string | null
+          selected_team_name?: string | null
+          tactical_compatibility?: number | null
           updated_at?: string
           user_id?: string | null
         }
@@ -320,9 +336,17 @@ export type Database = {
           is_bot?: boolean
           is_ready?: boolean
           joined_at?: string
+          mentality?: string
+          play_style?: string | null
+          preferred_formation?: string
           remaining_budget?: number
           room_id?: string
           seat_number?: number
+          selected_team_abbreviation?: string | null
+          selected_team_crest_url?: string | null
+          selected_team_key?: string | null
+          selected_team_name?: string | null
+          tactical_compatibility?: number | null
           updated_at?: string
           user_id?: string | null
         }
@@ -437,6 +461,7 @@ export type Database = {
           finished_at: string | null
           id: string
           initial_budget: number
+          match_format: string
           max_participants: number
           mode: string
           name: string
@@ -458,6 +483,7 @@ export type Database = {
           finished_at?: string | null
           id?: string
           initial_budget?: number
+          match_format?: string
           max_participants?: number
           mode?: string
           name: string
@@ -478,6 +504,7 @@ export type Database = {
           finished_at?: string | null
           id?: string
           initial_budget?: number
+          match_format?: string
           max_participants?: number
           mode?: string
           name?: string
@@ -1199,12 +1226,12 @@ export type Database = {
       create_draft_room: {
         Args: {
           p_bid_timer_seconds?: number
-          p_initial_budget?: number
+          p_formation?: string
+          p_match_format?: string
           p_max_participants?: number
           p_mode?: string
           p_name: string
-          p_round: number
-          p_season: number
+          p_player_pool_size?: number
         }
         Returns: {
           room_code: string
@@ -1381,6 +1408,10 @@ export type Database = {
         }
         Returns: undefined
       }
+      set_draft_member_ready: {
+        Args: { p_ready: boolean; p_room_id: string }
+        Returns: boolean
+      }
       set_match_automatic_sync: {
         Args: { enabled_value: boolean; target_match_id: string }
         Returns: undefined
@@ -1393,6 +1424,17 @@ export type Database = {
           synchronized_pool_count: number
           updated_count: number
         }[]
+      }
+      update_draft_member_setup: {
+        Args: {
+          p_formation: string
+          p_room_id: string
+          p_team_abbreviation?: string
+          p_team_crest_url?: string
+          p_team_key: string
+          p_team_name: string
+        }
+        Returns: string
       }
       update_official_match_details: {
         Args: {

@@ -31,6 +31,55 @@ type DraftMode =
   | "PVP"
   | "BOT";
 
+type DraftFormation =
+  | "1-1-2"
+  | "1-2-1"
+  | "1-0-3"
+  | "2-0-2"
+  | "2-1-1"
+  | "3-0-1";
+
+type DraftMatchFormat =
+  | "LEAGUE"
+  | "KNOCKOUT";
+
+const formationOptions: {
+  value: DraftFormation;
+  label: string;
+  description: string;
+}[] = [
+  {
+    value: "1-1-2",
+    label: "1-1-2",
+    description: "Ofensiva",
+  },
+  {
+    value: "1-2-1",
+    label: "1-2-1",
+    description: "Equilibrada",
+  },
+  {
+    value: "1-0-3",
+    label: "1-0-3",
+    description: "Tudo ou nada",
+  },
+  {
+    value: "2-0-2",
+    label: "2-0-2",
+    description: "Jogo direto",
+  },
+  {
+    value: "2-1-1",
+    label: "2-1-1",
+    description: "Compacta",
+  },
+  {
+    value: "3-0-1",
+    label: "3-0-1",
+    description: "Retranca",
+  },
+];
+
 const statusLabels: Record<
   string,
   string
@@ -112,21 +161,18 @@ export default function DraftPage() {
   ] = useState("");
 
   const [
+    copiedRoomCode,
+    setCopiedRoomCode,
+  ] = useState<string | null>(
+    null,
+  );
+
+  const [
     roomName,
     setRoomName,
   ] = useState(
     "Draft Charqueons",
   );
-
-  const [
-    season,
-    setSeason,
-  ] = useState("2027");
-
-  const [
-    round,
-    setRound,
-  ] = useState("1");
 
   const [
     mode,
@@ -135,14 +181,30 @@ export default function DraftPage() {
     useState<DraftMode>("PVP");
 
   const [
+  formation,
+  setFormation,
+] =
+  useState<DraftFormation>(
+    "1-2-1",
+  );
+
+const [
+  matchFormat,
+  setMatchFormat,
+] =
+  useState<DraftMatchFormat>(
+    "KNOCKOUT",
+  );
+
+const [
+  playerPoolSize,
+  setPlayerPoolSize,
+] = useState("24");
+
+  const [
     maxParticipants,
     setMaxParticipants,
   ] = useState("4");
-
-  const [
-    initialBudget,
-    setInitialBudget,
-  ] = useState("1000");
 
   const [
     bidTimer,
@@ -302,17 +364,8 @@ export default function DraftPage() {
     const normalizedName =
       roomName.trim();
 
-    const parsedSeason =
-      Number(season);
-
-    const parsedRound =
-      Number(round);
-
     const parsedParticipants =
       Number(maxParticipants);
-
-    const parsedBudget =
-      Number(initialBudget);
 
     const parsedTimer =
       Number(bidTimer);
@@ -336,15 +389,16 @@ export default function DraftPage() {
       "create_draft_room",
       {
         p_name: normalizedName,
-        p_season: parsedSeason,
-        p_round: parsedRound,
         p_mode: mode,
         p_max_participants:
           parsedParticipants,
-        p_initial_budget:
-          parsedBudget,
         p_bid_timer_seconds:
           parsedTimer,
+        p_formation: formation,
+        p_match_format:
+          matchFormat,
+        p_player_pool_size:
+          Number(playerPoolSize),
       },
     );
 
@@ -451,10 +505,20 @@ export default function DraftPage() {
         code,
       );
 
-      setSuccessMessage(
-        `Código ${code} copiado.`,
-      );
+      setErrorMessage("");
+      setCopiedRoomCode(code);
+
+      window.setTimeout(() => {
+        setCopiedRoomCode(
+          (currentCode) =>
+            currentCode === code
+              ? null
+              : currentCode,
+        );
+      }, 2500);
     } catch {
+      setCopiedRoomCode(null);
+
       setErrorMessage(
         "Não foi possível copiar o código.",
       );
@@ -499,7 +563,7 @@ export default function DraftPage() {
           </FeatureBadge>
 
           <FeatureBadge>
-            20 jogadores sorteados
+            20 a 28 jogadores sorteados
           </FeatureBadge>
 
           <FeatureBadge>
@@ -570,45 +634,6 @@ export default function DraftPage() {
 
             <label className="block">
               <span className="mb-2 block text-sm font-bold text-slate-300">
-                Temporada
-              </span>
-
-              <input
-                value={season}
-                onChange={(event) => {
-                  setSeason(
-                    event.target.value,
-                  );
-                }}
-                type="number"
-                min={2020}
-                max={2100}
-                required
-                className="w-full rounded-xl border border-brand-border bg-brand-background px-4 py-3 outline-none transition focus:border-brand-primary"
-              />
-            </label>
-
-            <label className="block">
-              <span className="mb-2 block text-sm font-bold text-slate-300">
-                Rodada
-              </span>
-
-              <input
-                value={round}
-                onChange={(event) => {
-                  setRound(
-                    event.target.value,
-                  );
-                }}
-                type="number"
-                min={1}
-                required
-                className="w-full rounded-xl border border-brand-border bg-brand-background px-4 py-3 outline-none transition focus:border-brand-primary"
-              />
-            </label>
-
-            <label className="block">
-              <span className="mb-2 block text-sm font-bold text-slate-300">
                 Modo
               </span>
 
@@ -662,26 +687,7 @@ export default function DraftPage() {
 
             <label className="block">
               <span className="mb-2 block text-sm font-bold text-slate-300">
-                Orçamento inicial
-              </span>
-
-              <input
-                value={initialBudget}
-                onChange={(event) => {
-                  setInitialBudget(
-                    event.target.value,
-                  );
-                }}
-                type="number"
-                min={1}
-                required
-                className="w-full rounded-xl border border-brand-border bg-brand-background px-4 py-3 outline-none transition focus:border-brand-primary"
-              />
-            </label>
-
-            <label className="block">
-              <span className="mb-2 block text-sm font-bold text-slate-300">
-                Tempo por lance
+                Tempo por lote
               </span>
 
               <select
@@ -710,6 +716,127 @@ export default function DraftPage() {
                 </option>
               </select>
             </label>
+
+            <label className="block">
+              <span className="mb-2 block text-sm font-bold text-slate-300">
+                Formato da disputa
+              </span>
+
+              <select
+                value={matchFormat}
+                onChange={(event) => {
+                  setMatchFormat(
+                    event.target
+                      .value as DraftMatchFormat,
+                  );
+                }}
+                className="w-full rounded-xl border border-brand-border bg-brand-background px-4 py-3 outline-none transition focus:border-brand-primary"
+              >
+                <option value="KNOCKOUT">
+                  Mata-mata
+                </option>
+
+                <option value="LEAGUE">
+                  Pontos corridos
+                </option>
+              </select>
+            </label>
+
+            <label className="block">
+              <span className="mb-2 block text-sm font-bold text-slate-300">
+                Total de lotes
+              </span>
+
+              <select
+                value={playerPoolSize}
+                onChange={(event) => {
+                  setPlayerPoolSize(
+                    event.target.value,
+                  );
+                }}
+                className="w-full rounded-xl border border-brand-border bg-brand-background px-4 py-3 outline-none transition focus:border-brand-primary"
+              >
+                <option value="20">
+                  20 jogadores
+                </option>
+
+                <option value="24">
+                  24 jogadores
+                </option>
+
+                <option value="28">
+                  28 jogadores
+                </option>
+              </select>
+            </label>
+
+            <div className="rounded-xl border border-brand-border bg-brand-background/60 p-4">
+              <span className="block text-sm font-bold text-slate-300">
+                Orçamento
+              </span>
+
+              <strong className="mt-2 block text-2xl text-brand-primary">
+                100 moedas
+              </strong>
+
+              <span className="mt-1 block text-xs text-brand-muted">
+                Valor fixo para todos.
+              </span>
+            </div>
+
+            <fieldset className="sm:col-span-2">
+              <legend className="mb-3 text-sm font-bold text-slate-300">
+                Formação preferida
+              </legend>
+
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {formationOptions.map(
+                  (option) => {
+                    const selected =
+                      formation ===
+                      option.value;
+
+                    return (
+                      <button
+                        key={option.value}
+                        type="button"
+                        onClick={() => {
+                          setFormation(
+                            option.value,
+                          );
+                        }}
+                        className={`rounded-xl border p-3 text-left transition ${
+                          selected
+                            ? "border-brand-primary bg-brand-primary/10 shadow-[inset_3px_0_0_var(--brand-primary)]"
+                            : "border-brand-border bg-brand-background/60 hover:border-brand-primary/50"
+                        }`}
+                      >
+                        <strong
+                          className={
+                            selected
+                              ? "block text-brand-primary"
+                              : "block"
+                          }
+                        >
+                          {option.label}
+                        </strong>
+
+                        <span className="mt-1 block text-xs text-brand-muted">
+                          {
+                            option.description
+                          }
+                        </span>
+                      </button>
+                    );
+                  },
+                )}
+              </div>
+
+              <p className="mt-3 text-xs leading-5 text-brand-muted">
+                Você poderá ajustar a formação
+                novamente antes da partida.
+              </p>
+            </fieldset>
           </div>
 
           {mode === "BOT" && (
@@ -874,16 +1001,15 @@ export default function DraftPage() {
                       </h3>
 
                       <p className="mt-1 text-xs text-brand-muted">
-                        Temporada{" "}
-                        {room.season}
+                        {room.match_format ===
+                        "LEAGUE"
+                          ? "Pontos corridos"
+                          : "Mata-mata"}
                         {" · "}
-                        Rodada{" "}
-                        {room.round}
+                        {room.player_pool_size} lotes
                         {" · "}
                         Assento{" "}
-                        {
-                          membership.seat_number
-                        }
+                        {membership.seat_number}
                       </p>
                     </div>
 
@@ -920,9 +1046,16 @@ export default function DraftPage() {
                           room.code,
                         );
                       }}
-                      className="rounded-xl border border-brand-secondary/40 px-4 py-2 text-sm font-bold text-brand-secondary transition hover:bg-brand-secondary/10"
+                      aria-live="polite"
+                      className={
+                        copiedRoomCode === room.code
+                          ? "rounded-xl border border-emerald-400/40 bg-emerald-400/10 px-4 py-2 text-sm font-bold text-emerald-300 transition"
+                          : "rounded-xl border border-brand-secondary/40 px-4 py-2 text-sm font-bold text-brand-secondary transition hover:bg-brand-secondary/10"
+                      }
                     >
-                      Copiar código
+                      {copiedRoomCode === room.code
+                        ? "✓ Código copiado"
+                        : "Copiar código"}
                     </button>
                   </div>
 
