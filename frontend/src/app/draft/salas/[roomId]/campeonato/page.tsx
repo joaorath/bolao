@@ -189,6 +189,14 @@ export default function DraftChampionshipPage() {
     useState(true);
 
   const [
+    watchedMatchIds,
+    setWatchedMatchIds,
+  ] =
+    useState<string[]>(
+        [],
+    );
+
+  const [
     loading,
     setLoading,
   ] =
@@ -229,7 +237,7 @@ export default function DraftChampionshipPage() {
 
           if (!user) {
             throw new Error(
-              "Sua sessão expirou. Entre novamente.",
+              "Sua sessÃ£o expirou. Entre novamente.",
             );
           }
 
@@ -356,7 +364,7 @@ export default function DraftChampionshipPage() {
             !roomResult.data
           ) {
             throw new Error(
-              "Sala não encontrada.",
+              "Sala nÃ£o encontrada.",
             );
           }
 
@@ -414,7 +422,7 @@ export default function DraftChampionshipPage() {
 
           if (!participates) {
             throw new Error(
-              "Você não participa desta sala.",
+              "VocÃª nÃ£o participa desta sala.",
             );
           }
 
@@ -540,7 +548,7 @@ export default function DraftChampionshipPage() {
             error instanceof
               Error
               ? error.message
-              : "Não foi possível carregar o campeonato.",
+              : "NÃ£o foi possÃ­vel carregar o campeonato.",
           );
         } finally {
           setLoading(
@@ -565,7 +573,7 @@ export default function DraftChampionshipPage() {
 
   /*
    * O primeiro participante que entrar
-   * chama a função. As chamadas seguintes
+   * chama a funÃ§Ã£o. As chamadas seguintes
    * recebem o mesmo resultado oficial.
    */
   useEffect(() => {
@@ -601,7 +609,7 @@ export default function DraftChampionshipPage() {
 
         setErrorMessage(
           error.message ||
-            "Não foi possível iniciar o campeonato.",
+            "NÃ£o foi possÃ­vel iniciar o campeonato.",
         );
 
         setStarting(
@@ -761,25 +769,10 @@ export default function DraftChampionshipPage() {
       return;
     }
 
-    const userMatch =
-      orderedMatches.find(
-        (
-          match,
-        ) =>
-          match.home_member_id ===
-            currentMember?.id ||
-          match.away_member_id ===
-            currentMember?.id,
-      );
-
     setSelectedMatchId(
-      (
-        userMatch ??
-        orderedMatches[0]
-      ).id,
+        orderedMatches[0].id,
     );
   }, [
-    currentMember?.id,
     orderedMatches,
     selectedMatchId,
   ]);
@@ -886,19 +879,97 @@ export default function DraftChampionshipPage() {
 
   useEffect(() => {
     if (
-      matchEvents.length >
-        0 &&
-      visibleEventCount >=
+        !selectedMatchId ||
+        matchEvents.length ===
+        0 ||
+        visibleEventCount <
         matchEvents.length
     ) {
-      setPlaying(
-        false,
-      );
+        return;
     }
-  }, [
+
+    setPlaying(
+        false,
+    );
+
+    setWatchedMatchIds(
+        (
+        current,
+        ) =>
+        current.includes(
+            selectedMatchId,
+        )
+            ? current
+            : [
+                ...current,
+                selectedMatchId,
+            ],
+    );
+    }, [
     matchEvents.length,
+    selectedMatchId,
     visibleEventCount,
-  ]);
+    ]);
+
+  useEffect(() => {
+  if (
+    playing ||
+    !selectedMatchId ||
+    matchEvents.length ===
+      0 ||
+    visibleEventCount <
+      matchEvents.length
+  ) {
+    return;
+  }
+
+  const currentIndex =
+    orderedMatches.findIndex(
+      (
+        match,
+      ) =>
+        match.id ===
+        selectedMatchId,
+    );
+
+  const nextMatch =
+    orderedMatches[
+      currentIndex + 1
+    ];
+
+  if (!nextMatch) {
+    return;
+  }
+
+  const timeout =
+    window.setTimeout(
+      () => {
+        setSelectedMatchId(
+          nextMatch.id,
+        );
+
+        setVisibleEventCount(
+          1,
+        );
+
+        setPlaying(
+          true,
+        );
+      },
+      1800,
+    );
+
+  return () =>
+    window.clearTimeout(
+      timeout,
+    );
+}, [
+  matchEvents.length,
+  orderedMatches,
+  playing,
+  selectedMatchId,
+  visibleEventCount,
+]);
 
   const visibleEvents =
     matchEvents.slice(
@@ -952,6 +1023,18 @@ export default function DraftChampionshipPage() {
     ) ??
     null;
 
+  const championshipRevealed =
+  orderedMatches.length >
+    0 &&
+  orderedMatches.every(
+    (
+      match,
+    ) =>
+      watchedMatchIds.includes(
+        match.id,
+      ),
+  );
+
   function selectMatch(
     matchId: string,
   ) {
@@ -970,14 +1053,14 @@ export default function DraftChampionshipPage() {
 
   function restartPlayback() {
     setVisibleEventCount(
-      matchEvents.length >
+        matchEvents.length >
         0
         ? 1
         : 0,
     );
 
     setPlaying(
-      true,
+        true,
     );
   }
 
@@ -1004,13 +1087,13 @@ export default function DraftChampionshipPage() {
           href="/draft"
           className="text-sm font-bold text-brand-secondary"
         >
-          ← Voltar para o
+          â† Voltar para o
           Draft
         </Link>
 
         <div className="mt-6 rounded-xl border border-red-400/30 bg-red-400/10 p-5 text-red-300">
           {errorMessage ||
-            "Não foi possível abrir o campeonato."}
+            "NÃ£o foi possÃ­vel abrir o campeonato."}
         </div>
       </div>
     );
@@ -1023,7 +1106,7 @@ export default function DraftChampionshipPage() {
           href="/draft"
           className="text-sm font-bold text-brand-secondary"
         >
-          ← Voltar para o
+          â† Voltar para o
           Draft
         </Link>
 
@@ -1041,7 +1124,8 @@ export default function DraftChampionshipPage() {
         </div>
       )}
 
-      {champion && (
+      {champion &&
+        championshipRevealed && (
         <section className="relative mt-6 overflow-hidden rounded-3xl border border-amber-300/30 bg-[radial-gradient(circle_at_top,#175c42_0%,#082338_58%,#041827_100%)] p-7 text-center sm:p-10">
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(250,204,21,0.15),transparent_55%)]" />
 
@@ -1049,12 +1133,12 @@ export default function DraftChampionshipPage() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/brand/parazao-2027.webp"
-              alt="Parazão 2027"
+              alt="ParazÃ£o 2027"
               className="mx-auto w-40 rounded-xl object-contain sm:w-52"
             />
 
             <span className="mt-5 block text-xs font-extrabold uppercase tracking-[0.25em] text-amber-300">
-              TEMOS UM CAMPEÃO
+              TEMOS UM CAMPEÃƒO
             </span>
 
             <h1 className="mt-3 text-3xl font-black text-white sm:text-5xl">
@@ -1066,7 +1150,7 @@ export default function DraftChampionshipPage() {
             <p className="mt-2 text-sm text-white/70">
               {
                 champion.selected_team_name ??
-                "Campeão do Draft Charqueons"
+                "CampeÃ£o do Draft Charqueons"
               }
             </p>
           </div>
@@ -1106,6 +1190,31 @@ export default function DraftChampionshipPage() {
                   match.id ===
                   selectedMatchId;
 
+                const watched =
+                    watchedMatchIds.includes(
+                        match.id,
+                    );
+
+                const displayedHomeScore =
+                    watched
+                        ? match.home_score ??
+                        "â€”"
+                        : selected
+                        ? currentEvent
+                            ?.home_score ??
+                            0
+                        : "â€”";
+
+                const displayedAwayScore =
+                    watched
+                        ? match.away_score ??
+                        "â€”"
+                        : selected
+                        ? currentEvent
+                            ?.away_score ??
+                            0
+                        : "â€”";
+
                 return (
                   <button
                     key={
@@ -1143,8 +1252,7 @@ export default function DraftChampionshipPage() {
                       </span>
 
                       <strong>
-                        {match.home_score ??
-                          "—"}
+                        {displayedHomeScore}
                       </strong>
                     </div>
 
@@ -1158,8 +1266,7 @@ export default function DraftChampionshipPage() {
                       </span>
 
                       <strong>
-                        {match.away_score ??
-                          "—"}
+                        {displayedAwayScore}
                       </strong>
                     </div>
                   </button>
@@ -1332,7 +1439,7 @@ export default function DraftChampionshipPage() {
                       selectedMatch.away_shots ??
                       0
                     }
-                    label="Finalizações"
+                    label="FinalizaÃ§Ãµes"
                   />
 
                   <Statistic
@@ -1352,7 +1459,7 @@ export default function DraftChampionshipPage() {
 
               <section className="mt-6 rounded-2xl border border-brand-border bg-brand-surface p-5">
                 <h2 className="text-xl font-extrabold">
-                  Narração
+                  NarraÃ§Ã£o
                 </h2>
 
                 <div className="mt-4 max-h-72 space-y-3 overflow-y-auto">
@@ -1452,6 +1559,110 @@ export default function DraftChampionshipPage() {
           )}
         </aside>
       </div>
+
+      {championshipRevealed && (
+        <section className="mt-6 rounded-2xl border border-brand-border bg-brand-surface p-5 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-brand-primary">
+                CLASSIFICAÃ‡ÃƒO FINAL
+              </span>
+
+              <h2 className="mt-1 text-2xl font-black">
+                Resultado do campeonato
+              </h2>
+            </div>
+
+            <span className="rounded-full bg-emerald-400/10 px-3 py-1 text-xs font-bold text-emerald-300">
+              Campeonato encerrado
+            </span>
+          </div>
+
+          <div className="mt-5 overflow-hidden rounded-xl border border-brand-border">
+            {[...scores]
+              .sort((firstScore, secondScore) => {
+                const firstPlacement =
+                  firstScore.placement ??
+                  999;
+
+                const secondPlacement =
+                  secondScore.placement ??
+                  999;
+
+                return (
+                  firstPlacement -
+                  secondPlacement
+                );
+              })
+              .map((score, index) => {
+                const member =
+                  members.find(
+                    (candidate) =>
+                      candidate.id ===
+                      score.member_id,
+                  ) ?? null;
+
+                if (!member) {
+                  return null;
+                }
+
+                const placement =
+                  score.placement ??
+                  index + 1;
+
+                return (
+                  <div
+                    key={score.id}
+                    className={`flex items-center gap-4 border-b border-brand-border px-4 py-4 last:border-b-0 ${
+                      score.is_winner
+                        ? "bg-amber-300/10"
+                        : "bg-brand-background/30"
+                    }`}
+                  >
+                    <div
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-black ${
+                        score.is_winner
+                          ? "bg-amber-300 text-slate-950"
+                          : "bg-brand-background text-brand-muted"
+                      }`}
+                    >
+                      {placement}Âº
+                    </div>
+
+                    <div className="min-w-0 flex-1">
+                      <strong className="block truncate">
+                        {memberName(member)}
+                      </strong>
+
+                      <span className="mt-1 block truncate text-xs text-brand-muted">
+                        {member.selected_team_name ??
+                          "Time do Draft"}
+                      </span>
+                    </div>
+
+                    {score.is_winner && (
+                      <span className="hidden rounded-full bg-amber-300/15 px-3 py-1 text-[10px] font-extrabold uppercase text-amber-300 sm:block">
+                        CampeÃ£o
+                      </span>
+                    )}
+
+                    <div className="shrink-0 text-right">
+                      <strong className="block text-lg text-brand-secondary">
+                        {Number(
+                          score.total_points,
+                        ).toFixed(1)}
+                      </strong>
+
+                      <span className="text-[9px] font-bold uppercase text-brand-muted">
+                        Pontos
+                      </span>
+                    </div>
+                  </div>
+                );
+              })}
+          </div>
+        </section>
+      )}
     </div>
   );
 }
