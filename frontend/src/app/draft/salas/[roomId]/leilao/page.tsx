@@ -360,6 +360,19 @@ export default function DraftAuctionPage() {
           }
 
           if (
+            roomResult.data.status ===
+              "LINEUP" ||
+            roomResult.data.status ===
+              "SCORING"
+          ) {
+            router.replace(
+              `/draft/salas/${roomId}/pre-partida`,
+            );
+
+            return;
+          }
+
+          if (
             membersResult.error
           ) {
             throw membersResult.error;

@@ -187,6 +187,93 @@ export type Database = {
           },
         ]
       }
+      draft_matches: {
+        Row: {
+          away_member_id: string | null
+          away_score: number | null
+          created_at: string
+          finished_at: string | null
+          home_member_id: string | null
+          home_score: number | null
+          id: string
+          match_order: number
+          room_id: string
+          round_number: number
+          simulation_seed: number
+          stage: string
+          started_at: string | null
+          status: string
+          updated_at: string
+          winner_member_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          away_member_id?: string | null
+          away_score?: number | null
+          created_at?: string
+          finished_at?: string | null
+          home_member_id?: string | null
+          home_score?: number | null
+          id?: string
+          match_order: number
+          room_id: string
+          round_number: number
+          simulation_seed?: number
+          stage: string
+          started_at?: string | null
+          status?: string
+          updated_at?: string
+          winner_member_id?: string | null
+        }
+        Update: {
+          away_member_id?: string | null
+          away_score?: number | null
+          created_at?: string
+          finished_at?: string | null
+          home_member_id?: string | null
+          home_score?: number | null
+          id?: string
+          match_order?: number
+          room_id?: string
+          round_number?: number
+          simulation_seed?: number
+          stage?: string
+          started_at?: string | null
+          status?: string
+          updated_at?: string
+          winner_member_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "draft_matches_away_member_id_fkey"
+            columns: ["away_member_id"]
+            isOneToOne: false
+            referencedRelation: "draft_room_members"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "draft_matches_home_member_id_fkey"
+            columns: ["home_member_id"]
+            isOneToOne: false
+            referencedRelation: "draft_room_members"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "draft_matches_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: false
+            referencedRelation: "draft_rooms"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "draft_matches_winner_member_id_fkey"
+            columns: ["winner_member_id"]
+            isOneToOne: false
+            referencedRelation: "draft_room_members"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       draft_member_scores: {
         Row: {
           calculated_at: string | null
@@ -1181,6 +1268,10 @@ export type Database = {
         Args: { p_member_id: string; p_player_id: string; p_room_id: string }
         Returns: number
       }
+      calculate_draft_tactical_compatibility: {
+        Args: { p_formation: string; p_mentality: string; p_play_style: string }
+        Returns: number
+      }
       cancel_draft_room: {
         Args: { p_room_id: string }
         Returns: {
@@ -1280,6 +1371,10 @@ export type Database = {
       }
       draft_member_open_position_slots: {
         Args: { p_member_id: string; p_position: string; p_room_id: string }
+        Returns: number
+      }
+      draft_member_team_average: {
+        Args: { p_member_id: string; p_room_id: string }
         Returns: number
       }
       get_admin_audit_logs: {
@@ -1438,6 +1533,10 @@ export type Database = {
           room_player_id: string
         }[]
       }
+      prepare_draft_room_pre_match: {
+        Args: { p_room_id: string }
+        Returns: undefined
+      }
       process_draft_auction_tick: {
         Args: { p_room_id: string }
         Returns: {
@@ -1466,6 +1565,10 @@ export type Database = {
         Returns: string
       }
       set_draft_member_ready: {
+        Args: { p_ready: boolean; p_room_id: string }
+        Returns: boolean
+      }
+      set_draft_pre_match_ready: {
         Args: { p_ready: boolean; p_room_id: string }
         Returns: boolean
       }
@@ -1501,6 +1604,16 @@ export type Database = {
           p_team_name: string
         }
         Returns: string
+      }
+      update_draft_pre_match_setup: {
+        Args: { p_mentality: string; p_play_style: string; p_room_id: string }
+        Returns: {
+          member_id: string
+          mentality: string
+          play_style: string
+          tactical_compatibility: number
+          team_average: number
+        }[]
       }
       update_official_match_details: {
         Args: {
