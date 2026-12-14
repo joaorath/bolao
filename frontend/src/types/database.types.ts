@@ -1416,6 +1416,15 @@ export type Database = {
         Args: { enabled_value: boolean; target_match_id: string }
         Returns: undefined
       }
+      start_draft_auction: {
+        Args: { p_room_id: string }
+        Returns: {
+          active_lot_id: string
+          room_id: string
+          room_status: string
+          selected_player_count: number
+        }[]
+      }
       sync_api_football_matches: {
         Args: { matches_payload: Json }
         Returns: {

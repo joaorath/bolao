@@ -1,7 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import {
+  useParams,
+  useRouter,
+} from "next/navigation";
 
 import {
   useCallback,
@@ -90,6 +93,9 @@ export default function DraftRoomPage() {
 
   const roomId = params.roomId;
 
+  const router =
+    useRouter();
+
   const supabase = useMemo(
     () => createClient(),
     [],
@@ -163,6 +169,11 @@ export default function DraftRoomPage() {
     changingReady,
     setChangingReady,
   ] = useState(false);
+
+  const [
+    startingAuction,
+    setStartingAuction,
+    ] = useState(false);
 
   const [
     copied,
@@ -286,6 +297,17 @@ export default function DraftRoomPage() {
           teamsResult.error
         ) {
           throw teamsResult.error;
+        }
+
+        if (
+            roomResult.data.status ===
+            "AUCTION"
+        ) {
+            router.replace(
+                `/draft/salas/${roomId}/leilao`,
+            );
+
+            return;
         }
 
         const loadedMembers =
@@ -435,6 +457,7 @@ export default function DraftRoomPage() {
     },
     [
       roomId,
+      router,
       supabase,
     ],
   );
@@ -514,15 +537,36 @@ export default function DraftRoomPage() {
       ],
     );
 
-  const allReady =
-    members.length >=
-      2 &&
-    members.every(
-      (
+  const humanMembers =
+    members.filter(
+        (
         member,
-      ) =>
-        member.is_ready,
+        ) =>
+        !member.is_bot,
     );
+
+  const allReady =
+    room?.mode === "BOT"
+        ? humanMembers.length >= 1 &&
+        humanMembers.every(
+            (
+            member,
+            ) =>
+            member.is_ready &&
+            Boolean(
+                member.selected_team_key,
+            ),
+        )
+        : members.length >= 2 &&
+        members.every(
+            (
+            member,
+            ) =>
+            member.is_ready &&
+            Boolean(
+                member.selected_team_key,
+            ),
+        );
 
   const isOwner =
     room?.created_by ===
@@ -804,6 +848,94 @@ export default function DraftRoomPage() {
       false,
     );
   }
+
+  async function startAuction() {
+    if (
+        !room ||
+        !isOwner
+    ) {
+        return;
+    }
+
+    if (
+        !allReady
+    ) {
+        setErrorMessage(
+        room.mode === "BOT"
+            ? "Escolha seu clube e fique pronto antes de iniciar."
+            : "É necessário ter pelo menos dois participantes e todos devem estar prontos.",
+        );
+
+        return;
+    }
+
+    setStartingAuction(
+        true,
+    );
+
+    setMessage(
+        "",
+    );
+
+    setErrorMessage(
+        "",
+    );
+
+    const {
+        data,
+        error,
+    } =
+        await supabase.rpc(
+        "start_draft_auction",
+        {
+            p_room_id:
+            room.id,
+        },
+        );
+
+    if (
+        error
+    ) {
+        console.error(
+        "Erro ao iniciar leilão:",
+        error,
+        );
+
+        setErrorMessage(
+        error.message ||
+            "Não foi possível iniciar o leilão.",
+        );
+
+        setStartingAuction(
+        false,
+        );
+
+        return;
+    }
+
+    const result =
+        data?.[0];
+
+    if (
+        !result ||
+        result.room_status !==
+        "AUCTION"
+    ) {
+        setErrorMessage(
+        "O servidor não confirmou o início do leilão.",
+        );
+
+        setStartingAuction(
+        false,
+        );
+
+        return;
+    }
+
+    router.push(
+        `/draft/salas/${room.id}/leilao`,
+    );
+    }
 
   if (
     loading
@@ -1344,36 +1476,67 @@ export default function DraftRoomPage() {
 
           {isOwner && (
             <section className="rounded-2xl border border-brand-border bg-brand-surface p-5">
-              <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-brand-secondary">
+                <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-brand-secondary">
                 CONTROLE DO LÍDER
-              </span>
+                </span>
 
-              <p className="mt-3 text-sm leading-6 text-brand-muted">
+                <p className="mt-3 text-sm leading-6 text-brand-muted">
                 {allReady
-                  ? "Todos estão prontos. A liberação do sorteio será o próximo passo da implementação."
-                  : "O sorteio será liberado quando houver pelo menos dois participantes e todos estiverem prontos."}
-              </p>
+                    ? room.mode ===
+                    "BOT"
+                    ? "Sua preparação está concluída. Os bots serão adicionados automaticamente."
+                    : "Todos estão prontos. O sorteio dos jogadores já pode começar."
+                    : room.mode ===
+                        "BOT"
+                    ? "Escolha seu clube, salve e marque que está pronto."
+                    : "O leilão exige pelo menos dois participantes e todos precisam estar prontos."}
+                </p>
 
-              <div
+                <div
                 className={`mt-4 rounded-xl border p-3 text-center text-sm font-bold ${
-                  allReady
+                    allReady
                     ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-300"
                     : "border-amber-400/30 bg-amber-400/10 text-amber-300"
                 }`}
-              >
+                >
                 {allReady
-                  ? "✓ Sala pronta para o sorteio"
-                  : `${
-                      members.filter(
-                        (
-                          member,
-                        ) =>
-                          member.is_ready,
-                      ).length
-                    }/${members.length} participantes prontos`}
-              </div>
+                    ? "✓ Sala pronta para o sorteio"
+                    : room.mode ===
+                        "BOT"
+                    ? "Aguardando sua confirmação"
+                    : `${
+                        members.filter(
+                            (
+                            member,
+                            ) =>
+                            member.is_ready,
+                        ).length
+                        }/${members.length} participantes prontos`}
+                </div>
+
+                <button
+                type="button"
+                disabled={
+                    !allReady ||
+                    startingAuction ||
+                    room.status !==
+                    "WAITING"
+                }
+                onClick={() => {
+                    void startAuction();
+                }}
+                className="mt-4 w-full rounded-xl bg-brand-primary px-5 py-3.5 font-extrabold text-white transition hover:bg-brand-primary-hover disabled:cursor-not-allowed disabled:bg-slate-700 disabled:text-slate-400"
+                >
+                {startingAuction
+                    ? "Sorteando jogadores..."
+                    : "Iniciar leilão"}
+                </button>
+
+                <p className="mt-3 text-center text-xs leading-5 text-brand-muted">
+                Depois de iniciado, os clubes e as formações não poderão ser alterados.
+                </p>
             </section>
-          )}
+            )}
         </aside>
       </div>
     </div>
