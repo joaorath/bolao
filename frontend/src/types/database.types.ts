@@ -1177,6 +1177,18 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      auto_place_draft_bot_player: {
+        Args: { p_member_id: string; p_player_id: string; p_room_id: string }
+        Returns: number
+      }
+      cancel_draft_room: {
+        Args: { p_room_id: string }
+        Returns: {
+          cancelled_at: string
+          room_id: string
+          room_status: string
+        }[]
+      }
       claim_due_prediction_email_reminders: {
         Args: { claim_limit?: number }
         Returns: {
@@ -1223,6 +1235,10 @@ export type Database = {
           request_limit: number
         }[]
       }
+      cleanup_expired_draft_rooms: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       create_draft_room: {
         Args: {
           p_bid_timer_seconds?: number
@@ -1252,6 +1268,19 @@ export type Database = {
           starts_at_value: string
         }
         Returns: string
+      }
+      delete_draft_room: { Args: { p_room_id: string }; Returns: boolean }
+      draft_expected_position: {
+        Args: { p_formation: string; p_lineup_order: number }
+        Returns: string
+      }
+      draft_member_max_bid: {
+        Args: { p_member_id: string; p_room_id: string }
+        Returns: number
+      }
+      draft_member_open_position_slots: {
+        Args: { p_member_id: string; p_position: string; p_room_id: string }
+        Returns: number
       }
       get_admin_audit_logs: {
         Args: { result_limit?: number; result_offset?: number }
@@ -1400,6 +1429,30 @@ export type Database = {
         Args: { target_member_id: string; target_room_id: string }
         Returns: boolean
       }
+      place_draft_bid: {
+        Args: { p_amount: number; p_room_id: string; p_room_player_id: string }
+        Returns: {
+          auction_ends_at: string
+          current_bid: number
+          current_bidder_member_id: string
+          room_player_id: string
+        }[]
+      }
+      process_draft_auction_tick: {
+        Args: { p_room_id: string }
+        Returns: {
+          active_auction_ends_at: string
+          active_bidder_member_id: string
+          active_current_bid: number
+          active_lot_id: string
+          active_lot_status: string
+          room_status: string
+        }[]
+      }
+      remove_draft_lineup_player: {
+        Args: { p_player_id: string; p_room_id: string }
+        Returns: boolean
+      }
       save_official_match_result: {
         Args: {
           away_score_value: number
@@ -1407,6 +1460,10 @@ export type Database = {
           target_match_id: string
         }
         Returns: undefined
+      }
+      set_draft_lineup_slot: {
+        Args: { p_lineup_order: number; p_player_id: string; p_room_id: string }
+        Returns: string
       }
       set_draft_member_ready: {
         Args: { p_ready: boolean; p_room_id: string }
