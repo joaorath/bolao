@@ -453,6 +453,19 @@ export default function DraftPreMatchPage() {
             return;
           }
 
+          if (
+            loadedRoom.status ===
+                "SCORING" ||
+            loadedRoom.status ===
+                "FINISHED"
+          ) {
+            router.replace(
+                `/draft/salas/${roomId}/campeonato`,
+            );
+
+            return;
+          }
+
           const userIds =
             loadedMembers
               .map(

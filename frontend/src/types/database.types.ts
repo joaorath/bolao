@@ -187,14 +187,94 @@ export type Database = {
           },
         ]
       }
+      draft_match_events: {
+        Row: {
+          away_score: number
+          created_at: string
+          description: string
+          event_order: number
+          event_type: string
+          home_score: number
+          id: string
+          match_id: string
+          match_minute: number
+          member_id: string | null
+          player_id: string | null
+          room_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          away_score?: number
+          created_at?: string
+          description: string
+          event_order?: never
+          event_type: string
+          home_score?: number
+          id?: string
+          match_id: string
+          match_minute: number
+          member_id?: string | null
+          player_id?: string | null
+          room_id: string
+        }
+        Update: {
+          away_score?: number
+          created_at?: string
+          description?: string
+          event_order?: never
+          event_type?: string
+          home_score?: number
+          id?: string
+          match_id?: string
+          match_minute?: number
+          member_id?: string | null
+          player_id?: string | null
+          room_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "draft_match_events_match_id_fkey"
+            columns: ["match_id"]
+            isOneToOne: false
+            referencedRelation: "draft_matches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "draft_match_events_member_id_fkey"
+            columns: ["member_id"]
+            isOneToOne: false
+            referencedRelation: "draft_room_members"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "draft_match_events_player_id_fkey"
+            columns: ["player_id"]
+            isOneToOne: false
+            referencedRelation: "draft_players"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "draft_match_events_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: false
+            referencedRelation: "draft_rooms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       draft_matches: {
         Row: {
           away_member_id: string | null
+          away_possession: number | null
           away_score: number | null
+          away_shots: number | null
           created_at: string
+          decided_by: string | null
           finished_at: string | null
           home_member_id: string | null
+          home_possession: number | null
           home_score: number | null
+          home_shots: number | null
           id: string
           match_order: number
           room_id: string
@@ -209,11 +289,16 @@ export type Database = {
         ComputedFields: never
         Insert: {
           away_member_id?: string | null
+          away_possession?: number | null
           away_score?: number | null
+          away_shots?: number | null
           created_at?: string
+          decided_by?: string | null
           finished_at?: string | null
           home_member_id?: string | null
+          home_possession?: number | null
           home_score?: number | null
+          home_shots?: number | null
           id?: string
           match_order: number
           room_id: string
@@ -227,11 +312,16 @@ export type Database = {
         }
         Update: {
           away_member_id?: string | null
+          away_possession?: number | null
           away_score?: number | null
+          away_shots?: number | null
           created_at?: string
+          decided_by?: string | null
           finished_at?: string | null
           home_member_id?: string | null
+          home_possession?: number | null
           home_score?: number | null
+          home_shots?: number | null
           id?: string
           match_order?: number
           room_id?: string
@@ -1268,6 +1358,10 @@ export type Database = {
         Args: { p_member_id: string; p_player_id: string; p_room_id: string }
         Returns: number
       }
+      calculate_draft_championship_scores: {
+        Args: { p_room_id: string }
+        Returns: undefined
+      }
       calculate_draft_tactical_compatibility: {
         Args: { p_formation: string; p_mentality: string; p_play_style: string }
         Returns: number
@@ -1365,6 +1459,10 @@ export type Database = {
         Args: { p_formation: string; p_lineup_order: number }
         Returns: string
       }
+      draft_member_match_strength: {
+        Args: { p_member_id: string; p_room_id: string }
+        Returns: number
+      }
       draft_member_max_bid: {
         Args: { p_member_id: string; p_room_id: string }
         Returns: number
@@ -1376,6 +1474,14 @@ export type Database = {
       draft_member_team_average: {
         Args: { p_member_id: string; p_room_id: string }
         Returns: number
+      }
+      draft_random_lineup_player: {
+        Args: {
+          p_member_id: string
+          p_prefer_attack?: boolean
+          p_room_id: string
+        }
+        Returns: string
       }
       get_admin_audit_logs: {
         Args: { result_limit?: number; result_offset?: number }
@@ -1576,6 +1682,7 @@ export type Database = {
         Args: { enabled_value: boolean; target_match_id: string }
         Returns: undefined
       }
+      simulate_draft_match: { Args: { p_match_id: string }; Returns: string }
       start_draft_auction: {
         Args: { p_room_id: string }
         Returns: {
@@ -1584,6 +1691,10 @@ export type Database = {
           room_status: string
           selected_player_count: number
         }[]
+      }
+      start_draft_championship: {
+        Args: { p_room_id: string }
+        Returns: boolean
       }
       sync_api_football_matches: {
         Args: { matches_payload: Json }
