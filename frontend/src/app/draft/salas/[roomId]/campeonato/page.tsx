@@ -16,6 +16,7 @@ import {
   DraftMiniPitch,
   type DraftPitchPlayer,
 } from "@/components/draft-mini-pitch";
+import { DraftLivePitch } from "@/components/draft-live-pitch";
 import { createClient } from "@/lib/supabase/client";
 import type { Database } from "@/types/database.types";
 
@@ -237,7 +238,7 @@ export default function DraftChampionshipPage() {
 
           if (!user) {
             throw new Error(
-              "Sua sessÃ£o expirou. Entre novamente.",
+              "Sua sessÃƒÂ£o expirou. Entre novamente.",
             );
           }
 
@@ -364,7 +365,7 @@ export default function DraftChampionshipPage() {
             !roomResult.data
           ) {
             throw new Error(
-              "Sala nÃ£o encontrada.",
+              "Sala nÃƒÂ£o encontrada.",
             );
           }
 
@@ -422,7 +423,7 @@ export default function DraftChampionshipPage() {
 
           if (!participates) {
             throw new Error(
-              "VocÃª nÃ£o participa desta sala.",
+              "VocÃƒÂª nÃƒÂ£o participa desta sala.",
             );
           }
 
@@ -548,7 +549,7 @@ export default function DraftChampionshipPage() {
             error instanceof
               Error
               ? error.message
-              : "NÃ£o foi possÃ­vel carregar o campeonato.",
+              : "NÃƒÂ£o foi possÃƒÂ­vel carregar o campeonato.",
           );
         } finally {
           setLoading(
@@ -573,7 +574,7 @@ export default function DraftChampionshipPage() {
 
   /*
    * O primeiro participante que entrar
-   * chama a funÃ§Ã£o. As chamadas seguintes
+   * chama a funÃƒÂ§ÃƒÂ£o. As chamadas seguintes
    * recebem o mesmo resultado oficial.
    */
   useEffect(() => {
@@ -609,7 +610,7 @@ export default function DraftChampionshipPage() {
 
         setErrorMessage(
           error.message ||
-            "NÃ£o foi possÃ­vel iniciar o campeonato.",
+            "NÃƒÂ£o foi possÃƒÂ­vel iniciar o campeonato.",
         );
 
         setStarting(
@@ -1087,13 +1088,13 @@ export default function DraftChampionshipPage() {
           href="/draft"
           className="text-sm font-bold text-brand-secondary"
         >
-          â† Voltar para o
+          Ã¢â€ Â Voltar para o
           Draft
         </Link>
 
         <div className="mt-6 rounded-xl border border-red-400/30 bg-red-400/10 p-5 text-red-300">
           {errorMessage ||
-            "NÃ£o foi possÃ­vel abrir o campeonato."}
+            "NÃƒÂ£o foi possÃƒÂ­vel abrir o campeonato."}
         </div>
       </div>
     );
@@ -1106,7 +1107,7 @@ export default function DraftChampionshipPage() {
           href="/draft"
           className="text-sm font-bold text-brand-secondary"
         >
-          â† Voltar para o
+          Ã¢â€ Â Voltar para o
           Draft
         </Link>
 
@@ -1133,12 +1134,12 @@ export default function DraftChampionshipPage() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/brand/parazao-2027.webp"
-              alt="ParazÃ£o 2027"
+              alt="ParazÃƒÂ£o 2027"
               className="mx-auto w-40 rounded-xl object-contain sm:w-52"
             />
 
             <span className="mt-5 block text-xs font-extrabold uppercase tracking-[0.25em] text-amber-300">
-              TEMOS UM CAMPEÃƒO
+              TEMOS UM CAMPEÃƒÆ’O
             </span>
 
             <h1 className="mt-3 text-3xl font-black text-white sm:text-5xl">
@@ -1150,7 +1151,7 @@ export default function DraftChampionshipPage() {
             <p className="mt-2 text-sm text-white/70">
               {
                 champion.selected_team_name ??
-                "CampeÃ£o do Draft Charqueons"
+                "CampeÃƒÂ£o do Draft Charqueons"
               }
             </p>
           </div>
@@ -1198,22 +1199,22 @@ export default function DraftChampionshipPage() {
                 const displayedHomeScore =
                     watched
                         ? match.home_score ??
-                        "â€”"
+                        "Ã¢â‚¬â€"
                         : selected
                         ? currentEvent
                             ?.home_score ??
                             0
-                        : "â€”";
+                        : "Ã¢â‚¬â€";
 
                 const displayedAwayScore =
                     watched
                         ? match.away_score ??
-                        "â€”"
+                        "Ã¢â‚¬â€"
                         : selected
                         ? currentEvent
                             ?.away_score ??
                             0
-                        : "â€”";
+                        : "Ã¢â‚¬â€";
 
                 return (
                   <button
@@ -1398,36 +1399,17 @@ export default function DraftChampionshipPage() {
                   </div>
                 </div>
 
-                <div className="relative mt-6 aspect-[16/9] overflow-hidden rounded-2xl border-2 border-white/25 bg-[repeating-linear-gradient(90deg,#16884a_0%,#16884a_12.5%,#127d43_12.5%,#127d43_25%)]">
-                  <div className="absolute inset-[5%] border border-white/40" />
-                  <div className="absolute inset-y-[5%] left-1/2 border-l border-white/40" />
-                  <div className="absolute left-1/2 top-1/2 h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/40" />
-
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src="/brand/parazao-2027.webp"
-                      alt=""
-                      className="w-[25%] rounded-lg opacity-20"
-                    />
-                  </div>
-
-                  {currentEvent && (
-                    <div className="absolute inset-x-4 bottom-4 rounded-xl bg-slate-950/85 p-4 text-center shadow-xl">
-                      <span className="text-xs font-black uppercase text-emerald-300">
-                        {
-                          currentEvent.event_type
-                        }
-                      </span>
-
-                      <p className="mt-1 text-sm font-bold text-white">
-                        {
-                          currentEvent.description
-                        }
-                      </p>
-                    </div>
-                  )}
-                </div>
+                <DraftLivePitch
+                  homeMemberId={homeMember.id}
+                  awayMemberId={awayMember.id}
+                  homeName={memberName(homeMember)}
+                  awayName={memberName(awayMember)}
+                  homeFormation={homeMember.preferred_formation}
+                  awayFormation={awayMember.preferred_formation}
+                  homePlayers={memberPlayers(homeMember.id)}
+                  awayPlayers={memberPlayers(awayMember.id)}
+                  currentEvent={currentEvent}
+                />
 
                 <div className="mx-auto mt-5 grid max-w-xl grid-cols-2 gap-4 rounded-2xl border border-brand-border bg-brand-background/50 p-4">
                   <Statistic
@@ -1439,7 +1421,7 @@ export default function DraftChampionshipPage() {
                       selectedMatch.away_shots ??
                       0
                     }
-                    label="FinalizaÃ§Ãµes"
+                    label="FinalizaÃƒÂ§ÃƒÂµes"
                   />
 
                   <Statistic
@@ -1459,7 +1441,7 @@ export default function DraftChampionshipPage() {
 
               <section className="mt-6 rounded-2xl border border-brand-border bg-brand-surface p-5">
                 <h2 className="text-xl font-extrabold">
-                  NarraÃ§Ã£o
+                  NarraÃƒÂ§ÃƒÂ£o
                 </h2>
 
                 <div className="mt-4 max-h-72 space-y-3 overflow-y-auto">
@@ -1565,7 +1547,7 @@ export default function DraftChampionshipPage() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-brand-primary">
-                CLASSIFICAÃ‡ÃƒO FINAL
+                CLASSIFICAÃƒâ€¡ÃƒÆ’O FINAL
               </span>
 
               <h2 className="mt-1 text-2xl font-black">
@@ -1626,7 +1608,7 @@ export default function DraftChampionshipPage() {
                           : "bg-brand-background text-brand-muted"
                       }`}
                     >
-                      {placement}Âº
+                      {placement}Ã‚Âº
                     </div>
 
                     <div className="min-w-0 flex-1">
@@ -1642,7 +1624,7 @@ export default function DraftChampionshipPage() {
 
                     {score.is_winner && (
                       <span className="hidden rounded-full bg-amber-300/15 px-3 py-1 text-[10px] font-extrabold uppercase text-amber-300 sm:block">
-                        CampeÃ£o
+                        CampeÃƒÂ£o
                       </span>
                     )}
 
