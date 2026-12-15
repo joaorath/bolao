@@ -176,6 +176,11 @@ export default function DraftRoomPage() {
     ] = useState(false);
 
   const [
+    addingBots,
+    setAddingBots,
+  ] = useState(false);
+
+  const [
     copied,
     setCopied,
   ] = useState(false);
@@ -849,6 +854,58 @@ export default function DraftRoomPage() {
     );
   }
 
+    async function addBots() {
+    if (
+      !room ||
+      !isOwner ||
+      room.mode !== "BOT"
+    ) {
+      return;
+    }
+
+    setAddingBots(true);
+    setMessage("");
+    setErrorMessage("");
+
+    const {
+      data,
+      error,
+    } = await supabase.rpc(
+      "fill_draft_room_with_bots",
+      {
+        p_room_id: room.id,
+      },
+    );
+
+    if (error) {
+      console.error(
+        "Erro ao adicionar bots:",
+        error,
+      );
+
+      setErrorMessage(
+        error.message ||
+          "Não foi possível adicionar os bots.",
+      );
+
+      setAddingBots(false);
+      return;
+    }
+
+    const addedCount =
+      Number(data ?? 0);
+
+    setMessage(
+      addedCount === 1
+        ? "Bot adicionado à sala."
+        : "A sala já está completa.",
+    );
+
+    setAddingBots(false);
+
+    await loadRoom(false);
+  }
+
   async function startAuction() {
     if (
         !room ||
@@ -1098,10 +1155,12 @@ export default function DraftRoomPage() {
             </h2>
           </div>
 
-          <span className="text-xs text-brand-muted">
-            Atualização automática
-            a cada 5 segundos
-          </span>
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="text-xs text-brand-muted">
+              Atualização automática
+              a cada 5 segundos
+            </span>
+          </div>
         </div>
 
         <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
@@ -1197,25 +1256,56 @@ export default function DraftRoomPage() {
           )}
 
           {Array.from({
-            length:
-              Math.max(
-                0,
-                room.max_participants -
-                  members.length,
-              ),
+            length: Math.max(
+              0,
+              room.max_participants -
+                members.length,
+            ),
           }).map(
             (
               _,
               index,
-            ) => (
-              <article
-                key={`empty-${index}`}
-                className="flex min-h-20 items-center justify-center rounded-xl border border-dashed border-brand-border bg-brand-background/20 p-4 text-center text-xs text-brand-muted"
-              >
-                Aguardando
-                participante
-              </article>
-            ),
+            ) => {
+              const canAddBot =
+                index === 0 &&
+                room.mode === "BOT" &&
+                isOwner &&
+                room.status ===
+                  "WAITING";
+
+              if (canAddBot) {
+                return (
+                  <button
+                    key={`empty-${index}`}
+                    type="button"
+                    disabled={addingBots}
+                    onClick={() => {
+                      void addBots();
+                    }}
+                    className="flex min-h-20 items-center justify-center gap-2 rounded-xl border border-dashed border-brand-secondary/50 bg-brand-secondary/5 p-4 text-center text-sm font-bold text-brand-secondary transition hover:border-brand-secondary hover:bg-brand-secondary/10 disabled:cursor-wait disabled:opacity-50"
+                  >
+                    <span className="text-xl leading-none">
+                      +
+                    </span>
+
+                    <span>
+                      {addingBots
+                        ? "Adicionando..."
+                        : "Adicionar bot"}
+                    </span>
+                  </button>
+                );
+              }
+
+              return (
+                <article
+                  key={`empty-${index}`}
+                  className="flex min-h-20 items-center justify-center rounded-xl border border-dashed border-brand-border bg-brand-background/20 p-4 text-center text-xs text-brand-muted"
+                >
+                  Vaga livre
+                </article>
+              );
+            },
           )}
         </div>
       </section>
@@ -1437,11 +1527,13 @@ export default function DraftRoomPage() {
               PATROCINADOR
             </span>
 
-            <div className="mt-4 flex min-h-24 items-center justify-center rounded-xl border border-dashed border-brand-primary/30 bg-brand-background/30 px-4 text-center text-sm text-brand-muted">
-              A marca parceira
-              poderá aparecer aqui
-              antes do início do
-              leilão.
+            <div className="mt-4 flex min-h-28 items-center justify-center overflow-hidden rounded-xl bg-white px-5 py-4">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/brand/uniesamaz-negativo.png"
+                alt="Uniesamaz"
+                className="max-h-20 w-full max-w-full object-contain"
+              />
             </div>
 
             <button

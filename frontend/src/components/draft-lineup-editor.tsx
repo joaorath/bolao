@@ -10,6 +10,7 @@ export type DraftLineupEditorPlayer = {
   id: string;
   name: string;
   position: string;
+  secondaryPositions: string[];
   overall: number | null;
   photoUrl: string | null;
   lineupOrder: number | null;
@@ -72,13 +73,13 @@ const formationSlots:
         order: 3,
         role: "MIDFIELDER",
         top: 45,
-        left: 28,
+        left: 22,
       },
       {
         order: 4,
         role: "MIDFIELDER",
         top: 45,
-        left: 72,
+        left: 78,
       },
       {
         order: 5,
@@ -219,6 +220,26 @@ const shortPositionLabels:
     FORWARD: "ATA",
   };
 
+function playerPositions(
+  player: DraftLineupEditorPlayer,
+) {
+  return Array.from(
+    new Set([
+      player.position,
+      ...player.secondaryPositions,
+    ]),
+  );
+}
+
+function playerCanPlay(
+  player: DraftLineupEditorPlayer,
+  role: string,
+) {
+  return playerPositions(
+    player,
+  ).includes(role);
+}
+
 export function DraftLineupEditor({
   formation,
   players,
@@ -311,8 +332,10 @@ export function DraftLineupEditor({
     if (
       !selectedPlayer ||
       saving ||
-      selectedPlayer.position !==
-        slot.role
+      !playerCanPlay(
+        selectedPlayer,
+        slot.role,
+      )
     ) {
       return;
     }
@@ -394,7 +417,7 @@ export function DraftLineupEditor({
               src="/brand/parazao-2027.webp"
               alt=""
               aria-hidden="true"
-              className="w-[46%] select-none rounded-md opacity-[0.12]"
+              className="w-[32%] select-none object-contain opacity-70"
             />
           </div>
 
@@ -415,8 +438,10 @@ export function DraftLineupEditor({
               const compatible =
                 Boolean(
                   selectedPlayer &&
-                    selectedPlayer.position ===
-                      slot.role &&
+                    playerCanPlay(
+                      selectedPlayer,
+                      slot.role,
+                    ) &&
                     !player,
                 );
 
@@ -524,14 +549,18 @@ export function DraftLineupEditor({
             </strong>
 
             <span className="mt-1 block text-xs text-brand-muted">
-              As vagas de{" "}
-              {positionLabels[
-                selectedPlayer
-                  .position
-              ] ??
-                selectedPlayer
-                  .position}{" "}
-              estão destacadas.
+              Pode atuar como{" "}
+              {playerPositions(
+                selectedPlayer,
+              )
+                .map(
+                  (position) =>
+                    positionLabels[
+                      position
+                    ] ?? position,
+                )
+                .join(" ou ")}
+              . As vagas compatíveis estão destacadas.
             </span>
           </div>
         ) : (
@@ -592,10 +621,16 @@ export function DraftLineupEditor({
                     </strong>
 
                     <span className="mt-1 block text-xs text-brand-muted">
-                      {positionLabels[
-                        player.position
-                      ] ??
-                        player.position}
+                      {playerPositions(
+                        player,
+                      )
+                        .map(
+                          (position) =>
+                            positionLabels[
+                              position
+                            ] ?? position,
+                        )
+                        .join(" / ")}
 
                       {player.overall !==
                       null

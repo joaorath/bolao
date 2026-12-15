@@ -38,6 +38,9 @@ type DraftPlayer =
 type DraftLineup =
   Database["public"]["Tables"]["draft_lineups"]["Row"];
 
+type DraftRoomPass =
+  Database["public"]["Tables"]["draft_room_passes"]["Row"];
+
 type ProfileSummary = {
   id: string;
   full_name: string;
@@ -54,6 +57,7 @@ type AuctionLot =
           | "club_name"
           | "birth_date"
           | "position"
+          | "secondary_positions"
           | "overall"
           | "photo_url"
         >
@@ -70,47 +74,66 @@ const positionLabels: Record<
   FORWARD: "Atacante",
 };
 
-const formationPositionLimits: Record<
+const formationSlotRoles: Record<
   string,
-  Record<string, number>
+  string[]
 > = {
-  "1-1-2": {
-    GOALKEEPER: 1,
-    DEFENDER: 1,
-    MIDFIELDER: 1,
-    FORWARD: 2,
-  },
-  "1-2-1": {
-    GOALKEEPER: 1,
-    DEFENDER: 1,
-    MIDFIELDER: 2,
-    FORWARD: 1,
-  },
-  "1-0-3": {
-    GOALKEEPER: 1,
-    DEFENDER: 1,
-    MIDFIELDER: 0,
-    FORWARD: 3,
-  },
-  "2-0-2": {
-    GOALKEEPER: 1,
-    DEFENDER: 2,
-    MIDFIELDER: 0,
-    FORWARD: 2,
-  },
-  "2-1-1": {
-    GOALKEEPER: 1,
-    DEFENDER: 2,
-    MIDFIELDER: 1,
-    FORWARD: 1,
-  },
-  "3-0-1": {
-    GOALKEEPER: 1,
-    DEFENDER: 3,
-    MIDFIELDER: 0,
-    FORWARD: 1,
-  },
+  "1-1-2": [
+    "GOALKEEPER",
+    "DEFENDER",
+    "MIDFIELDER",
+    "FORWARD",
+    "FORWARD",
+  ],
+  "1-2-1": [
+    "GOALKEEPER",
+    "DEFENDER",
+    "MIDFIELDER",
+    "MIDFIELDER",
+    "FORWARD",
+  ],
+  "1-0-3": [
+    "GOALKEEPER",
+    "DEFENDER",
+    "FORWARD",
+    "FORWARD",
+    "FORWARD",
+  ],
+  "2-0-2": [
+    "GOALKEEPER",
+    "DEFENDER",
+    "DEFENDER",
+    "FORWARD",
+    "FORWARD",
+  ],
+  "2-1-1": [
+    "GOALKEEPER",
+    "DEFENDER",
+    "DEFENDER",
+    "MIDFIELDER",
+    "FORWARD",
+  ],
+  "3-0-1": [
+    "GOALKEEPER",
+    "DEFENDER",
+    "DEFENDER",
+    "DEFENDER",
+    "FORWARD",
+  ],
 };
+
+function playerPositions(
+  player: NonNullable<
+    AuctionLot["player"]
+  >,
+) {
+  return Array.from(
+    new Set([
+      player.position,
+      ...player.secondary_positions,
+    ]),
+  );
+}
 
 export default function DraftAuctionPage() {
   const params =
@@ -163,6 +186,14 @@ export default function DraftAuctionPage() {
     );
 
   const [
+    roomPasses,
+    setRoomPasses,
+  ] =
+    useState<DraftRoomPass[]>(
+      [],
+    );
+
+  const [
     profiles,
     setProfiles,
   ] =
@@ -200,6 +231,20 @@ export default function DraftAuctionPage() {
     useState(false);
 
   const [
+    passingLot,
+    setPassingLot,
+  ] =
+    useState(false);
+
+  const [
+    tickStatus,
+    setTickStatus,
+  ] =
+    useState<string | null>(
+      null,
+    );
+
+  const [
     savingLineup,
     setSavingLineup,
   ] =
@@ -210,6 +255,11 @@ export default function DraftAuctionPage() {
     setRemainingSeconds,
   ] =
     useState(0);
+
+  const [
+    serverTimeOffsetMs,
+    setServerTimeOffsetMs,
+  ] = useState(0);
 
   const [
     errorMessage,
@@ -257,6 +307,7 @@ export default function DraftAuctionPage() {
             membersResult,
             lotsResult,
             lineupsResult,
+            passesResult,
           ] =
             await Promise.all([
               supabase
@@ -299,6 +350,7 @@ export default function DraftAuctionPage() {
                     club_name,
                     birth_date,
                     position,
+                    secondary_positions,
                     overall,
                     photo_url
                   )
@@ -330,6 +382,16 @@ export default function DraftAuctionPage() {
                     ascending:
                       true,
                   },
+                ),
+
+              supabase
+                .from(
+                  "draft_room_passes",
+                )
+                .select("*")
+                .eq(
+                  "room_id",
+                  roomId,
                 ),
             ]);
 
@@ -388,6 +450,12 @@ export default function DraftAuctionPage() {
             lineupsResult.error
           ) {
             throw lineupsResult.error;
+          }
+
+          if (
+            passesResult.error
+          ) {
+            throw passesResult.error;
           }
 
           const loadedMembers =
@@ -476,6 +544,11 @@ export default function DraftAuctionPage() {
               [],
           );
 
+          setRoomPasses(
+            passesResult.data ??
+              [],
+          );
+
           setProfiles(
             Object.fromEntries(
               loadedProfiles.map(
@@ -550,6 +623,7 @@ export default function DraftAuctionPage() {
 
     async function processTick() {
       const {
+        data,
         error,
       } =
         await supabase.rpc(
@@ -568,6 +642,15 @@ export default function DraftAuctionPage() {
 
         return;
       }
+
+      const tickResult =
+        data?.[0];
+
+      setTickStatus(
+        tickResult
+          ?.active_lot_status ??
+          null,
+      );
 
       await loadAuction(
         false,
@@ -610,6 +693,67 @@ export default function DraftAuctionPage() {
       ],
     );
 
+    useEffect(() => {
+      async function synchronizeClock() {
+        const requestStartedAt =
+          Date.now();
+
+        const {
+          data,
+          error,
+        } = await supabase.rpc(
+          "draft_server_time",
+        );
+
+        const requestFinishedAt =
+          Date.now();
+
+        if (
+          error ||
+          !data
+        ) {
+          console.error(
+            "Erro ao sincronizar relógio:",
+            error,
+          );
+
+          return;
+        }
+
+        const serverTimestamp =
+          new Date(data).getTime();
+
+        const requestMidpoint =
+          (
+            requestStartedAt +
+            requestFinishedAt
+          ) / 2;
+
+        setServerTimeOffsetMs(
+          serverTimestamp -
+            requestMidpoint,
+        );
+      }
+
+      void synchronizeClock();
+
+      const interval =
+        window.setInterval(
+          () => {
+            void synchronizeClock();
+          },
+          30000,
+        );
+
+      return () => {
+        window.clearInterval(
+          interval,
+        );
+      };
+    }, [
+      supabase,
+    ]);
+
   useEffect(() => {
     function updateTimer() {
       if (
@@ -627,7 +771,10 @@ export default function DraftAuctionPage() {
         new Date(
           activeLot.auction_ends_at,
         ).getTime() -
-        Date.now();
+        (
+          Date.now() +
+          serverTimeOffsetMs
+        );
 
       setRemainingSeconds(
         Math.max(
@@ -655,6 +802,7 @@ export default function DraftAuctionPage() {
   }, [
     activeLot
       ?.auction_ends_at,
+    serverTimeOffsetMs,
   ]);
 
   const currentMember =
@@ -722,6 +870,9 @@ export default function DraftAuctionPage() {
                 position:
                   lot.player!
                     .position,
+                secondaryPositions:
+                  lot.player!
+                    .secondary_positions,
                 overall:
                   lot.player!
                     .overall,
@@ -852,48 +1003,70 @@ export default function DraftAuctionPage() {
         )
       : 0;
 
-  const activePositionLimit =
-    activeLot?.player &&
-    currentMember
-      ? formationPositionLimits[
-          currentMember
-            .preferred_formation ??
-            "1-2-1"
-        ]?.[
-          activeLot.player
-            .position
-        ] ?? 0
-      : 0;
-
-  const ownedInActivePosition =
+  const activePlayerPositions =
     activeLot?.player
-      ? currentWonLots.filter(
-          (
-            lot,
-          ) =>
-            lot.player
-              ?.position ===
-            activeLot.player
-              ?.position,
-        ).length
-      : 0;
+      ? playerPositions(
+          activeLot.player,
+        )
+      : [];
+
+  const currentFormationRoles =
+    formationSlotRoles[
+      currentMember
+        ?.preferred_formation ??
+        "1-2-1"
+    ] ??
+    formationSlotRoles[
+      "1-2-1"
+    ];
+
+  const occupiedLineupOrders =
+    new Set(
+      lineups
+        .filter(
+          (lineup) =>
+            lineup.member_id ===
+            currentMember?.id,
+        )
+        .map(
+          (lineup) =>
+            lineup.lineup_order,
+        ),
+    );
 
   const hasOpenPosition =
+    activePlayerPositions.some(
+      (position) =>
+        currentFormationRoles.some(
+          (role, index) =>
+            role === position &&
+            !occupiedLineupOrders.has(
+              index + 1,
+            ),
+        ),
+    );
+
+  const hasPassedActiveLot =
     Boolean(
-      activeLot?.player &&
-        ownedInActivePosition <
-          activePositionLimit,
+      activeLot &&
+        currentMember &&
+        roomPasses.some(
+          (roomPass) =>
+            roomPass.room_player_id ===
+              activeLot.id &&
+            roomPass.member_id ===
+              currentMember.id &&
+            roomPass.auction_round ===
+              activeLot.auction_round,
+        ),
     );
 
   const canBid =
     Boolean(
       activeLot &&
         currentMember &&
-        remainingSeconds >
-          0 &&
-        activeLot
-          .current_bidder_member_id !==
-          currentMember.id &&
+        remainingSeconds > 0 &&
+        !hasPassedActiveLot &&
         currentOwnedCount <
           (
             room
@@ -903,6 +1076,21 @@ export default function DraftAuctionPage() {
         hasOpenPosition &&
         maximumBid >=
           requiredBid,
+    );
+
+  const canPass =
+    Boolean(
+      activeLot &&
+        currentMember &&
+        remainingSeconds > 0 &&
+        !userIsLeading &&
+        !hasPassedActiveLot &&
+        currentOwnedCount <
+          (
+            room
+              ?.players_per_team ??
+            5
+          ),
     );
 
   const bidOptions =
@@ -1019,6 +1207,78 @@ export default function DraftAuctionPage() {
     await loadAuction(
       false,
     );
+  }
+
+  async function passCurrentLot() {
+    if (
+      !activeLot ||
+      !canPass
+    ) {
+      return;
+    }
+
+    setPassingLot(true);
+    setErrorMessage("");
+    setSuccessMessage("");
+
+    const passResult =
+      await supabase.rpc(
+        "pass_draft_lot",
+        {
+          p_room_id: roomId,
+          p_room_player_id:
+            activeLot.id,
+        },
+      );
+
+    if (passResult.error) {
+      console.error(
+        "Erro ao passar jogador:",
+        passResult.error,
+      );
+
+      setErrorMessage(
+        passResult.error.message ||
+          "Não foi possível passar este jogador.",
+      );
+
+      setPassingLot(false);
+      await loadAuction(false);
+      return;
+    }
+
+    setSuccessMessage(
+      "Você passou este jogador.",
+    );
+
+    const tickResult =
+      await supabase.rpc(
+        "process_draft_auction_tick",
+        {
+          p_room_id: roomId,
+        },
+      );
+
+    if (tickResult.error) {
+      console.error(
+        "Erro ao avançar leilão:",
+        tickResult.error,
+      );
+
+      setErrorMessage(
+        tickResult.error.message ||
+          "O passe foi salvo, mas o próximo lote ainda não iniciou.",
+      );
+    }
+
+    setTickStatus(
+      tickResult.data?.[0]
+        ?.active_lot_status ??
+        null,
+    );
+
+    setPassingLot(false);
+    await loadAuction(false);
   }
 
   async function placeWonPlayer(
@@ -1457,7 +1717,13 @@ export default function DraftAuctionPage() {
                 }
               />
 
-              <div className="mx-auto flex h-28 w-28 items-center justify-center overflow-hidden rounded-full border-4 border-brand-secondary/30 bg-brand-background">
+              {activeLot.auction_round > 1 && (
+                  <div className="mx-auto mb-5 w-fit rounded-full border border-amber-300/40 bg-amber-300/10 px-4 py-2 text-xs font-extrabold uppercase tracking-[0.16em] text-amber-200">
+                    Repescagem · rodada {activeLot.auction_round}
+                  </div>
+                )}
+
+                <div className="mx-auto flex h-28 w-28 items-center justify-center overflow-hidden rounded-full border-4 border-brand-secondary/30 bg-brand-background">
                 {activeLot.player
                   .photo_url ? (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -1505,12 +1771,16 @@ export default function DraftAuctionPage() {
                 </h2>
 
                 <p className="mt-2 text-brand-muted">
-                  {positionLabels[
-                    activeLot.player
-                      .position
-                  ] ??
-                    activeLot.player
-                      .position}
+                  {playerPositions(
+                    activeLot.player,
+                  )
+                    .map(
+                      (position) =>
+                        positionLabels[
+                          position
+                        ] ?? position,
+                    )
+                    .join(" / ")}
 
                   {" · "}
 
@@ -1587,6 +1857,26 @@ export default function DraftAuctionPage() {
                   )}
                 </div>
 
+                <button
+                  type="button"
+                  disabled={
+                    !canPass ||
+                    passingLot
+                  }
+                  onClick={() =>
+                    void passCurrentLot()
+                  }
+                  className="mt-3 w-full rounded-xl border border-amber-300/40 bg-amber-300/10 px-4 py-3 text-sm font-extrabold text-amber-200 transition hover:bg-amber-300/20 disabled:cursor-not-allowed disabled:border-brand-border disabled:bg-slate-800 disabled:text-slate-500"
+                >
+                  {passingLot
+                    ? "Passando..."
+                    : hasPassedActiveLot
+                      ? "Você passou"
+                      : userIsLeading
+                        ? "Você está liderando"
+                        : "Passar jogador"}
+                </button>
+
                 <p className="mt-3 text-center text-xs text-brand-muted">
                   Lance mínimo:{" "}
                   {requiredBid}
@@ -1607,7 +1897,7 @@ export default function DraftAuctionPage() {
 
                 {!hasOpenPosition && (
                   <p className="mt-3 rounded-lg bg-amber-400/10 p-3 text-center text-xs font-bold text-amber-200">
-                    Todas as vagas de {positionLabels[activeLot.player.position] ?? activeLot.player.position} da sua formação já estão preenchidas.
+                    Não existe uma vaga compatível com as posições deste jogador na sua formação.
                   </p>
                 )}
               </section>
@@ -1619,12 +1909,19 @@ export default function DraftAuctionPage() {
               </span>
 
               <h2 className="mt-5 text-2xl font-extrabold">
-                Leilão concluído
+                {room.status === "AUCTION"
+                  ? tickStatus === "NO_COMPATIBLE_PLAYER"
+                    ? "Nenhum jogador compatível disponível"
+                    : "Preparando o próximo lote"
+                  : "Leilão concluído"}
               </h2>
 
               <p className="mt-2 text-brand-muted">
-                Os elencos provisórios
-                estão disponíveis abaixo.
+                {room.status === "AUCTION"
+                  ? tickStatus === "NO_COMPATIBLE_PLAYER"
+                    ? "Cadastre ou ajuste as posições secundárias de um jogador ativo para completar os elencos."
+                    : "O sistema está verificando a repescagem e os elencos incompletos."
+                  : "Os elencos provisórios estão disponíveis abaixo."}
               </p>
 
               {room.status ===

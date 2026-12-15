@@ -241,6 +241,31 @@ export function DraftMiniPitch({
           player.id,
         ),
     );
+  const ratedPlayers =
+    players.filter(
+      (
+        player,
+      ): player is DraftPitchPlayer & {
+        overall: number;
+      } =>
+        player.overall !==
+        null,
+    );
+
+  const teamAverage =
+    ratedPlayers.length > 0
+      ? ratedPlayers.reduce(
+          (
+            total,
+            player,
+          ) =>
+            total +
+            player.overall,
+          0,
+        ) /
+        ratedPlayers.length
+      : 0;
+
 
   return (
     <article
@@ -268,6 +293,11 @@ export function DraftMiniPitch({
             {teamName}
             {" · "}
             {formation}
+            {" · "}
+            Média{" "}
+            {teamAverage.toFixed(
+              1,
+            )}
           </span>
         </div>
 
@@ -282,16 +312,25 @@ export function DraftMiniPitch({
         </div>
       </header>
 
-      <div className="relative mt-4 aspect-[3/4] overflow-hidden rounded-xl border-2 border-white/30 bg-[linear-gradient(180deg,#159447_0%,#0f7c3c_100%)]">
+      <div className="mt-3 flex h-16 items-center justify-center overflow-hidden rounded-lg bg-white px-4 py-2">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/brand/parazao-2027.webp"
+          alt="Parazão 2027"
+          className="h-full w-full object-contain"
+        />
+      </div>
+
+      <div className="relative mt-2 aspect-[3/4] overflow-hidden rounded-xl border-2 border-white/30 bg-[linear-gradient(180deg,#159447_0%,#0f7c3c_100%)]">
         <PitchMarkings />
 
-        <div className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center">
+                <div className="pointer-events-none absolute left-[2%] top-1/2 z-[2] -translate-y-1/2 rounded-lg bg-white/10 p-1.5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/brand/parazao-2027.webp"
             alt=""
             aria-hidden="true"
-            className="w-[46%] select-none rounded-md opacity-[0.12]"
+            className="w-9 select-none rounded object-contain opacity-35"
           />
         </div>
 
@@ -326,6 +365,15 @@ export function DraftMiniPitch({
             </div>
           ),
         )}
+      </div>
+
+      <div className="mt-2 flex h-16 items-center justify-center overflow-hidden rounded-lg bg-white px-4 py-2">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/brand/uniesamaz-negativo.png"
+          alt="Uniesamaz"
+          className="h-full w-full object-contain"
+        />
       </div>
 
       <div className="mt-3 flex items-center justify-between text-xs">
@@ -391,36 +439,32 @@ function PitchPlayer({
   player: DraftPitchPlayer;
 }) {
   return (
-    <div className="w-16">
-      <div className="relative mx-auto flex h-11 w-11 items-center justify-center overflow-hidden rounded-full border-2 border-white bg-slate-950 text-xs font-extrabold shadow-lg">
-        {player.photoUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={
-              player.photoUrl
-            }
-            alt={
-              player.name
-            }
-            className="h-full w-full object-cover"
-          />
-        ) : (
-          getInitials(
-            player.name,
-          )
-        )}
+    <div className="w-20">
+      <div className="relative mx-auto w-14">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border-2 border-white bg-slate-950 text-xs font-extrabold shadow-lg">
+          {player.photoUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={player.photoUrl}
+              alt={player.name}
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            getInitials(
+              player.name,
+            )
+          )}
+        </div>
 
         {player.overall !==
           null && (
-          <span className="absolute -right-1 -top-1 rounded-full bg-white px-1.5 py-0.5 text-[8px] font-extrabold text-slate-950">
-            {
-              player.overall
-            }
+          <span className="absolute -right-1 -top-2 z-20 flex h-6 min-w-6 items-center justify-center rounded-full border-2 border-emerald-700 bg-white px-1 text-[9px] font-black text-emerald-800 shadow-lg">
+            {player.overall}
           </span>
         )}
       </div>
 
-      <span className="mt-1 block truncate rounded bg-slate-950/80 px-1 py-0.5 text-[8px] font-bold text-white">
+      <span className="mt-1 block truncate rounded-md border border-white/10 bg-slate-950/90 px-1.5 py-1 text-[8px] font-extrabold text-white shadow-lg">
         {shortName(
           player.name,
         )}

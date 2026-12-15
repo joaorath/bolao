@@ -431,6 +431,7 @@ export type Database = {
           overall: number | null
           photo_url: string | null
           position: string
+          secondary_positions: string[]
           source: string
           updated_at: string
         }
@@ -446,6 +447,7 @@ export type Database = {
           overall?: number | null
           photo_url?: string | null
           position: string
+          secondary_positions?: string[]
           source?: string
           updated_at?: string
         }
@@ -460,6 +462,7 @@ export type Database = {
           overall?: number | null
           photo_url?: string | null
           position?: string
+          secondary_positions?: string[]
           source?: string
           updated_at?: string
         }
@@ -537,9 +540,60 @@ export type Database = {
           },
         ]
       }
+      draft_room_passes: {
+        Row: {
+          auction_round: number
+          created_at: string
+          id: string
+          member_id: string
+          room_id: string
+          room_player_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          auction_round?: number
+          created_at?: string
+          id?: string
+          member_id: string
+          room_id: string
+          room_player_id: string
+        }
+        Update: {
+          auction_round?: number
+          created_at?: string
+          id?: string
+          member_id?: string
+          room_id?: string
+          room_player_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "draft_room_passes_member_id_fkey"
+            columns: ["member_id"]
+            isOneToOne: false
+            referencedRelation: "draft_room_members"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "draft_room_passes_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: false
+            referencedRelation: "draft_rooms"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "draft_room_passes_room_player_id_fkey"
+            columns: ["room_player_id"]
+            isOneToOne: false
+            referencedRelation: "draft_room_players"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       draft_room_players: {
         Row: {
           auction_ends_at: string | null
+          auction_round: number
           auction_started_at: string | null
           auction_status: string
           created_at: string
@@ -558,6 +612,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           auction_ends_at?: string | null
+          auction_round?: number
           auction_started_at?: string | null
           auction_status?: string
           created_at?: string
@@ -575,6 +630,7 @@ export type Database = {
         }
         Update: {
           auction_ends_at?: string | null
+          auction_round?: number
           auction_started_at?: string | null
           auction_status?: string
           created_at?: string
@@ -1354,6 +1410,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      activate_next_draft_lot: { Args: { p_room_id: string }; Returns: string }
       auto_place_draft_bot_player: {
         Args: { p_member_id: string; p_player_id: string; p_room_id: string }
         Returns: number
@@ -1455,9 +1512,17 @@ export type Database = {
         Returns: string
       }
       delete_draft_room: { Args: { p_room_id: string }; Returns: boolean }
+      draft_expected_lineup_role: {
+        Args: { p_formation: string; p_lineup_order: number }
+        Returns: string
+      }
       draft_expected_position: {
         Args: { p_formation: string; p_lineup_order: number }
         Returns: string
+      }
+      draft_lot_should_close: {
+        Args: { p_room_id: string; p_room_player_id: string }
+        Returns: boolean
       }
       draft_member_match_strength: {
         Args: { p_member_id: string; p_room_id: string }
@@ -1465,6 +1530,10 @@ export type Database = {
       }
       draft_member_max_bid: {
         Args: { p_member_id: string; p_room_id: string }
+        Returns: number
+      }
+      draft_member_open_player_slots: {
+        Args: { p_member_id: string; p_player_id: string; p_room_id: string }
         Returns: number
       }
       draft_member_open_position_slots: {
@@ -1475,6 +1544,10 @@ export type Database = {
         Args: { p_member_id: string; p_room_id: string }
         Returns: number
       }
+      draft_player_can_play: {
+        Args: { p_player_id: string; p_role: string }
+        Returns: boolean
+      }
       draft_random_lineup_player: {
         Args: {
           p_member_id: string
@@ -1482,6 +1555,11 @@ export type Database = {
           p_room_id: string
         }
         Returns: string
+      }
+      draft_server_time: { Args: Record<PropertyKey, never>; Returns: string }
+      fill_draft_room_with_bots: {
+        Args: { p_room_id: string }
+        Returns: number
       }
       get_admin_audit_logs: {
         Args: { result_limit?: number; result_offset?: number }
@@ -1629,6 +1707,14 @@ export type Database = {
       owns_draft_member: {
         Args: { target_member_id: string; target_room_id: string }
         Returns: boolean
+      }
+      pass_draft_lot: {
+        Args: { p_room_id: string; p_room_player_id: string }
+        Returns: {
+          eligible_member_count: number
+          pass_count: number
+          passed: boolean
+        }[]
       }
       place_draft_bid: {
         Args: { p_amount: number; p_room_id: string; p_room_player_id: string }

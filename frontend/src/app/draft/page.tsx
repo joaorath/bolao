@@ -151,6 +151,13 @@ export default function DraftPage() {
   ] = useState(false);
 
   const [
+    deletingRoomId,
+    setDeletingRoomId,
+  ] = useState<string | null>(
+    null,
+  );
+
+  const [
     errorMessage,
     setErrorMessage,
   ] = useState("");
@@ -196,10 +203,8 @@ const [
     "KNOCKOUT",
   );
 
-const [
-  playerPoolSize,
-  setPlayerPoolSize,
-] = useState("24");
+const playerPoolSize =
+  "28";
 
   const [
     maxParticipants,
@@ -497,6 +502,75 @@ const [
     await loadRooms(false);
   }
 
+  async function deleteRoom(
+    room: DraftRoom,
+  ) {
+    const confirmed =
+      window.confirm(
+        `Excluir definitivamente a sala "${room.name}"?\n\nTodos os participantes, jogadores, lances e partidas dessa sala serão removidos.`,
+      );
+
+    if (!confirmed) {
+      return;
+    }
+
+    setDeletingRoomId(
+      room.id,
+    );
+
+    setErrorMessage("");
+    setSuccessMessage("");
+
+    const {
+      data,
+      error,
+    } = await supabase.rpc(
+      "delete_draft_room",
+      {
+        p_room_id:
+          room.id,
+      },
+    );
+
+    if (
+      error ||
+      data !== true
+    ) {
+      console.error(
+        "Erro ao excluir sala:",
+        error,
+      );
+
+      setErrorMessage(
+        error?.message ||
+          "Não foi possível excluir a sala.",
+      );
+
+      setDeletingRoomId(
+        null,
+      );
+
+      return;
+    }
+
+    setRooms(
+      (currentRooms) =>
+        currentRooms.filter(
+          (item) =>
+            item.room.id !==
+            room.id,
+        ),
+    );
+
+    setSuccessMessage(
+      `A sala "${room.name}" foi excluída.`,
+    );
+
+    setDeletingRoomId(
+      null,
+    );
+  }
+
   async function copyRoomCode(
     code: string,
   ) {
@@ -742,33 +816,19 @@ const [
               </select>
             </label>
 
-            <label className="block">
-              <span className="mb-2 block text-sm font-bold text-slate-300">
+            <div className="rounded-xl border border-brand-border bg-brand-background/60 p-4">
+              <span className="block text-sm font-bold text-slate-300">
                 Total de lotes
               </span>
 
-              <select
-                value={playerPoolSize}
-                onChange={(event) => {
-                  setPlayerPoolSize(
-                    event.target.value,
-                  );
-                }}
-                className="w-full rounded-xl border border-brand-border bg-brand-background px-4 py-3 outline-none transition focus:border-brand-primary"
-              >
-                <option value="20">
-                  20 jogadores
-                </option>
+              <strong className="mt-2 block text-2xl text-brand-secondary">
+                28 jogadores
+              </strong>
 
-                <option value="24">
-                  24 jogadores
-                </option>
-
-                <option value="28">
-                  28 jogadores
-                </option>
-              </select>
-            </label>
+              <span className="mt-1 block text-xs text-brand-muted">
+                Quantidade padronizada para todos os Drafts.
+              </span>
+            </div>
 
             <div className="rounded-xl border border-brand-border bg-brand-background/60 p-4">
               <span className="block text-sm font-bold text-slate-300">
@@ -1013,19 +1073,62 @@ const [
                       </p>
                     </div>
 
-                    <span
-                      className={`rounded-full border px-2.5 py-1 text-[10px] font-extrabold uppercase ${
-                        statusStyles[
+                    <div className="flex shrink-0 items-center gap-2">
+                      <span
+                        className={`rounded-full border px-2.5 py-1 text-[10px] font-extrabold uppercase ${
+                          statusStyles[
+                            room.status
+                          ] ??
+                            statusStyles.WAITING
+                        }`}
+                      >
+                        {statusLabels[
                           room.status
                         ] ??
-                        statusStyles.WAITING
-                      }`}
-                    >
-                      {statusLabels[
-                        room.status
-                      ] ??
-                        room.status}
-                    </span>
+                          room.status}
+                      </span>
+
+                      {room.created_by ===
+                        membership.user_id && (
+                        <button
+                          type="button"
+                          disabled={
+                            deletingRoomId ===
+                            room.id
+                          }
+                          onClick={() => {
+                            void deleteRoom(
+                              room,
+                            );
+                          }}
+                          title="Excluir sala"
+                          aria-label={`Excluir a sala ${room.name}`}
+                          className="flex h-9 w-9 items-center justify-center rounded-lg border border-red-400/30 bg-red-400/10 text-red-300 transition hover:border-red-400/60 hover:bg-red-400/20 hover:text-red-200 disabled:cursor-wait disabled:opacity-50"
+                        >
+                          {deletingRoomId ===
+                          room.id ? (
+                            <span className="h-4 w-4 animate-spin rounded-full border-2 border-red-300 border-t-transparent" />
+                          ) : (
+                            <svg
+                              viewBox="0 0 24 24"
+                              aria-hidden="true"
+                              className="h-4 w-4"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            >
+                              <path d="M3 6h18" />
+                              <path d="M8 6V4h8v2" />
+                              <path d="M19 6l-1 14H6L5 6" />
+                              <path d="M10 11v5" />
+                              <path d="M14 11v5" />
+                            </svg>
+                          )}
+                        </button>
+                      )}
+                    </div>
                   </div>
 
                   <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-brand-border pt-4">
