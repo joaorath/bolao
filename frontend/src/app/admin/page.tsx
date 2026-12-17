@@ -61,7 +61,7 @@ export default async function AdminPage() {
 
   return (
     <div className="mx-auto max-w-6xl">
-      <section className="rounded-3xl border border-brand-border bg-brand-surface p-6 sm:p-8">
+      <section className="rounded-3xl border border-brand-border liquid-glass p-6 sm:p-8">
         <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-brand-primary">
           PAINEL RESTRITO
         </span>
@@ -99,7 +99,7 @@ export default async function AdminPage() {
         />
       </section>
 
-      <section className="mt-6 rounded-2xl border border-brand-border bg-brand-surface p-6">
+      <section className="mt-6 rounded-2xl border border-brand-border liquid-glass p-6">
         <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-brand-secondary">
           PRÓXIMAS FERRAMENTAS
         </span>
@@ -160,7 +160,7 @@ function AdminCard({
   return (
     <Link
       href={href}
-      className={`group flex min-h-64 flex-col rounded-2xl border bg-brand-surface p-6 transition hover:-translate-y-1 hover:shadow-2xl ${accentClasses}`}
+      className={`group flex min-h-64 flex-col rounded-2xl border liquid-glass p-6 transition hover:-translate-y-1 hover:shadow-2xl ${accentClasses}`}
     >
       <span
         aria-hidden="true"

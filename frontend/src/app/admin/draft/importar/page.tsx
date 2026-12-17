@@ -884,7 +884,7 @@ export default function ImportDraftPlayersPage() {
         </Link>
       </div>
 
-      <section className="mt-6 rounded-3xl border border-brand-border bg-brand-surface p-6 sm:p-8">
+      <section className="mt-6 rounded-3xl border border-brand-border liquid-glass p-6 sm:p-8">
         <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-brand-primary">
           ADMINISTRAÇÃO DO DRAFT
         </span>
@@ -918,7 +918,7 @@ export default function ImportDraftPlayersPage() {
         </div>
       )}
 
-      <section className="mt-6 rounded-2xl border border-brand-border bg-brand-surface p-6">
+      <section className="mt-6 rounded-2xl border border-brand-border liquid-glass p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="text-xl font-extrabold">
@@ -1014,7 +1014,7 @@ export default function ImportDraftPlayersPage() {
       </section>
 
       {previewRows.length > 0 && (
-        <section className="mt-6 overflow-hidden rounded-2xl border border-brand-border bg-brand-surface">
+        <section className="mt-6 overflow-hidden rounded-2xl border border-brand-border liquid-glass">
           <div className="flex flex-col gap-4 border-b border-brand-border p-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h2 className="text-xl font-extrabold">

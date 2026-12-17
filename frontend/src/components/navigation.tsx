@@ -452,7 +452,7 @@ export function Sidebar({
     getVisibleNavigationItems(isAdmin);
 
   return (
-    <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-brand-border bg-brand-sidebar px-5 py-7 lg:flex">
+    <aside className="liquid-glass-nav fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-white/10 px-5 py-7 lg:flex">
       <Link
         href="/palpites"
         aria-label="Ir para a página de palpites"
@@ -478,9 +478,9 @@ export function Sidebar({
       <Link
         href="/perfil"
         aria-label="Abrir perfil"
-        className="mt-5 flex items-center gap-3 rounded-xl p-2 transition hover:bg-slate-800"
+        className="mt-5 flex items-center gap-3 rounded-xl border border-transparent p-2 transition hover:border-white/10 hover:bg-white/5"
       >
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sky-900 text-xs font-bold">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sky-900/80 text-xs font-bold ring-1 ring-white/15">
           {user?.initials ?? "CL"}
         </span>
 
@@ -503,7 +503,7 @@ export function Sidebar({
       >
         <button
           type="submit"
-          className="w-full rounded-xl border border-red-400/20 px-4 py-2 text-sm font-bold text-red-400 transition hover:bg-red-400/10"
+          className="w-full rounded-xl border border-red-400/25 bg-red-500/10 px-4 py-2 text-sm font-bold text-red-300 backdrop-blur-md transition hover:bg-red-500/20"
         >
           Sair da conta
         </button>
@@ -521,7 +521,7 @@ function SeasonCard({
     return (
       <section
         aria-label="Situação da temporada"
-        className="mt-auto rounded-2xl border border-slate-800 bg-[#0b2d46] p-4"
+        className="liquid-glass-subtle mt-auto rounded-2xl p-4"
       >
         <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
           Temporada
@@ -540,7 +540,7 @@ function SeasonCard({
     return (
       <section
         aria-label="Situação da temporada"
-        className="mt-auto rounded-2xl border border-red-400/20 bg-red-400/5 p-4"
+        className="liquid-glass-subtle mt-auto rounded-2xl border-red-400/25 p-4"
       >
         <span className="inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-wider text-red-400">
           <span
@@ -586,7 +586,7 @@ function SeasonCard({
     return (
       <section
         aria-label="Situação da temporada"
-        className="mt-auto rounded-2xl border border-brand-primary/20 bg-brand-primary/5 p-4"
+        className="liquid-glass-subtle mt-auto rounded-2xl border-brand-primary/25 p-4"
       >
         <span className="text-[10px] font-extrabold uppercase tracking-wider text-brand-primary">
           Próxima rodada
@@ -611,7 +611,7 @@ function SeasonCard({
   return (
     <section
       aria-label="Situação da temporada"
-      className="mt-auto rounded-2xl border border-slate-800 bg-[#0b2d46] p-4"
+      className="liquid-glass-subtle mt-auto rounded-2xl p-4"
     >
       <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
         Próxima temporada
@@ -659,8 +659,8 @@ function SidebarLink({
       }
       className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-bold transition ${
         active
-          ? "bg-slate-800 text-white shadow-[inset_3px_0_0_#ed233c]"
-          : "text-slate-400 hover:bg-slate-800 hover:text-white"
+          ? "border border-white/10 bg-white/10 text-white shadow-[inset_3px_0_0_#ed233c,inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-md"
+          : "text-slate-300/80 hover:bg-white/5 hover:text-white"
       }`}
     >
       <span
@@ -712,7 +712,7 @@ export function MobileNavigation() {
   return (
     <nav
       aria-label="Navegação principal para dispositivos móveis"
-      className={`fixed inset-x-0 bottom-0 z-50 grid h-20 border-t border-brand-border bg-brand-sidebar/95 backdrop-blur lg:hidden ${
+      className={`liquid-glass-nav fixed inset-x-0 bottom-0 z-50 grid h-20 border-t border-white/10 lg:hidden ${
         isAdmin
           ? "grid-cols-7"
           : "grid-cols-6"

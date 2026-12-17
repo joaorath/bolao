@@ -83,19 +83,19 @@ const playStyles: Array<{
     value: "POSSESSION",
     name: "Toque de bola",
     description:
-      "Passes curtos, controle e construÃ§Ã£o paciente das jogadas.",
+      "Passes curtos, controle e construção paciente das jogadas.",
   },
   {
     value: "COUNTER_ATTACK",
     name: "Contra-ataque",
     description:
-      "Defesa organizada e transiÃ§Ãµes rÃ¡pidas para aproveitar espaÃ§os.",
+      "Defesa organizada e transições rápidas para aproveitar espaços.",
   },
   {
     value: "DIRECT_PLAY",
     name: "Jogo direto",
     description:
-      "AvanÃ§o vertical, velocidade e maior volume de finalizaÃ§Ãµes.",
+      "Avanço vertical, velocidade e maior volume de finalizações.",
   },
 ];
 
@@ -108,25 +108,25 @@ const mentalities: Array<{
     value: "ATTACKING",
     name: "Atacar",
     description:
-      "Mais jogadores participam das aÃ§Ãµes ofensivas.",
+      "Mais jogadores participam das ações ofensivas.",
   },
   {
     value: "BALANCED",
     name: "Equilibrado",
     description:
-      "O time divide seus esforÃ§os entre ataque e defesa.",
+      "O time divide seus esforços entre ataque e defesa.",
   },
   {
     value: "DEFENSIVE",
     name: "Defender",
     description:
-      "Linhas protegidas e menor exposiÃ§Ã£o defensiva.",
+      "Linhas protegidas e menor exposição defensiva.",
   },
   {
     value: "TOTAL_PRESS",
-    name: "PressÃ£o total",
+    name: "Pressão total",
     description:
-      "MarcaÃ§Ã£o intensa para recuperar rapidamente a bola.",
+      "Marcação intensa para recuperar rapidamente a bola.",
   },
 ];
 
@@ -270,7 +270,7 @@ export default function DraftPreMatchPage() {
 
           if (!user) {
             throw new Error(
-              "Sua sessÃ£o expirou. Entre novamente.",
+              "Sua sessão expirou. Entre novamente.",
             );
           }
 
@@ -379,7 +379,7 @@ export default function DraftPreMatchPage() {
             !roomResult.data
           ) {
             throw new Error(
-              "Sala nÃ£o encontrada.",
+              "Sala não encontrada.",
             );
           }
 
@@ -427,7 +427,7 @@ export default function DraftPreMatchPage() {
             !currentMember
           ) {
             throw new Error(
-              "VocÃª nÃ£o participa desta sala.",
+              "Você não participa desta sala.",
             );
           }
 
@@ -570,7 +570,7 @@ export default function DraftPreMatchPage() {
           );
         } catch (error) {
           console.error(
-            "Erro ao carregar prÃ©-partida:",
+            "Erro ao carregar pré-partida:",
             error,
           );
 
@@ -578,7 +578,7 @@ export default function DraftPreMatchPage() {
             error instanceof
               Error
               ? error.message
-              : "NÃ£o foi possÃ­vel carregar a preparaÃ§Ã£o.",
+              : "Não foi possível carregar a preparação.",
           );
         } finally {
           setLoading(
@@ -805,13 +805,13 @@ export default function DraftPreMatchPage() {
 
     if (error) {
       console.error(
-        "Erro ao salvar tÃ¡tica:",
+        "Erro ao salvar tática:",
         error,
       );
 
       setErrorMessage(
         error.message ||
-          "NÃ£o foi possÃ­vel salvar sua estratÃ©gia.",
+          "Não foi possível salvar sua estratégia.",
       );
 
       setSaving(
@@ -822,7 +822,7 @@ export default function DraftPreMatchPage() {
     }
 
     setSuccessMessage(
-      "EstratÃ©gia salva com sucesso.",
+      "Estratégia salva com sucesso.",
     );
 
     await loadPreMatch(
@@ -900,13 +900,13 @@ export default function DraftPreMatchPage() {
 
       setErrorMessage(
         error.message ||
-          "NÃ£o foi possÃ­vel alterar seu estado.",
+          "Não foi possível alterar seu estado.",
       );
     } else {
       setSuccessMessage(
         nextReady
-          ? "VocÃª estÃ¡ pronto. Aguardando os demais participantes."
-          : "VocÃª pode alterar sua estratÃ©gia novamente.",
+          ? "Você está pronto. Aguardando os demais participantes."
+          : "Você pode alterar sua estratégia novamente.",
       );
 
       await loadPreMatch(
@@ -921,7 +921,7 @@ export default function DraftPreMatchPage() {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-7xl rounded-2xl border border-brand-border bg-brand-surface p-8 text-brand-muted">
+      <div className="mx-auto max-w-7xl rounded-2xl border border-brand-border liquid-glass p-8 text-brand-muted">
         Preparando os
         times...
       </div>
@@ -938,13 +938,13 @@ export default function DraftPreMatchPage() {
           href="/draft"
           className="text-sm font-bold text-brand-secondary"
         >
-          â† Voltar para o
+          ← Voltar para o
           Draft
         </Link>
 
         <div className="mt-6 rounded-xl border border-red-400/30 bg-red-400/10 p-5 text-red-300">
           {errorMessage ||
-            "NÃ£o foi possÃ­vel abrir a prÃ©-partida."}
+            "Não foi possível abrir a pré-partida."}
         </div>
       </div>
     );
@@ -980,23 +980,23 @@ export default function DraftPreMatchPage() {
           href={`/draft/salas/${roomId}/leilao`}
           className="text-sm font-bold text-brand-secondary"
         >
-          â† Resultado do leilÃ£o
+          ← Resultado do leilão
         </Link>
 
-        <span className="rounded-full border border-brand-border bg-brand-surface px-4 py-2 text-xs font-bold text-brand-muted">
+        <span className="rounded-full border border-brand-border liquid-glass px-4 py-2 text-xs font-bold text-brand-muted">
           {readyCount}/
           {members.length}{" "}
           prontos
         </span>
       </div>
 
-      <section className="relative mt-6 overflow-hidden rounded-3xl border border-brand-border bg-brand-surface p-6 sm:p-8">
+      <section className="relative mt-6 overflow-hidden rounded-3xl border border-brand-border liquid-glass p-6 sm:p-8">
         <div className="pointer-events-none absolute right-[-40px] top-[-35px] h-56 w-56 rounded-full bg-brand-primary/10 blur-3xl" />
 
         <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-brand-primary">
-              PRÃ‰-PARTIDA
+              PRÉ-PARTIDA
             </span>
 
             <h1 className="mt-2 text-3xl font-extrabold sm:text-4xl">
@@ -1005,10 +1005,10 @@ export default function DraftPreMatchPage() {
 
             <p className="mt-2 max-w-2xl text-brand-muted">
               Confira os
-              adversÃ¡rios,
+              adversários,
               escolha seu estilo
               e defina como sua
-              equipe entrarÃ¡ em
+              equipe entrará em
               campo.
             </p>
           </div>
@@ -1025,7 +1025,7 @@ export default function DraftPreMatchPage() {
             />
 
             <Summary
-              label="Sua mÃ©dia"
+              label="Sua média"
               value={teamAverage(
                 currentMember.id,
               ).toFixed(1)}
@@ -1057,16 +1057,16 @@ export default function DraftPreMatchPage() {
       {roomStarted && (
         <div className="mt-5 rounded-2xl border border-emerald-400/30 bg-emerald-400/10 p-5 text-center">
           <strong className="text-lg text-emerald-300">
-            Todos estÃ£o
+            Todos estão
             prontos!
           </strong>
 
           <p className="mt-1 text-sm text-brand-muted">
             Os confrontos foram
             preparados. Na
-            prÃ³xima etapa
+            próxima etapa
             entraremos na
-            simulaÃ§Ã£o.
+            simulação.
           </p>
         </div>
       )}
@@ -1086,8 +1086,8 @@ export default function DraftPreMatchPage() {
             </div>
 
             <span className="text-xs text-brand-muted">
-              A maior mÃ©dia nÃ£o
-              garante a vitÃ³ria
+              A maior média não
+              garante a vitória
             </span>
           </div>
 
@@ -1128,10 +1128,10 @@ export default function DraftPreMatchPage() {
                     }
                   />
 
-                  <div className="flex items-center justify-between rounded-xl border border-brand-border bg-brand-surface px-4 py-3">
+                  <div className="flex items-center justify-between rounded-xl border border-brand-border liquid-glass px-4 py-3">
                     <div>
                       <span className="block text-[9px] font-bold uppercase text-brand-muted">
-                        MÃ©dia do
+                        Média do
                         time
                       </span>
 
@@ -1163,13 +1163,13 @@ export default function DraftPreMatchPage() {
         </section>
 
         <aside className="space-y-6">
-          <section className="rounded-2xl border border-brand-border bg-brand-surface p-5">
+          <section className="rounded-2xl border border-brand-border liquid-glass p-5">
             <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-brand-primary">
-              SUA ESTRATÃ‰GIA
+              SUA ESTRATÉGIA
             </span>
 
             <h2 className="mt-2 text-2xl font-extrabold">
-              Como vocÃª vai
+              Como você vai
               jogar?
             </h2>
 
@@ -1282,7 +1282,7 @@ export default function DraftPreMatchPage() {
                 <strong className="text-xl text-emerald-300">
                   {currentMember
                     .tactical_compatibility ??
-                    "â€”"}
+                    "—"}
                   /99
                 </strong>
               </div>
@@ -1291,7 +1291,7 @@ export default function DraftPreMatchPage() {
                 Salve para
                 calcular o
                 encaixe com a
-                formaÃ§Ã£o{" "}
+                formação{" "}
                 {
                   currentMember
                     .preferred_formation
@@ -1316,7 +1316,7 @@ export default function DraftPreMatchPage() {
                 >
                   {saving
                     ? "Salvando..."
-                    : "Salvar estratÃ©gia"}
+                    : "Salvar estratégia"}
                 </button>
               )}
 
@@ -1344,7 +1344,7 @@ export default function DraftPreMatchPage() {
             </button>
           </section>
 
-          <section className="rounded-2xl border border-brand-border bg-brand-surface p-5">
+          <section className="rounded-2xl border border-brand-border liquid-glass p-5">
             <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-brand-primary">
               CONFRONTOS
             </span>
@@ -1382,7 +1382,7 @@ export default function DraftPreMatchPage() {
                 0 && (
                 <p className="rounded-xl bg-brand-background/50 p-4 text-sm text-brand-muted">
                   Os confrontos
-                  ainda estÃ£o
+                  ainda estão
                   sendo
                   preparados.
                 </p>

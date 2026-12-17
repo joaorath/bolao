@@ -270,7 +270,7 @@ export default function AdminMatchesPage() {
 
     if (loading) {
         return (
-            <div className="mx-auto max-w-6xl rounded-2xl border border-slate-800 bg-[#08263d] p-8 text-slate-400">
+            <div className="mx-auto max-w-6xl rounded-2xl border border-slate-800 liquid-glass p-8 text-slate-400">
                 Carregando painel administrativo...
             </div>
         );
@@ -455,7 +455,7 @@ function SummaryCard({
     value: string;
 }) {
     return (
-        <div className="rounded-2xl border border-slate-800 bg-[#08263d] p-5">
+        <div className="rounded-2xl border border-slate-800 liquid-glass p-5">
             <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
                 {label}
             </span>

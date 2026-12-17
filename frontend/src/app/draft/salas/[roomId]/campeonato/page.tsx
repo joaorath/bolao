@@ -238,7 +238,7 @@ export default function DraftChampionshipPage() {
 
           if (!user) {
             throw new Error(
-              "Sua sessÃƒÂ£o expirou. Entre novamente.",
+              "Sua sessão expirou. Entre novamente.",
             );
           }
 
@@ -365,7 +365,7 @@ export default function DraftChampionshipPage() {
             !roomResult.data
           ) {
             throw new Error(
-              "Sala nÃƒÂ£o encontrada.",
+              "Sala não encontrada.",
             );
           }
 
@@ -423,7 +423,7 @@ export default function DraftChampionshipPage() {
 
           if (!participates) {
             throw new Error(
-              "VocÃƒÂª nÃƒÂ£o participa desta sala.",
+              "Você não participa desta sala.",
             );
           }
 
@@ -549,7 +549,7 @@ export default function DraftChampionshipPage() {
             error instanceof
               Error
               ? error.message
-              : "NÃƒÂ£o foi possÃƒÂ­vel carregar o campeonato.",
+              : "Não foi possível carregar o campeonato.",
           );
         } finally {
           setLoading(
@@ -574,7 +574,7 @@ export default function DraftChampionshipPage() {
 
   /*
    * O primeiro participante que entrar
-   * chama a funÃƒÂ§ÃƒÂ£o. As chamadas seguintes
+   * chama a função. As chamadas seguintes
    * recebem o mesmo resultado oficial.
    */
   useEffect(() => {
@@ -610,7 +610,7 @@ export default function DraftChampionshipPage() {
 
         setErrorMessage(
           error.message ||
-            "NÃƒÂ£o foi possÃƒÂ­vel iniciar o campeonato.",
+            "Não foi possível iniciar o campeonato.",
         );
 
         setStarting(
@@ -1070,7 +1070,7 @@ export default function DraftChampionshipPage() {
     starting
   ) {
     return (
-      <div className="mx-auto max-w-7xl rounded-2xl border border-brand-border bg-brand-surface p-8 text-brand-muted">
+      <div className="mx-auto max-w-7xl rounded-2xl border border-brand-border liquid-glass p-8 text-brand-muted">
         {starting
           ? "Gerando partidas, gols e resultados..."
           : "Carregando campeonato..."}
@@ -1088,13 +1088,13 @@ export default function DraftChampionshipPage() {
           href="/draft"
           className="text-sm font-bold text-brand-secondary"
         >
-          Ã¢â€ Â Voltar para o
+          ← Voltar para o
           Draft
         </Link>
 
         <div className="mt-6 rounded-xl border border-red-400/30 bg-red-400/10 p-5 text-red-300">
           {errorMessage ||
-            "NÃƒÂ£o foi possÃƒÂ­vel abrir o campeonato."}
+            "Não foi possível abrir o campeonato."}
         </div>
       </div>
     );
@@ -1107,11 +1107,11 @@ export default function DraftChampionshipPage() {
           href="/draft"
           className="text-sm font-bold text-brand-secondary"
         >
-          Ã¢â€ Â Voltar para o
+          ← Voltar para o
           Draft
         </Link>
 
-        <span className="rounded-full border border-brand-border bg-brand-surface px-4 py-2 text-xs font-bold text-brand-muted">
+        <span className="rounded-full border border-brand-border liquid-glass px-4 py-2 text-xs font-bold text-brand-muted">
           {room.match_format ===
           "LEAGUE"
             ? "Pontos corridos"
@@ -1134,12 +1134,12 @@ export default function DraftChampionshipPage() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/brand/parazao-2027.webp"
-              alt="ParazÃƒÂ£o 2027"
+              alt="Parazão 2027"
               className="mx-auto w-40 rounded-xl object-contain sm:w-52"
             />
 
             <span className="mt-5 block text-xs font-extrabold uppercase tracking-[0.25em] text-amber-300">
-              TEMOS UM CAMPEÃƒÆ’O
+              TEMOS UM CAMPEÃO
             </span>
 
             <h1 className="mt-3 text-3xl font-black text-white sm:text-5xl">
@@ -1151,7 +1151,7 @@ export default function DraftChampionshipPage() {
             <p className="mt-2 text-sm text-white/70">
               {
                 champion.selected_team_name ??
-                "CampeÃƒÂ£o do Draft Charqueons"
+                "Campeão do Draft Charqueons"
               }
             </p>
           </div>
@@ -1159,7 +1159,7 @@ export default function DraftChampionshipPage() {
       )}
 
       <div className="mt-6 grid gap-6 xl:grid-cols-[260px_minmax(0,1fr)_330px]">
-        <aside className="rounded-2xl border border-brand-border bg-brand-surface p-4">
+        <aside className="rounded-2xl border border-brand-border liquid-glass p-4">
           <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-brand-primary">
             CONFRONTOS
           </span>
@@ -1199,22 +1199,22 @@ export default function DraftChampionshipPage() {
                 const displayedHomeScore =
                     watched
                         ? match.home_score ??
-                        "Ã¢â‚¬â€"
+                        "—"
                         : selected
                         ? currentEvent
                             ?.home_score ??
                             0
-                        : "Ã¢â‚¬â€";
+                        : "—";
 
                 const displayedAwayScore =
                     watched
                         ? match.away_score ??
-                        "Ã¢â‚¬â€"
+                        "—"
                         : selected
                         ? currentEvent
                             ?.away_score ??
                             0
-                        : "Ã¢â‚¬â€";
+                        : "—";
 
                 return (
                   <button
@@ -1282,7 +1282,7 @@ export default function DraftChampionshipPage() {
           homeMember &&
           awayMember ? (
             <>
-              <section className="rounded-2xl border border-brand-border bg-brand-surface p-5 sm:p-7">
+              <section className="rounded-2xl border border-brand-border liquid-glass p-5 sm:p-7">
                 <div className="flex flex-wrap items-center justify-center gap-3">
                   <span className="text-xs font-bold uppercase text-brand-muted">
                     Velocidade
@@ -1421,7 +1421,7 @@ export default function DraftChampionshipPage() {
                       selectedMatch.away_shots ??
                       0
                     }
-                    label="FinalizaÃƒÂ§ÃƒÂµes"
+                    label="Finalizações"
                   />
 
                   <Statistic
@@ -1439,9 +1439,9 @@ export default function DraftChampionshipPage() {
                 </div>
               </section>
 
-              <section className="mt-6 rounded-2xl border border-brand-border bg-brand-surface p-5">
+              <section className="mt-6 rounded-2xl border border-brand-border liquid-glass p-5">
                 <h2 className="text-xl font-extrabold">
-                  NarraÃƒÂ§ÃƒÂ£o
+                  Narração
                 </h2>
 
                 <div className="mt-4 max-h-72 space-y-3 overflow-y-auto">
@@ -1481,7 +1481,7 @@ export default function DraftChampionshipPage() {
               </section>
             </>
           ) : (
-            <div className="rounded-2xl border border-brand-border bg-brand-surface p-8 text-brand-muted">
+            <div className="rounded-2xl border border-brand-border liquid-glass p-8 text-brand-muted">
               Escolha um
               confronto para
               assistir.
@@ -1543,11 +1543,11 @@ export default function DraftChampionshipPage() {
       </div>
 
       {championshipRevealed && (
-        <section className="mt-6 rounded-2xl border border-brand-border bg-brand-surface p-5 sm:p-6">
+        <section className="mt-6 rounded-2xl border border-brand-border liquid-glass p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-brand-primary">
-                CLASSIFICAÃƒâ€¡ÃƒÆ’O FINAL
+                CLASSIFICAÇÃO FINAL
               </span>
 
               <h2 className="mt-1 text-2xl font-black">
@@ -1608,7 +1608,7 @@ export default function DraftChampionshipPage() {
                           : "bg-brand-background text-brand-muted"
                       }`}
                     >
-                      {placement}Ã‚Âº
+                      {placement}º
                     </div>
 
                     <div className="min-w-0 flex-1">
@@ -1624,7 +1624,7 @@ export default function DraftChampionshipPage() {
 
                     {score.is_winner && (
                       <span className="hidden rounded-full bg-amber-300/15 px-3 py-1 text-[10px] font-extrabold uppercase text-amber-300 sm:block">
-                        CampeÃƒÂ£o
+                        Campeão
                       </span>
                     )}
 

@@ -124,7 +124,7 @@ export default async function LandingPage() {
               </div>
             </div>
 
-            <div className="mx-auto w-full max-w-xl rounded-3xl border border-slate-700 bg-[#08263d] p-4 shadow-2xl shadow-brand-primary/5 sm:p-6 lg:max-w-none">
+            <div className="mx-auto w-full max-w-xl rounded-3xl border border-slate-700 liquid-glass p-4 shadow-2xl shadow-brand-primary/5 sm:p-6 lg:max-w-none">
               <div className="flex flex-col gap-3 min-[390px]:flex-row min-[390px]:items-center min-[390px]:justify-between">
                 <div>
                   <span className="text-[10px] font-bold tracking-wider text-brand-primary sm:text-xs">
@@ -213,7 +213,7 @@ export default async function LandingPage() {
               {features.map((feature) => (
                 <article
                   key={feature.title}
-                  className="rounded-2xl border border-slate-800 bg-[#08263d] p-6 transition hover:-translate-y-1 hover:border-brand-primary/40"
+                  className="rounded-2xl border border-slate-800 liquid-glass p-6 transition hover:-translate-y-1 hover:border-brand-primary/40"
                 >
                   <span className="text-3xl">
                     {feature.icon}
@@ -366,7 +366,7 @@ function Step({
   description: string;
 }) {
   return (
-    <div className="rounded-2xl border border-slate-800 bg-[#08263d] p-5">
+    <div className="rounded-2xl border border-slate-800 liquid-glass p-5">
       <span className="text-sm font-black text-brand-primary">
         {number}
       </span>

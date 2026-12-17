@@ -601,7 +601,7 @@ const playerPoolSize =
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-7xl rounded-2xl border border-brand-border bg-brand-surface p-8 text-brand-muted">
+      <div className="mx-auto max-w-7xl rounded-2xl border border-brand-border liquid-glass p-8 text-brand-muted">
         Carregando suas salas do Draft...
       </div>
     );
@@ -616,7 +616,7 @@ const playerPoolSize =
         ← Voltar para a Arena
       </Link>
 
-      <section className="mt-6 rounded-3xl border border-brand-border bg-brand-surface p-6 sm:p-8">
+      <section className="mt-6 rounded-3xl border border-brand-border liquid-glass p-6 sm:p-8">
         <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-brand-primary">
           DRAFT CHARQUEONS
         </span>
@@ -671,7 +671,7 @@ const playerPoolSize =
       <section className="mt-6 grid gap-5 lg:grid-cols-2">
         <form
           onSubmit={handleCreateRoom}
-          className="rounded-2xl border border-brand-border bg-brand-surface p-6"
+          className="rounded-2xl border border-brand-border liquid-glass p-6"
         >
           <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-brand-primary">
             NOVA SALA
@@ -921,7 +921,7 @@ const playerPoolSize =
 
         <form
           onSubmit={handleJoinRoom}
-          className="rounded-2xl border border-brand-secondary/30 bg-brand-surface p-6"
+          className="rounded-2xl border border-brand-secondary/30 liquid-glass p-6"
         >
           <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-brand-secondary">
             CONVITE
@@ -1002,7 +1002,7 @@ const playerPoolSize =
         </form>
       </section>
 
-      <section className="mt-6 rounded-2xl border border-brand-border bg-brand-surface">
+      <section className="mt-6 rounded-2xl border border-brand-border liquid-glass">
         <div className="flex flex-col gap-3 border-b border-brand-border p-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="text-xl font-extrabold">
@@ -1163,7 +1163,7 @@ const playerPoolSize =
                   </div>
 
                   <div className="mt-4 grid grid-cols-2 gap-3 text-xs">
-                    <div className="rounded-lg bg-brand-surface p-3">
+                    <div className="rounded-lg liquid-glass p-3">
                       <span className="text-brand-muted">
                         Orçamento
                       </span>
@@ -1175,7 +1175,7 @@ const playerPoolSize =
                       </strong>
                     </div>
 
-                    <div className="rounded-lg bg-brand-surface p-3">
+                    <div className="rounded-lg liquid-glass p-3">
                       <span className="text-brand-muted">
                         Máximo
                       </span>

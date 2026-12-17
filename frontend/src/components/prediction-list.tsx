@@ -696,7 +696,7 @@ export function PredictionList({
 
   if (loading) {
     return (
-      <div className="rounded-2xl border border-slate-800 bg-[#08263d] p-6 text-slate-400">
+      <div className="rounded-2xl border border-slate-800 liquid-glass p-6 text-slate-400">
         Carregando jogos e palpites...
       </div>
     );
@@ -712,7 +712,7 @@ export function PredictionList({
 
   return (
     <section>
-      <div className="flex flex-col gap-4 rounded-2xl border border-slate-800 bg-[#08263d] p-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 rounded-2xl border border-slate-800 liquid-glass p-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="font-extrabold">
             Palpites da rodada
@@ -848,7 +848,7 @@ export function PredictionList({
       )}
 
       {matches.length === 0 ? (
-        <div className="mt-5 rounded-2xl border border-slate-800 bg-[#08263d] p-6 text-slate-400">
+        <div className="mt-5 rounded-2xl border border-slate-800 liquid-glass p-6 text-slate-400">
           Nenhum jogo disponível neste
           bolão.
         </div>
@@ -1118,7 +1118,7 @@ function PredictionEditor({
     <form
       id={`prediction-${match.id}`}
       onSubmit={handleSubmit}
-      className={`rounded-2xl border bg-[#08263d] p-4 sm:p-5 ${getPredictionCardStyle(
+      className={`rounded-2xl border liquid-glass p-4 sm:p-5 ${getPredictionCardStyle(
         predictionEvaluation,
         match.status,
       )}`}

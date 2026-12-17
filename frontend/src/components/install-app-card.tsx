@@ -193,7 +193,7 @@ export function InstallAppCard() {
     deviceType === "loading"
   ) {
     return (
-      <section className="mt-6 rounded-2xl border border-slate-800 bg-[#08263d] p-6 text-sm text-slate-400">
+      <section className="mt-6 rounded-2xl border border-slate-800 liquid-glass p-6 text-sm text-slate-400">
         Verificando opções de
         instalação...
       </section>
@@ -233,7 +233,7 @@ export function InstallAppCard() {
   }
 
   return (
-    <section className="mt-6 overflow-hidden rounded-2xl border border-slate-800 bg-[#08263d]">
+    <section className="mt-6 overflow-hidden rounded-2xl border border-slate-800 liquid-glass">
       <div className="grid lg:grid-cols-[0.75fr_1.25fr]">
         <div className="flex items-center border-b border-slate-800 bg-slate-950/30 p-6 lg:border-b-0 lg:border-r">
           <div>

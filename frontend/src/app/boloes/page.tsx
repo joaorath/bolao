@@ -208,7 +208,7 @@ export default async function PoolsPage({
       <section className="mt-8 grid gap-4 md:grid-cols-2">
         <Link
           href="/boloes/novo"
-          className="flex min-h-36 flex-col items-start justify-center rounded-2xl border border-dashed border-slate-600 bg-slate-900/40 p-6 transition hover:border-brand-primary"
+          className="flex min-h-36 flex-col items-start justify-center rounded-2xl border border-dashed border-slate-600 liquid-glass-subtle p-6 transition hover:border-brand-primary"
         >
           <span className="text-3xl text-brand-primary">
             +
@@ -225,7 +225,7 @@ export default async function PoolsPage({
 
         <Link
           href="/boloes/entrar"
-          className="flex min-h-36 flex-col items-start justify-center rounded-2xl border border-dashed border-slate-600 bg-slate-900/40 p-6 transition hover:border-brand-primary"
+          className="flex min-h-36 flex-col items-start justify-center rounded-2xl border border-dashed border-slate-600 liquid-glass-subtle p-6 transition hover:border-brand-primary"
         >
           <span className="text-2xl text-brand-primary">
             #

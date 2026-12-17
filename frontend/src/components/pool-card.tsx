@@ -24,8 +24,8 @@ export function PoolCard({
     <article
       className={`rounded-2xl border p-5 transition hover:-translate-y-1 ${
         isGlobal
-          ? "border-brand-primary/40 bg-gradient-to-br from-brand-primary/10 to-[#08263d] hover:border-brand-primary"
-          : "border-slate-800 bg-[#08263d] hover:border-slate-600"
+          ? "liquid-glass border-brand-primary/40 hover:border-brand-primary"
+          : "border-slate-800 liquid-glass hover:border-slate-600"
       }`}
     >
       <div className="flex items-center justify-between gap-3">

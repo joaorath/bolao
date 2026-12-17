@@ -523,7 +523,7 @@ export default function DraftPlayersAdminPage() {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-7xl rounded-2xl border border-brand-border bg-brand-surface p-8 text-brand-muted">
+      <div className="mx-auto max-w-7xl rounded-2xl border border-brand-border liquid-glass p-8 text-brand-muted">
         Carregando jogadores do Draft...
       </div>
     );
@@ -629,7 +629,7 @@ export default function DraftPlayersAdminPage() {
         </Link>
       </div>
 
-      <section className="mt-5 rounded-3xl border border-brand-border bg-brand-surface p-6 sm:p-8">
+      <section className="mt-5 rounded-3xl border border-brand-border liquid-glass p-6 sm:p-8">
         <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-brand-primary">
           ADMINISTRAÇÃO DO DRAFT
         </span>
@@ -680,7 +680,7 @@ export default function DraftPlayersAdminPage() {
         </div>
       )}
 
-      <section className="mt-6 rounded-2xl border border-brand-border bg-brand-surface p-6">
+      <section className="mt-6 rounded-2xl border border-brand-border liquid-glass p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <h2 className="text-xl font-extrabold">
@@ -852,7 +852,7 @@ export default function DraftPlayersAdminPage() {
         </form>
       </section>
 
-      <section className="mt-6 rounded-2xl border border-brand-border bg-brand-surface">
+      <section className="mt-6 rounded-2xl border border-brand-border liquid-glass">
         <div className="flex flex-col gap-4 border-b border-brand-border p-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 className="text-xl font-extrabold">

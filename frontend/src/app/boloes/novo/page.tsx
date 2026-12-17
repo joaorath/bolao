@@ -178,7 +178,7 @@ export default function CreatePoolPage() {
 
       <form
         action={formAction}
-        className="mt-8 space-y-6 rounded-2xl border border-slate-800 bg-[#08263d] p-6"
+        className="mt-8 space-y-6 rounded-2xl border border-slate-800 liquid-glass p-6"
       >
         <label className="block">
           <span className="text-sm font-bold">

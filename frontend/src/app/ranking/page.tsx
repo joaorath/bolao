@@ -122,7 +122,7 @@ export default function RankingPage() {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-6xl rounded-2xl border border-slate-800 bg-[#08263d] p-8 text-slate-400">
+      <div className="mx-auto max-w-6xl rounded-2xl border border-slate-800 liquid-glass p-8 text-slate-400">
         Carregando o ranking geral...
       </div>
     );
@@ -160,7 +160,7 @@ export default function RankingPage() {
                   event.target.value,
                 )
               }
-              className="w-full rounded-xl border border-slate-700 bg-[#08263d] px-4 py-3 font-bold outline-none transition focus:border-brand-primary lg:min-w-72"
+              className="w-full rounded-xl border border-slate-700 liquid-glass px-4 py-3 font-bold outline-none transition focus:border-brand-primary lg:min-w-72"
             >
               {globalPool && (
                 <option value={globalPool.id}>

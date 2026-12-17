@@ -556,7 +556,7 @@ export default function QuizPage() {
       )}
 
       {phase === "idle" && (
-        <section className="mt-8 overflow-hidden rounded-3xl border border-slate-800 bg-[#08263d]">
+        <section className="mt-8 overflow-hidden rounded-3xl border border-slate-800 liquid-glass">
           <div className="grid lg:grid-cols-[1.3fr_0.7fr]">
             <div className="p-6 sm:p-9">
               <span className="inline-flex rounded-full border border-brand-primary/30 bg-brand-primary/10 px-3 py-1 text-xs font-extrabold text-brand-primary">
@@ -628,7 +628,7 @@ export default function QuizPage() {
 
       {phase === "playing" &&
         question && (
-          <section className="mt-8 rounded-3xl border border-slate-800 bg-[#08263d] p-5 sm:p-8">
+          <section className="mt-8 rounded-3xl border border-slate-800 liquid-glass p-5 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
@@ -792,7 +792,7 @@ export default function QuizPage() {
         )}
 
       {phase === "finished" && (
-        <section className="mt-8 rounded-3xl border border-brand-primary/30 bg-[#08263d] p-6 text-center sm:p-10">
+        <section className="mt-8 rounded-3xl border border-brand-primary/30 liquid-glass p-6 text-center sm:p-10">
           <span className="text-6xl">
             🏆
           </span>
@@ -878,7 +878,7 @@ export default function QuizPage() {
             )}
           </div>
 
-          <div className="mt-5 overflow-hidden rounded-2xl border border-slate-800 bg-[#08263d]">
+          <div className="mt-5 overflow-hidden rounded-2xl border border-slate-800 liquid-glass">
             {rankingLoading ? (
               <p className="p-6 text-sm text-slate-400">
                 Carregando ranking...

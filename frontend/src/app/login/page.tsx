@@ -19,7 +19,7 @@ export default async function LoginPage({
 
   return (
     <div className="mx-auto flex min-h-[70vh] max-w-md items-center">
-      <section className="w-full rounded-3xl border border-slate-800 bg-[#08263d] p-7 shadow-2xl">
+      <section className="w-full rounded-3xl border border-slate-800 liquid-glass p-7 shadow-2xl">
         <div className="text-center">
           <BrandLogo />
 
