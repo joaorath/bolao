@@ -1481,7 +1481,7 @@ export default function DraftAuctionPage() {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-7xl rounded-2xl border border-brand-border bg-brand-surface p-8 text-brand-muted">
+      <div className="mx-auto max-w-7xl rounded-2xl border border-brand-border liquid-glass p-8 text-brand-muted">
         Preparando o leilão...
       </div>
     );
@@ -1545,7 +1545,7 @@ export default function DraftAuctionPage() {
         </button>
       </div>
 
-      <section className="mt-6 rounded-3xl border border-brand-border bg-brand-surface p-6 sm:p-8">
+      <section className="mt-6 rounded-3xl border border-brand-border liquid-glass p-6 sm:p-8">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-brand-primary">
@@ -1616,7 +1616,7 @@ export default function DraftAuctionPage() {
 
       <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
         <main
-          className={`relative overflow-hidden rounded-2xl border bg-brand-surface p-5 transition sm:p-8 ${
+          className={`liquid-glass relative overflow-hidden rounded-2xl p-5 transition sm:p-8 ${
             userIsLeading
               ? "border-emerald-400/80 shadow-[0_0_38px_rgba(52,211,153,0.16)]"
               : activeBidder
@@ -1905,7 +1905,7 @@ export default function DraftAuctionPage() {
           ) : (
             <div className="py-16 text-center">
               <span className="text-5xl">
-                🏁
+                ðŸ
               </span>
 
               <h2 className="mt-5 text-2xl font-extrabold">
@@ -1935,7 +1935,7 @@ export default function DraftAuctionPage() {
         </main>
 
         <aside>
-          <section className="rounded-2xl border border-brand-border bg-brand-surface p-5">
+          <section className="rounded-2xl border border-brand-border liquid-glass p-5">
             <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-brand-primary">
               PARTICIPANTES
             </span>

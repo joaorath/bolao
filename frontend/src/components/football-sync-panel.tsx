@@ -281,7 +281,7 @@ export function FootballSyncPanel({
               (match) => (
                 <article
                   key={match.id}
-                  className="rounded-xl border border-slate-800 bg-[#08263d] p-4"
+                  className="rounded-xl border border-slate-800 liquid-glass p-4"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <span className="text-xs font-bold text-slate-500">

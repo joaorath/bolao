@@ -339,7 +339,7 @@ export default function LivePage() {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-5xl rounded-2xl border border-slate-800 bg-[#08263d] p-8 text-slate-400">
+      <div className="mx-auto max-w-5xl rounded-2xl border border-slate-800 liquid-glass p-8 text-slate-400">
         Procurando partidas ao vivo...
       </div>
     );

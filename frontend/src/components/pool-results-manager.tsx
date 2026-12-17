@@ -92,7 +92,7 @@ export function PoolResultsManager({
       </p>
 
       {matches.length === 0 ? (
-        <div className="mt-6 rounded-xl border border-slate-800 bg-[#08263d] p-5 text-slate-400">
+        <div className="mt-6 rounded-xl border border-slate-800 liquid-glass p-5 text-slate-400">
           Nenhuma partida disponível.
         </div>
       ) : (
@@ -325,7 +325,7 @@ function ResultEditor({
   const saving = savingStatus !== null;
 
   return (
-    <div className="rounded-xl border border-slate-800 bg-[#08263d] p-4">
+    <div className="rounded-xl border border-slate-800 liquid-glass p-4">
       <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
           <div className="min-w-0">

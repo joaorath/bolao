@@ -2,10 +2,10 @@
 
 :root {
   --brand-background: #03182b;
-  --brand-sidebar: #041d31;
-  --brand-surface: #08263d;
-  --brand-surface-soft: #0b2d46;
-  --brand-border: #1d425d;
+  --brand-sidebar: rgb(4 25 44 / 72%);
+  --brand-surface: rgb(8 38 61 / 56%);
+  --brand-surface-soft: rgb(11 45 70 / 58%);
+  --brand-border: rgb(255 255 255 / 14%);
 
   --brand-primary: #ed233c;
   --brand-primary-hover: #ff4057;
@@ -14,7 +14,7 @@
   --brand-secondary-hover: #38bdf8;
 
   --brand-foreground: #f8fafc;
-  --brand-muted: #94afc7;
+  --brand-muted: #a8bfd3;
 
   --success: #34d399;
   --warning: #fbbf24;
@@ -114,4 +114,85 @@ button,
 a {
   -webkit-tap-highlight-color:
     transparent;
+}
+@layer components {
+  .liquid-glass {
+    background: linear-gradient(
+      145deg,
+      rgb(10 44 74 / 60%) 0%,
+      rgb(4 24 44 / 52%) 100%
+    );
+    border: 1px solid rgb(255 255 255 / 14%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 18%),
+      inset 0 0 24px rgb(56 189 248 / 4%),
+      0 16px 36px -14px rgb(2 10 22 / 72%);
+    backdrop-filter: blur(20px) saturate(165%);
+    -webkit-backdrop-filter: blur(20px) saturate(165%);
+  }
+
+  .liquid-glass-subtle {
+    background: linear-gradient(
+      145deg,
+      rgb(5 26 46 / 58%) 0%,
+      rgb(3 18 34 / 48%) 100%
+    );
+    border: 1px solid rgb(255 255 255 / 11%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 13%),
+      0 8px 24px -12px rgb(2 10 22 / 65%);
+    backdrop-filter: blur(14px) saturate(150%);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+  }
+
+  .liquid-glass-nav {
+    background: linear-gradient(
+      180deg,
+      rgb(4 25 44 / 78%) 0%,
+      rgb(3 19 35 / 88%) 100%
+    );
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 14%);
+    backdrop-filter: blur(24px) saturate(175%);
+    -webkit-backdrop-filter: blur(24px) saturate(175%);
+  }
+
+  .liquid-glass-input {
+    background: rgb(4 22 40 / 60%);
+    border: 1px solid rgb(255 255 255 / 16%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 10%);
+    backdrop-filter: blur(14px) saturate(150%);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .liquid-glass,
+  .liquid-glass-subtle,
+  .liquid-glass-input {
+    background: rgb(5 28 48 / 94%);
+  }
+
+  .liquid-glass-nav {
+    background: rgb(3 22 39 / 97%);
+  }
+}
+
+@media (max-width: 767px) {
+  .liquid-glass {
+    backdrop-filter: blur(14px) saturate(145%);
+    -webkit-backdrop-filter: blur(14px) saturate(145%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

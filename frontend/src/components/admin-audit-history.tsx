@@ -117,14 +117,14 @@ export function AdminAuditHistory() {
 
   if (loading) {
     return (
-      <div className="rounded-2xl border border-slate-800 bg-[#08263d] p-8 text-slate-400">
+      <div className="rounded-2xl border border-slate-800 liquid-glass p-8 text-slate-400">
         Carregando histórico administrativo...
       </div>
     );
   }
 
   return (
-    <section className="overflow-hidden rounded-2xl border border-slate-800 bg-[#08263d]">
+    <section className="overflow-hidden rounded-2xl border border-slate-800 liquid-glass">
       <div className="flex flex-col gap-4 border-b border-slate-800 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
         <div>
           <span className="text-xs font-extrabold tracking-[0.2em] text-sky-400">

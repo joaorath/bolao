@@ -272,7 +272,7 @@ export function DraftMiniPitch({
       className={`rounded-2xl border p-4 ${
         highlighted
           ? "border-brand-primary/50 bg-brand-primary/5"
-          : "border-brand-border bg-brand-surface"
+          : "border-brand-border liquid-glass"
       }`}
     >
       <header className="flex items-start justify-between gap-3">

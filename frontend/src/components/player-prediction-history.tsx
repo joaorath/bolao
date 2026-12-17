@@ -327,7 +327,7 @@ if (matchIds.length > 0) {
         onMouseDown={(event) => {
           event.stopPropagation();
         }}
-        className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-3xl border border-slate-700 bg-[#08263d] shadow-2xl sm:rounded-3xl"
+        className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-3xl border border-slate-700 liquid-glass shadow-2xl sm:rounded-3xl"
       >
         <header className="sticky top-0 z-10 border-b border-slate-800 bg-[#08263d]/95 p-5 backdrop-blur sm:p-6">
           <div className="flex items-start justify-between gap-4">

@@ -998,7 +998,7 @@ export default function DraftRoomPage() {
     loading
   ) {
     return (
-      <div className="mx-auto max-w-7xl rounded-2xl border border-brand-border bg-brand-surface p-8 text-brand-muted">
+      <div className="mx-auto max-w-7xl rounded-2xl border border-brand-border liquid-glass p-8 text-brand-muted">
         Carregando sala do
         Draft...
       </div>
@@ -1056,7 +1056,7 @@ export default function DraftRoomPage() {
         </button>
       </div>
 
-      <section className="mt-6 rounded-3xl border border-brand-border bg-brand-surface p-6 sm:p-8">
+      <section className="mt-6 rounded-3xl border border-brand-border liquid-glass p-6 sm:p-8">
         <div className="flex flex-col gap-6 xl:flex-row xl:items-center xl:justify-between">
           <div>
             <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-brand-primary">
@@ -1136,7 +1136,7 @@ export default function DraftRoomPage() {
         </div>
       )}
 
-      <section className="mt-6 rounded-2xl border border-brand-border bg-brand-surface p-5 sm:p-6">
+      <section className="mt-6 rounded-2xl border border-brand-border liquid-glass p-5 sm:p-6">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-brand-primary">
@@ -1311,7 +1311,7 @@ export default function DraftRoomPage() {
       </section>
 
       <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
-        <section className="rounded-2xl border border-brand-border bg-brand-surface p-5 sm:p-6">
+        <section className="rounded-2xl border border-brand-border liquid-glass p-5 sm:p-6">
           <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-brand-primary">
             SEU CLUBE
           </span>
@@ -1471,7 +1471,7 @@ export default function DraftRoomPage() {
         </section>
 
         <aside className="space-y-5">
-          <section className="rounded-2xl border border-brand-border bg-brand-surface p-5">
+          <section className="rounded-2xl border border-brand-border liquid-glass p-5">
             <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-brand-primary">
               RESUMO DA PARTIDA
             </span>
@@ -1567,7 +1567,7 @@ export default function DraftRoomPage() {
           </section>
 
           {isOwner && (
-            <section className="rounded-2xl border border-brand-border bg-brand-surface p-5">
+            <section className="rounded-2xl border border-brand-border liquid-glass p-5">
                 <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-brand-secondary">
                 CONTROLE DO LÍDER
                 </span>

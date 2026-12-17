@@ -179,7 +179,7 @@ export default async function ProfilePage({
         </div>
       )}
 
-      <section className="flex flex-col gap-5 rounded-2xl border border-slate-800 bg-[#08263d] p-6 sm:flex-row sm:items-center">
+      <section className="flex flex-col gap-5 rounded-2xl border border-slate-800 liquid-glass p-6 sm:flex-row sm:items-center">
         <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-sky-900 text-xl font-extrabold">
           {initials || "CL"}
         </span>
@@ -276,7 +276,7 @@ export default async function ProfilePage({
 
       <section
         id="editar-perfil"
-        className="mt-6 scroll-mt-6 rounded-2xl border border-slate-800 bg-[#08263d] p-6"
+        className="mt-6 scroll-mt-6 rounded-2xl border border-slate-800 liquid-glass p-6"
       >
         <div>
           <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-brand-primary">
@@ -486,7 +486,7 @@ function InformationCard({
   detail: string;
 }) {
   return (
-    <article className="rounded-2xl border border-slate-800 bg-[#08263d] p-5">
+    <article className="rounded-2xl border border-slate-800 liquid-glass p-5">
       <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
         {label}
       </span>

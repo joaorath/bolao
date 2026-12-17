@@ -528,7 +528,7 @@ export function MatchSyncControls() {
 
   if (loading) {
     return (
-      <section className="mb-8 rounded-2xl border border-slate-800 bg-[#08263d] p-6 text-slate-400">
+      <section className="mb-8 rounded-2xl border border-slate-800 liquid-glass p-6 text-slate-400">
         Carregando controles de sincronização...
       </section>
     );
@@ -614,7 +614,7 @@ export function MatchSyncControls() {
             : "border-emerald-400/30 bg-emerald-400/10 text-emerald-300";
 
   return (
-    <section className="mb-8 rounded-2xl border border-slate-800 bg-[#08263d] p-5 sm:p-6">
+    <section className="mb-8 rounded-2xl border border-slate-800 liquid-glass p-5 sm:p-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <span className="text-xs font-extrabold tracking-[0.2em] text-brand-primary">

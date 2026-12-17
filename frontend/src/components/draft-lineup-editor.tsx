@@ -519,7 +519,7 @@ export function DraftLineupEditor({
         </div>
       </section>
 
-      <section className="rounded-2xl border border-brand-border bg-brand-surface p-5 sm:p-6">
+      <section className="rounded-2xl border border-brand-border liquid-glass p-5 sm:p-6">
         <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-brand-primary">
           JOGADORES ADQUIRIDOS
         </span>

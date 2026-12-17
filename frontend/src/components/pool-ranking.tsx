@@ -624,7 +624,7 @@ export function PoolRanking({
 
   if (status === "loading") {
     return (
-      <div className="rounded-2xl border border-slate-800 bg-[#08263d] p-8 text-slate-400">
+      <div className="rounded-2xl border border-slate-800 liquid-glass p-8 text-slate-400">
         Calculando ranking no servidor...
       </div>
     );
@@ -691,7 +691,7 @@ export function PoolRanking({
 
   return (
     <>
-      <section className="overflow-hidden rounded-2xl border border-slate-800 bg-[#08263d]">
+      <section className="overflow-hidden rounded-2xl border border-slate-800 liquid-glass">
         <div className="border-b border-slate-800 p-4 sm:p-5">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>

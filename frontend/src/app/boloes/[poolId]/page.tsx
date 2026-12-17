@@ -407,7 +407,7 @@ export default function PoolDetailsPage() {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-6xl rounded-2xl border border-slate-800 bg-[#08263d] p-8 text-slate-400">
+      <div className="mx-auto max-w-6xl rounded-2xl border border-slate-800 liquid-glass p-8 text-slate-400">
         Carregando bolão...
       </div>
     );
@@ -415,7 +415,7 @@ export default function PoolDetailsPage() {
 
   if (!pool) {
     return (
-      <div className="mx-auto max-w-3xl rounded-2xl border border-slate-800 bg-[#08263d] p-8 text-center">
+      <div className="mx-auto max-w-3xl rounded-2xl border border-slate-800 liquid-glass p-8 text-center">
         <span className="text-4xl">
           ⚽
         </span>
@@ -452,7 +452,7 @@ export default function PoolDetailsPage() {
         className={`mt-6 rounded-3xl border p-6 md:p-8 ${
           pool.isGlobal
             ? "border-brand-primary/30 bg-gradient-to-br from-brand-primary/10 to-[#08263d]"
-            : "border-slate-800 bg-[#08263d]"
+            : "border-slate-800 liquid-glass"
         }`}
       >
         <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
@@ -617,7 +617,7 @@ function OverviewTab({
 
   return (
     <div className="grid gap-5 lg:grid-cols-3">
-      <section className="rounded-2xl border border-slate-800 bg-[#08263d] p-5 sm:p-6 lg:col-span-2">
+      <section className="rounded-2xl border border-slate-800 liquid-glass p-5 sm:p-6 lg:col-span-2">
         {featuredMatch ? (
           <>
             <span className="text-xs font-extrabold tracking-[0.2em] text-brand-primary">
@@ -689,7 +689,7 @@ function OverviewTab({
       </section>
 
       <div className="space-y-5">
-        <section className="rounded-2xl border border-slate-800 bg-[#08263d] p-6">
+        <section className="rounded-2xl border border-slate-800 liquid-glass p-6">
           <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
             Jogos do bolão
           </span>
@@ -721,7 +721,7 @@ function OverviewTab({
           </section>
         ) : (
           pool.inviteCode && (
-            <section className="rounded-2xl border border-slate-800 bg-[#08263d] p-6">
+            <section className="rounded-2xl border border-slate-800 liquid-glass p-6">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
                 Código de convite
               </span>
@@ -769,7 +769,7 @@ function RoundsTab({
 
   if (rounds.length === 0) {
     return (
-      <div className="rounded-2xl border border-slate-800 bg-[#08263d] p-6 text-slate-400">
+      <div className="rounded-2xl border border-slate-800 liquid-glass p-6 text-slate-400">
         Nenhum jogo disponível.
       </div>
     );
@@ -792,7 +792,7 @@ function RoundsTab({
               .map((match) => (
                 <div
                   key={match.id}
-                  className="rounded-2xl border border-slate-800 bg-[#08263d] p-4 sm:p-5"
+                  className="rounded-2xl border border-slate-800 liquid-glass p-4 sm:p-5"
                 >
                   <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:gap-4">
                     <TeamIdentity

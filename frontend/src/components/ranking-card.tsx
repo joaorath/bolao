@@ -8,7 +8,7 @@ export function RankingCard({
   entries,
 }: RankingCardProps) {
   return (
-    <section className="rounded-2xl border border-slate-800 bg-[#08263d] p-5">
+    <section className="rounded-2xl border border-slate-800 liquid-glass p-5">
       <div className="mb-4">
         <h2 className="text-lg font-extrabold">
           Ranking geral

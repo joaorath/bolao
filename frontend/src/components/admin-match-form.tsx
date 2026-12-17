@@ -216,7 +216,7 @@ export function AdminMatchForm({
   }
 
   return (
-    <section className="mb-8 overflow-hidden rounded-2xl border border-slate-800 bg-[#08263d]">
+    <section className="mb-8 overflow-hidden rounded-2xl border border-slate-800 liquid-glass">
       <button
         type="button"
         onClick={() =>
